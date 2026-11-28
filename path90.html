@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Disorders Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, encouraging; a nursing student's exam-prep companion.
+   IDEA: a lab requisition / blood-smear worksheet: chapters as tabs, each question a specimen card.
+   PICTURE: the working quiz is the picture; a band of drawn red cells and platelets marks the header.
+   COLOUR and TYPE: blood crimson dominant, plasma straw support, steel-blue accent for "explain simply"; Archivo + Source Sans 3.
+   LAYOUT: one centred column up to 860px; sticky chapter tabs; review cards, then question cards. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140b0d);--ink:light-dark(#1d1416,#f3e9ea);--mute:light-dark(#6b5a5d,#b9a6a9);
+--red:light-dark(#9b1426,#e2475a);--redbg:light-dark(#fbecee,#2c1217);--band:light-dark(#8c1022,#3a0f17);
+--straw:light-dark(#fbf1cf,#2a2410);--strawink:light-dark(#6a5410,#e8d38a);
+--card:light-dark(#ffffff,#1d1214);--line:light-dark(#ead9dc,#3a2629);
+--ok:light-dark(#17703f,#5cc98b);--okbg:light-dark(#e8f6ee,#10281b);--bad:light-dark(#a3122a,#ff7186);--badbg:light-dark(#fdecef,#2f1117);
+--blue:light-dark(#1f4f86,#9cc4f2);--bluebg:light-dark(#eaf2fb,#11202f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+header{background:var(--band);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 0;position:relative;overflow:hidden}
+header .in{max-width:860px;margin:auto;position:relative;z-index:1}
+header h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+header p{max-width:60ch;margin:12px 0 0;color:#f6dfe2}
+header svg{display:block;width:100%;height:90px;margin-top:22px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:860px;margin:auto;display:flex;gap:6px;padding:8px max(2vw,8px);overflow-x:auto}
+nav button{flex:none;font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+main{max-width:860px;margin:auto;padding:24px max(4vw,16px) 64px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.top h2{font-size:clamp(26px,4vw,34px)}
+.score{font-weight:700;color:var(--red)}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 22px}
+.meter i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:focus-visible,nav button:focus-visible,.opt:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+details.review{background:var(--straw);border-radius:14px;padding:4px 18px;margin-bottom:28px}
+details.review summary{cursor:pointer;font:700 18px Archivo,sans-serif;padding:12px 0;color:var(--strawink);min-height:44px}
+.review h3{font-size:17px;margin:14px 0 4px}
+.review ul{margin:0 0 8px;padding-left:20px}.review li{margin:3px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px);margin-bottom:18px}
+.src{font-size:13px;color:var(--mute);font-weight:600}
+.q h3{font:600 19px/1.4 "Source Sans 3",sans-serif;margin:6px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:16px/1.45 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;cursor:pointer}
+.opt b{font-family:Archivo,sans-serif;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--redbg);color:var(--red);font-size:13px}
+.opt:hover:not(:disabled){border-color:var(--red)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong b{background:var(--bad);color:#fff}
+.verdict{font-weight:700;margin:14px 0 6px}.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.why li{padding:10px 12px;border-radius:10px;border-left:4px solid var(--bad);background:var(--badbg);font-size:16px}
+.why li.c{border-color:var(--ok);background:var(--okbg)}
+.why .tag{font-weight:700;margin-right:4px}
+.why li.c .tag{color:var(--ok)}.why li .tag{color:var(--bad)}
+.simple{margin-top:12px;background:var(--bluebg);border-radius:12px;padding:12px 14px}
+.simple strong{display:block;color:var(--blue);font-family:Archivo,sans-serif;font-size:15px;margin-bottom:2px}
+.hide{display:none}
+.opt.sel{border-color:var(--red);background:var(--redbg)}.opt.sel b{background:var(--red);color:#fff}
+.tt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tto{justify-content:center;text-align:center;font-weight:700;min-height:56px;align-items:center}
+.lead{margin:0 0 10px;color:var(--mute)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.chip{text-align:left;font:600 15px/1.35 "Source Sans 3",sans-serif;padding:10px 14px;min-height:56px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.chip[aria-pressed=true],.chip:hover{border-color:var(--red)}.chip[aria-pressed=true]{background:var(--redbg)}
+.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.examintro{background:var(--straw);border-radius:14px;padding:6px 18px 18px}.examintro p{max-width:65ch}
+.timer{position:sticky;top:61px;z-index:4;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--band);color:#fff;border-radius:14px;padding:10px 16px;margin-bottom:18px}
+.clockbox b{font:800 28px Archivo,sans-serif;margin-left:6px;font-variant-numeric:tabular-nums}
+.timer.low{background:#c4122b}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.timer .btn.primary{background:#fff;color:var(--band);border-color:#fff}
+.btn.wide{width:100%;min-height:52px;font-size:17px}
+.resultbox{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;border-radius:16px;padding:22px}
+.resultbox.pass{background:var(--okbg);border:2px solid var(--ok)}.resultbox.fail{background:var(--badbg);border:2px solid var(--bad)}
+.resultbox .big{font:800 clamp(52px,10vw,76px)/1 Archivo,sans-serif}.resultbox.pass .big,.resultbox.pass h2{color:var(--ok)}.resultbox.fail .big,.resultbox.fail h2{color:var(--bad)}
+.resultbox h2{font-size:34px}.resultbox p{margin:6px 0 12px}
+@media(max-width:600px){.timer{top:61px}.clockbox b{font-size:24px}}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 40px}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Blood disorders study guide</h1>
+<p>Hemostasis, red blood cell, and white blood cell disorders. Pick an answer on each card to see why every option is right or wrong, plus a plain-English version.</p>
+</div>
+<svg viewBox="0 0 900 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><radialGradient id="rbc" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e8505f"/><stop offset=".55" stop-color="#c41d30"/><stop offset="1" stop-color="#7d0c1a"/></radialGradient>
+<g id="c"><ellipse rx="34" ry="30" fill="url(#rbc)"/><ellipse rx="15" ry="12" fill="#8f1222" opacity=".55"/></g>
+<g id="p"><ellipse rx="9" ry="5" fill="#f4d88a"/></g></defs>
+<use href="#c" x="60" y="70"/><use href="#c" x="150" y="85"/><use href="#p" x="210" y="55"/><use href="#c" x="270" y="72"/>
+<use href="#c" x="380" y="90"/><use href="#p" x="440" y="62"/><use href="#c" x="500" y="66"/><use href="#c" x="610" y="88"/>
+<use href="#p" x="665" y="50"/><use href="#c" x="720" y="70"/><use href="#c" x="830" y="84"/><use href="#p" x="880" y="58"/>
+</svg>
+</header>
+<nav><div class="in" id="tabs" role="tablist"></div></nav>
+<main id="main"></main>
+<footer>Questions marked "Slide" come from Dr. Mar's decks; "Extra practice" questions were added to cover topics the slides teach but don't quiz. Answer keys were written for this guide, so confirm anything you're unsure of with your instructor.</footer>
+
+<script>
+{
+const CH = [
+{id:"hemostasis",tab:"Ch 22 Hemostasis",title:"Disorders of hemostasis",
+review:[
+["Normal sequence","Vessel spasm (vasoconstriction) → platelet plug (adhesion, activation, aggregation) → coagulation (fibrin stabilizes plug) → clot retraction → dissolution (fibrinolysis).","von Willebrand factor (vWF) helps platelets stick to the injured wall and stabilizes factor VIII.","Cascade endpoint: factor X activation → thrombin → fibrin → stable clot. Intrinsic (XII, XI, IX, VIII) and extrinsic (VII, tissue factor) pathways meet at X.","Liver makes most clotting proteins; vitamin K is needed for several factors.","Natural anticoagulants: antithrombin, protein C + protein S, intact endothelium. Fibrinolysis: plasminogen → plasmin digests fibrin."],
+["Bleeding","Platelet problem → small-vessel/mucocutaneous bleeding: petechiae, purpura, nose/gum bleeding.","Coagulation-factor problem → deeper, more persistent bleeding (hematomas).","Thrombocytopenia causes: decreased production, increased destruction/consumption, splenic sequestration. Examples: ITP (immune), drug-induced, TTP (small clots use up platelets, RBCs break).","Hemophilia A = factor VIII; Hemophilia B = factor IX; von Willebrand disease = vWF.","Vascular: vitamin C deficiency (weak collagen), aging, cortisol excess."],
+["Thrombosis and DIC","Hypercoagulability: endothelial/flow disturbance, stasis, procoagulant state (pregnancy, cancer, surgery, immobility).","Arterial thrombi: endothelial injury, turbulent flow, platelets. Venous thrombi: stasis and clotting factors. Either can become an embolus.","DIC: widespread clotting consumes platelets and factors → microclots AND bleeding. Triggers: sepsis/shock, obstetric complications, cancer, major trauma/surgery."]],
+qs:[
+{s:"Slide 5",q:"A blood vessel is injured. Which event occurs first as part of normal hemostasis?",o:["Conversion of fibrinogen to fibrin","Vessel vasoconstriction","Clot dissolution","Breakdown of fibrin by plasmin"],a:1,
+w:["Fibrin formation is stage 3 (coagulation). It happens after the vessel spasm and the platelet plug.","Vessel spasm is stage 1. Endothelial injury triggers brief vasoconstriction within seconds, which cuts blood loss while the plug forms.","Clot dissolution is the last stage. It only happens after the vessel has healed.","Plasmin breaking down fibrin is fibrinolysis, which is also the final stage, not the first."],
+e:"Picture a leaking garden hose. First you pinch the hose to slow the water (vessel spasm). Then you press your thumb on the hole (platelet plug). Then you wrap tape around it (fibrin). Once the hose is fixed, you peel the tape off (dissolution). Pinching always comes first."},
+{s:"Slide 9",q:"A patient has a disorder that prevents platelets from adhering normally to an injured vessel wall. Which hemostatic component is most directly involved?",o:["Albumin","von Willebrand factor","Erythropoietin","Plasmin"],a:1,
+w:["Albumin is a plasma protein that holds fluid in the vessels (oncotic pressure). It has no role in sticking platelets to the wall.","von Willebrand factor bridges platelets to the damaged vessel surface, so a problem with adhesion points straight to vWF.","Erythropoietin is a kidney hormone that tells the marrow to make red blood cells. It has nothing to do with platelet adhesion.","Plasmin is the enzyme that digests fibrin to dissolve clots. It acts at the end of hemostasis, not at adhesion."],
+e:"Platelets can't stick to a wall by themselves. von Willebrand factor is like double-sided tape: one side grabs the torn vessel wall, the other grabs the platelet. No tape, no sticking."},
+{s:"Slide 13",q:"A patient with severe liver dysfunction develops abnormal bleeding. Which mechanism best explains this finding?",o:["Increased erythropoietin production","Reduced synthesis of clotting factors","Excess platelet production","Increased hemoglobin binding"],a:1,
+w:["Erythropoietin comes mostly from the kidney and affects red cell production. It would not cause bleeding.","The liver makes most coagulation proteins. A failing liver makes fewer clotting factors, so fibrin can't form well and the patient bleeds.","Liver disease does not cause extra platelets. And more platelets would make bleeding less likely, not more.","Hemoglobin binding relates to oxygen transport, not to clot formation."],
+e:"The liver is the factory that builds most of the body's clotting proteins. If the factory breaks down, the shelves run empty, and the body can't build a solid clot when it needs one."},
+{s:"Slide 20",q:"Which finding is most consistent with a platelet-related bleeding disorder?",o:["Petechiae on the lower legs","Deep tissue hematoma after minor trauma","Unilateral calf swelling","Sudden loss of arterial pulse"],a:0,
+w:["Petechiae (pinpoint red dots) are classic small-vessel bleeding, the typical pattern when platelets are low or don't work.","Deep bleeding into tissues after minor injury fits a clotting-factor problem such as hemophilia, not a platelet problem.","One swollen calf suggests a deep vein thrombosis: too much clotting, not bleeding.","A sudden lost pulse suggests an arterial clot or embolus blocking flow: again too much clotting."],
+e:"Platelets patch the tiniest leaks in the smallest blood vessels every day. When there aren't enough, those tiny leaks show up on the skin as little red pin dots, often on the legs."},
+{s:"Slide 25",q:"Which patient has a major risk factor for venous thrombosis because of blood-flow stasis?",o:["A patient ambulating frequently after surgery","A patient on prolonged bed rest after major surgery","A patient with seasonal allergies","A patient with iron-deficiency anemia"],a:1,
+w:["Walking contracts the calf muscles, which squeeze the leg veins and keep blood moving. That lowers clot risk.","Prolonged bed rest means sluggish venous flow (stasis), and major surgery adds a procoagulant state. Both raise venous clot risk.","Seasonal allergies don't slow venous blood flow or change clotting.","Iron-deficiency anemia is a red-cell problem. It doesn't cause stasis."],
+e:"Water that sits still in a pond gets stagnant. Blood that sits still in the leg veins tends to clot. Walking acts like a pump that keeps it moving; lying in bed for days turns that pump off."},
+{s:"Slide 28",q:"A critically ill patient develops oozing from IV sites, new petechiae, and impaired organ perfusion. Which mechanism best explains why DIC can cause both clotting and bleeding?",o:["The bone marrow stops producing red blood cells","Widespread coagulation consumes platelets and clotting factors","Plasma albumin becomes excessively elevated","The spleen releases excessive platelets"],a:1,
+w:["Marrow failure to make red cells is aplastic-type anemia. It would not explain widespread clots or oozing.","In DIC, clotting switches on everywhere in tiny vessels. Those microclots block organ blood flow, and they use up platelets and clotting factors, so the patient also bleeds.","Albumin levels have nothing to do with clotting or bleeding here.","Releasing extra platelets would reduce bleeding, the opposite of what's happening."],
+e:"Imagine using every bandage in the house on hundreds of tiny paper cuts at once. The bandages are all used up, so when a real wound bleeds there's nothing left. DIC makes tiny clots everywhere, burns through the clotting supplies, and then the body bleeds."},
+{s:"Extra practice",q:"A patient has an inherited deficiency of factor VIII. Which disorder is this?",o:["Hemophilia A","Hemophilia B","Vitamin K deficiency","Immune thrombocytopenia"],a:0,
+w:["Hemophilia A is the inherited lack of factor VIII.","Hemophilia B is the inherited lack of factor IX.","Vitamin K deficiency is acquired, and it lowers several factors, not just factor VIII by inheritance.","ITP is immune destruction of platelets, not a clotting-factor deficiency."],
+e:"Clotting factors are numbered workers on an assembly line. Hemophilia A means worker number 8 never shows up. Hemophilia B means worker number 9 never shows up. Memory trick: A comes before B, and 8 comes before 9."},
+{s:"Extra practice",q:"Which enzyme digests fibrin so a clot can dissolve after healing?",o:["Thrombin","Plasmin","Antithrombin","von Willebrand factor"],a:1,
+w:["Thrombin builds clots by turning fibrinogen into fibrin. It does the opposite job.","Plasmin is the active enzyme (made from plasminogen) that digests fibrin during fibrinolysis.","Antithrombin is a natural anticoagulant that shuts off thrombin. It stops new clotting but doesn't digest fibrin.","vWF helps platelets stick. It doesn't break clots down."],
+e:"A clot is a temporary scab inside the vessel. Plasmin is the cleanup crew that cuts the fibrin net apart once the damage is repaired."},
+{s:"Extra practice",q:"Why can vitamin C deficiency cause easy bleeding?",o:["It destroys platelets","It impairs collagen synthesis, weakening vessel support","It blocks factor VIII production","It activates too much plasmin"],a:1,
+w:["Vitamin C deficiency doesn't destroy platelets; the platelet count can be normal.","Vitamin C is needed to make collagen. Weak collagen means fragile small vessels that rupture easily: a vascular cause of bleeding.","Factor VIII deficiency is hemophilia A, which is inherited and unrelated to vitamin C.","Plasmin activity isn't the problem; the vessel wall itself is weak."],
+e:"Collagen is like the rebar inside concrete walls. Without vitamin C, the body can't make good rebar, so blood vessel walls crumble and leak even though the blood itself clots fine."},
+{s:"Extra practice",q:"Which description fits thrombotic thrombocytopenic purpura (TTP)?",o:["The immune system destroys platelets without clot formation","Small clots use up platelets, reduce organ blood flow, and break red cells","Inherited lack of factor IX","An enlarged spleen holds extra platelets"],a:1,
+w:["Immune platelet destruction is ITP, a different disorder.","In TTP, small clots form throughout small vessels, consuming platelets and starving organs of blood. Red cells get sliced as they squeeze past the clots.","Lack of factor IX is hemophilia B.","Platelets held in an enlarged spleen is sequestration, not TTP."],
+e:"In TTP, tiny clots pop up in little vessels like debris in a narrow pipe. The clots eat up the platelets, block blood from reaching organs, and red cells get torn as they squeeze by."},
+{s:"Extra practice",q:"Arterial thrombi are most strongly associated with which conditions?",o:["Venous stasis","Endothelial injury, turbulent flow, and platelet adherence","Low vitamin K levels","Iron-deficiency anemia"],a:1,
+w:["Stasis is the main driver of venous clots, not arterial clots.","Arteries carry fast, high-pressure flow. Clots form there where the lining is damaged and flow turns turbulent, letting platelets stick.","Low vitamin K causes bleeding, not clots.","Iron-deficiency anemia is a red-cell problem and not a main arterial clot risk."],
+e:"Arteries are fast rivers; clots there start where the riverbank is damaged and water churns. Veins are slow streams; clots there start where water sits still."},
+{s:"Extra practice",q:"Which natural anticoagulant inactivates thrombin and selected activated clotting factors?",o:["Antithrombin","Fibrinogen","von Willebrand factor","Factor X"],a:0,
+w:["Antithrombin switches off thrombin and some activated factors, keeping clotting local to the injury.","Fibrinogen is the raw material that becomes fibrin. It promotes clotting.","vWF helps platelets stick. It promotes clotting.","Factor X is part of the clotting cascade itself. It promotes clotting."],
+e:"Clotting is a fire you want only at the injury. Antithrombin is the firefighter that puts out sparks so the clot doesn't spread through the whole bloodstream."}
+]},
+{id:"rbc",tab:"Ch 23 Red cells",title:"Disorders of red blood cells",
+review:[
+["Normal red cells","Biconcave shape: more surface area for gas exchange, flexible for capillaries. Hemoglobin carries most of the oxygen.","Adult Hgb: 2 alpha + 2 beta globin chains, each with a heme group containing iron (where O2 binds).","Low tissue O2 → kidney releases EPO → marrow makes more RBCs. Needs iron, B12, folate, healthy marrow.","RBCs live about 120 days. Spleen removes old cells; iron and amino acids recycle; heme → bilirubin → liver → bile.","CBC: Hgb (carrying capacity), Hct (% of blood that is RBCs), reticulocytes (young RBCs; shows if marrow is responding)."],
+["Anemia","Low RBC mass and/or Hgb → reduced O2-carrying capacity. Compensation: ↑ HR, cardiac output, breathing.","Symptoms: fatigue, weakness, exertional dyspnea, palpitations, dizziness, pallor. Rapid loss is tolerated worse than slow anemia.","Three mechanisms: blood loss, decreased production, increased destruction.","Iron deficiency: microcytic, hypochromic (small, pale). B12/folate: megaloblastic, macrocytic (large); only B12 causes neuro signs (pernicious anemia = no intrinsic factor).","Chronic inflammation: iron locked in storage + weaker marrow response to EPO. Aplastic: marrow failure → anemia + neutropenia + thrombocytopenia."],
+["Destruction, abnormal hemoglobin, polycythemia","Hemolysis: intrinsic (membrane, enzyme, Hgb defects) or extrinsic (immune, infection, toxins, trauma). Clues: ↑ bilirubin, jaundice, ↑ reticulocytes.","G6PD deficiency: inherited; oxidative stress (e.g., infection) → hemolysis.","Sickle cell: beta-globin mutation → HbS polymerizes when O2 is low → hemolysis + vessel blockage. Pain crises, acute chest syndrome, stroke, infection.","Thalassemia: too little alpha or beta globin → small pale cells (different mechanism from iron deficiency).","Polycythemia: relative (low plasma volume), primary (polycythemia vera, marrow), secondary (↑ EPO from chronic hypoxia). ↑ viscosity → thrombosis risk."]],
+qs:[
+{s:"Slide 4",q:"A patient has a normal oxygen saturation but a markedly decreased hemoglobin level. Which problem should the nurse anticipate?",o:["Excessive carbon dioxide production","Reduced oxygen-carrying capacity of the blood","Increased platelet aggregation","Decreased plasma oncotic pressure"],a:1,
+w:["Low hemoglobin doesn't make the body produce more CO2.","Saturation tells you how full each hemoglobin is; it doesn't tell you how much hemoglobin there is. Little hemoglobin means little total oxygen carried, even at 100% saturation.","Platelet aggregation is a clotting issue unrelated to hemoglobin level.","Oncotic pressure comes mainly from albumin, not hemoglobin."],
+e:"Think of hemoglobin as delivery trucks for oxygen. The saturation number tells you each truck is full. But if you only have a few trucks, very little oxygen gets delivered, no matter how full each one is."},
+{s:"Slide 6",q:"A patient with chronic kidney disease develops anemia. Which mechanism best explains this finding?",o:["Increased destruction of mature RBCs in the spleen","Reduced erythropoietin stimulation of bone marrow","Excessive production of bilirubin","Increased intestinal absorption of iron"],a:1,
+w:["Splenic destruction is hemolysis. It isn't the reason kidney disease causes anemia.","Damaged kidneys make less erythropoietin (EPO), so the marrow gets a weaker signal to make red cells.","Bilirubin is a breakdown product of red cells. It's a clue to hemolysis, not a cause of anemia.","Absorbing more iron would help red cell production, not cause anemia."],
+e:"The kidneys sense low oxygen and send a text message (EPO) to the bone marrow saying \"make more red cells.\" Sick kidneys stop sending the message, so the marrow doesn't know to make more."},
+{s:"Slide 9",q:"A patient with a hemolytic anemia develops jaundice. Which process most directly contributes to the jaundice?",o:["Decreased platelet production","Increased breakdown of heme to bilirubin","Decreased erythropoietin secretion","Increased plasma albumin synthesis"],a:1,
+w:["Platelets have nothing to do with jaundice.","Hemolysis destroys many red cells at once. Their heme becomes bilirubin faster than the liver can clear it, and bilirubin is yellow.","Less EPO lowers red cell production. It doesn't turn skin yellow.","Albumin synthesis doesn't cause jaundice."],
+e:"When red cells are broken down, part of them turns into a yellow pigment called bilirubin. Break down too many cells at once and the yellow pigment builds up, turning the skin and eyes yellow."},
+{s:"Slide 11",q:"A patient has anemia after acute blood loss. Which laboratory response would indicate that the bone marrow is responding appropriately?",o:["Decreased reticulocyte count","Increased reticulocyte count","Decreased bilirubin level","Increased platelet destruction"],a:1,
+w:["Fewer reticulocytes would mean the marrow is NOT keeping up, which is the opposite of an appropriate response.","Reticulocytes are young red cells. A rise shows the marrow is ramping up production to replace what was lost.","Bilirubin reflects red-cell breakdown, not marrow production.","Platelet destruction is unrelated to the marrow's red-cell response."],
+e:"Reticulocytes are \"baby\" red blood cells. After a big blood loss, seeing lots of babies in the blood means the factory got the message and is working overtime."},
+{s:"Slide 13",q:"Which patient with anemia should the nurse assess first?",o:["A patient with chronic anemia who reports mild fatigue after walking","A patient with a low hemoglobin who reports new chest pain and shortness of breath","A patient with iron deficiency who reports craving ice","A patient with stable anemia who reports pale nail beds"],a:1,
+w:["Mild fatigue with exertion is expected in chronic anemia and is stable.","New chest pain and shortness of breath suggest the heart and tissues aren't getting enough oxygen. That's acute and potentially life-threatening.","Craving ice (pica) is a known iron-deficiency symptom but isn't dangerous.","Pale nail beds are an expected finding in stable anemia."],
+e:"When oxygen runs short, the heart is one of the first organs to complain. New chest pain plus trouble breathing is the heart saying \"I'm not getting enough,\" which is an emergency. The other patients have expected, steady symptoms."},
+{s:"Slide 15",q:"A patient has had slow gastrointestinal bleeding for several months. Which anemia mechanism should the nurse connect to this history?",o:["Chronic blood loss with progressive iron depletion","Acute hemolysis from RBC membrane rupture","Excess erythropoietin production","Abnormal beta-globin polymerization"],a:0,
+w:["Slow, ongoing bleeding drains iron a little at a time. Eventually there isn't enough iron to make hemoglobin.","Hemolysis is destruction inside the body, not loss of blood out of it.","Extra EPO would increase red cells, not cause anemia.","Beta-globin polymerization describes sickle cell disease, which is inherited."],
+e:"Every drop of blood lost carries iron with it. A slow leak for months is like small withdrawals from a bank account: eventually the iron account is empty and the body can't build new hemoglobin."},
+{s:"Slide 17",q:"Which finding most strongly supports iron-deficiency anemia?",o:["Large RBCs with neurologic changes","Small pale RBCs with a history of chronic blood loss","Normal RBC morphology with increased blood viscosity","Sickled RBCs during hypoxia"],a:1,
+w:["Large cells plus nerve symptoms point to vitamin B12 deficiency.","Too little iron means too little hemoglobin, so cells come out small (microcytic) and pale (hypochromic). Chronic blood loss is the classic cause.","Thick blood with normal cells suggests polycythemia.","Sickled cells under low oxygen point to sickle cell disease."],
+e:"Iron is the red paint for red blood cells. Without enough paint, the cells come out smaller and paler."},
+{s:"Slide 19",q:"A patient with macrocytic anemia also reports numbness and tingling in the feet. Which deficiency is most consistent with these findings?",o:["Iron","Vitamin B12","Vitamin K","Albumin"],a:1,
+w:["Iron deficiency makes small (microcytic) cells and doesn't cause nerve damage.","B12 is needed for DNA synthesis (so cells grow too large) and for healthy nerves. Large cells plus tingling is the classic B12 picture.","Vitamin K is for clotting factors, not red cell size.","Albumin isn't a vitamin and doesn't cause macrocytic anemia."],
+e:"Vitamin B12 has two jobs: helping cells divide properly and keeping nerves healthy. Without it, red cells grow too big and nerves misfire, causing numbness and tingling. Folate deficiency also makes big cells but doesn't hurt the nerves."},
+{s:"Slide 22",q:"A patient with aplastic anemia has fatigue, petechiae, and recurrent infections. Which explanation best connects these findings?",o:["Excessive RBC production increases blood viscosity","Bone marrow failure reduces RBCs, WBCs, and platelets","Vitamin B12 deficiency increases platelet aggregation","Hemolysis increases all blood cell production"],a:1,
+w:["Excess red cells is polycythemia, which wouldn't cause infections or petechiae.","The marrow makes all three cell types. Low RBCs → fatigue; low WBCs → infections; low platelets → petechiae.","B12 deficiency doesn't increase platelet aggregation.","Hemolysis destroys red cells; it doesn't explain infections or bleeding."],
+e:"The bone marrow is one factory with three product lines: red cells, white cells, and platelets. Shut down the factory and you get three shortages at once: tiredness, infections, and bleeding spots."},
+{s:"Slide 24",q:"Which combination most strongly suggests increased RBC destruction?",o:["Low reticulocytes and no bilirubin change","Increased reticulocytes with elevated bilirubin","High platelet count with low hematocrit","Low erythropoietin with normal bilirubin"],a:1,
+w:["Low reticulocytes with no bilirubin rise point to a production problem, not destruction.","Destroyed cells raise bilirubin, and the marrow responds by sending out more reticulocytes. That pair is the destruction signature.","This combination doesn't specifically indicate hemolysis.","Low EPO with normal bilirubin suggests a production problem (like kidney disease)."],
+e:"When cells are being destroyed, you see two footprints: the trash pile grows (bilirubin up) and the factory works harder to replace them (more baby cells)."},
+{s:"Slide 27",q:"A patient with sickle cell disease develops sudden chest pain, fever, cough, and shortness of breath. Which complication is most concerning?",o:["Iron-deficiency anemia","Acute chest syndrome","Pernicious anemia","Relative polycythemia"],a:1,
+w:["Iron deficiency develops slowly and wouldn't cause sudden chest pain and fever.","Acute chest syndrome happens when sickled cells block lung vessels. Chest pain, fever, cough, and dyspnea in sickle cell disease is an emergency.","Pernicious anemia is B12 malabsorption with nerve symptoms, not acute chest symptoms.","Relative polycythemia comes from low plasma volume, such as dehydration."],
+e:"Sickle cells are stiff and curved, so they jam in small vessels. When they jam inside the lungs, the person can't get oxygen in, and it can quickly become life-threatening."},
+{s:"Slide 29",q:"Which statement best differentiates thalassemia from iron-deficiency anemia?",o:["Thalassemia results from decreased globin-chain synthesis","Thalassemia is caused by loss of intrinsic factor","Iron deficiency causes abnormal HbS polymerization","Iron deficiency always causes pancytopenia"],a:0,
+w:["Thalassemia is an inherited shortage of alpha or beta globin chains. Iron deficiency is a shortage of iron. Both give small pale cells, but the missing ingredient differs.","Loss of intrinsic factor is pernicious anemia (B12).","HbS polymerization is sickle cell disease.","Iron deficiency affects red cells; pancytopenia (all lines low) suggests marrow failure."],
+e:"Hemoglobin is built from two parts: protein chains and iron. In thalassemia, the body can't make enough chains. In iron deficiency, it doesn't have enough iron. Either way the cells come out small and pale."},
+{s:"Slide 31",q:"Which patient finding is most consistent with secondary polycythemia?",o:["Elevated RBC mass associated with chronic hypoxia","Low RBC mass after acute hemorrhage","Macrocytic cells caused by intrinsic factor deficiency","Pancytopenia caused by bone marrow suppression"],a:0,
+w:["Chronic low oxygen raises EPO, which pushes the marrow to make extra red cells. That's secondary polycythemia.","Low RBC mass after bleeding is anemia, the opposite.","That describes pernicious anemia.","That describes aplastic anemia."],
+e:"If the body is always short on oxygen (from lung disease, for example), the kidneys keep shouting \"make more red cells.\" The marrow obeys, and the blood ends up with too many."},
+{s:"Slide 33",q:"The nurse reviews four patients. Which patient should be assessed first?",o:["A patient with iron deficiency who reports fatigue when climbing stairs","A patient with vitamin B12 deficiency who reports chronic numbness in both feet","A patient with sickle cell disease who has new dyspnea and chest pain","A patient with stable polycythemia who reports mild itching after a shower"],a:2,
+w:["Fatigue on stairs is expected with iron deficiency and is stable.","Chronic numbness is a known, long-standing B12 symptom, not a new emergency.","New dyspnea and chest pain in sickle cell disease may be acute chest syndrome, a life-threatening emergency.","Itching after a warm shower is a known polycythemia symptom and isn't acute."],
+e:"Pick the patient whose problem is new and could quickly get worse. Everyone else has an old, expected symptom. A sickle cell patient who suddenly can't breathe could be in danger right now."},
+{s:"Slide 34 case",q:"Worsening fatigue and exertional dyspnea. Hgb and Hct are low, reticulocytes are low, and there's no evidence of bleeding. What is the most likely mechanism?",o:["Acute blood loss","Hemolysis","Decreased RBC production","Polycythemia"],a:2,
+w:["No bleeding is present, and acute loss would normally trigger a reticulocyte rise.","Hemolysis would raise reticulocytes (and bilirubin) as the marrow compensates.","Low reticulocytes during anemia means the marrow isn't responding, so the core problem is production.","Polycythemia means too many red cells; this patient has too few."],
+e:"If you're short on red cells and the marrow isn't sending out baby cells to fix it, the factory itself is the problem."},
+{s:"Slide 36, Patient A",q:"Months of GI blood loss, fatigue, and small, pale RBCs. What is the mechanism?",o:["Loss / deficient production (iron deficiency)","Increased destruction","Increased production","Abnormal globin chains (thalassemia)"],a:0,
+w:["Chronic bleeding drains iron, so production of hemoglobin falls: iron-deficiency anemia.","There's no jaundice or high bilirubin to suggest destruction.","Increased production would raise RBC mass, not lower it.","Thalassemia also gives small pale cells, but it's inherited; the bleeding history points to iron deficiency."],
+e:"A slow leak plus small pale cells is the textbook story of running out of iron."},
+{s:"Slide 36, Patient B",q:"Jaundice, elevated bilirubin, and increased reticulocytes. What is the mechanism?",o:["Loss / deficient production","Increased destruction (hemolysis)","Increased production","Marrow failure"],a:1,
+w:["Deficient production would show low reticulocytes.","High bilirubin (from broken cells) plus more reticulocytes (marrow compensating) is the hemolysis pattern.","Increased production alone wouldn't cause jaundice.","Marrow failure would show low reticulocytes."],
+e:"Yellow skin from broken-down cells plus a factory working overtime: cells are being destroyed too early."},
+{s:"Slide 36, Patient C",q:"Chronic hypoxia, elevated RBC mass, and increased viscosity. What is the mechanism?",o:["Loss / deficient production","Increased destruction","Increased production (secondary polycythemia)","Relative polycythemia from dehydration"],a:2,
+w:["This patient has too many red cells, not too few.","There's no sign of destruction.","Chronic hypoxia raises EPO, which drives the marrow to overproduce red cells.","Relative polycythemia means RBC mass is NOT truly increased; here it is."],
+e:"Constant low oxygen keeps the \"make more\" signal on, so the blood gets crowded and thick."},
+{s:"Extra practice",q:"What is the main job of the G6PD enzyme in red blood cells?",o:["Protecting red cells from oxidative damage","Binding oxygen to heme","Making erythropoietin","Converting bilirubin for excretion"],a:0,
+w:["G6PD helps red cells defend against oxidative stress. Without it, infection or other stressors can destroy them early.","Oxygen binds to iron in heme; that isn't G6PD's job.","EPO is made by the kidney.","The liver conjugates bilirubin."],
+e:"G6PD is like a rust-proof coating on red cells. People born without enough of it have cells that \"rust\" and break apart when the body is under stress, like during an infection."},
+{s:"Extra practice",q:"How does chronic inflammation cause anemia?",o:["It destroys red cells in the spleen","It keeps iron in storage and weakens the marrow's response to EPO","It blocks vitamin B12 absorption","It causes chronic blood loss"],a:1,
+w:["Splenic destruction is a hemolysis mechanism, not the inflammation mechanism.","Long-term inflammation locks iron away so less is available for hemoglobin, and the marrow responds less to EPO.","B12 absorption problems are pernicious anemia.","Inflammation itself isn't blood loss."],
+e:"During long-term inflammation, the body hides its iron in a locked closet and the marrow stops listening to the \"make more cells\" message. Fewer red cells get made even though the iron technically exists."},
+{s:"Extra practice",q:"About how long do mature red blood cells circulate?",o:["7 days","30 days","120 days","365 days"],a:2,
+w:["Seven days is far too short; that's closer to the lifespan of a platelet.","Thirty days is too short for red cells.","Mature RBCs circulate for about 120 days before the spleen removes them.","A year is far too long."],
+e:"A red blood cell works for about four months, then gets retired and recycled."},
+{s:"Extra practice",q:"Which describes relative polycythemia?",o:["Marrow overproduces red cells on its own","Plasma volume falls, so RBC concentration only appears high","Kidneys make extra EPO from hypoxia","Red cells are destroyed too early"],a:1,
+w:["That's primary polycythemia (polycythemia vera).","In relative polycythemia, the liquid part of blood drops (as with dehydration) while RBC mass stays the same, so the concentration looks high.","That's secondary polycythemia.","That's hemolysis."],
+e:"It's like making orange juice with less water: the juice looks stronger, but you didn't add any more oranges."}
+]},
+{id:"wbc",tab:"Ch 24 White cells",title:"Disorders of white blood cells and lymphoid tissues",
+review:[
+["Framework","Know the job: WBCs defend; lymphoid tissues support immune cells.","Locate the problem: marrow, circulating cells, lymph nodes, spleen, or plasma cells.","Too few functional cells → infection risk. Malignant cells → crowd out marrow, infiltrate tissues.","Myeloid lineage: neutrophils, eosinophils, basophils, monocytes/macrophages. Lymphoid: B cells, T cells, NK cells. Both from hematopoietic stem cells."],
+["Low counts and infection","Counts fall from reduced production or faster removal/destruction; the real issue is lost host defense.","Neutropenia: low neutrophils. Agranulocytosis: near-total loss. Signs: fever, chills, malaise, infection.","ANC = neutrophil reserve; infection risk rises as ANC falls and the longer it stays low. Fever may be the first clue.","Aplastic anemia: all three lines fall (anemia, neutropenia, thrombocytopenia).","Infectious mononucleosis: EBV, spread by saliva; fever, sore throat, generalized lymphadenopathy, atypical lymphocytes; teens/young adults; self-limited."],
+["Malignancies","Lymphomas (lymphoid tissue), leukemias (marrow/blood), plasma cell dyscrasias (monoclonal Ig).","Hodgkin: Reed–Sternberg cells, starts in one node region, spreads to contiguous nodes. Non-Hodgkin: mostly B cell, less orderly spread, extranodal.","Concerning nodes: painless, progressive, with night sweats and weight loss. Reactive nodes: tender, shrink as infection resolves.","Leukemia: ALL/CLL (lymphoid), AML/CML (myeloid). Acute = immature cells, rapid; chronic = more mature cells, slower. Causes infection, anemia, bleeding, infiltration.","Complications: leukostasis, tumor lysis syndrome, hyperuricemia, blast crisis.","Multiple myeloma: bone lesions, pain, fractures, hypercalcemia; marrow crowding; monoclonal protein; kidney injury."]],
+qs:[
+{s:"Slide 4",q:"A patient has a disorder involving neutrophil production. Which lineage is primarily affected?",o:["Lymphoid","Myeloid","Platelet","Erythroid"],a:1,
+w:["The lymphoid line makes B cells, T cells, and NK cells, not neutrophils.","Neutrophils belong to the myeloid line, along with eosinophils, basophils, and monocytes.","Platelets aren't a white-cell lineage.","The erythroid line makes red blood cells."],
+e:"White cells come from two family trees. The \"myeloid\" family includes neutrophils, the first-responder germ-eaters. The \"lymphoid\" family includes B and T cells, the specialists."},
+{s:"Slide 7",q:"A patient receiving myelosuppressive therapy has severe neutropenia. Which new finding requires the most immediate follow-up?",o:["Fatigue after walking","Temperature of 100.8°F (38.2°C)","Decreased appetite","Mild dry skin"],a:1,
+w:["Fatigue is common during therapy and isn't an emergency sign.","Fever in severe neutropenia may be the first and only sign of a serious infection that can quickly become sepsis.","Poor appetite is expected with treatment.","Dry skin is minor."],
+e:"Neutrophils are the body's germ-fighting soldiers. With almost none left, a fever may be the only alarm that germs are winning, and it needs action right away."},
+{s:"Slide 9",q:"Which nursing observation is most concerning in a patient with a very low absolute neutrophil count (ANC)?",o:["A new sore throat and chills","A small old bruise on the forearm","Mild fatigue at bedtime","Dry lips after sleeping"],a:0,
+w:["A new sore throat with chills suggests an active infection, which is the biggest danger when neutrophils are very low.","An old bruise is a minor, non-urgent finding.","Mild bedtime fatigue is normal.","Dry lips after sleep are minor."],
+e:"The ANC is your count of germ-fighting soldiers. When it's very low, any new sign of infection (sore throat, chills) means germs are getting through, so it's the top concern."},
+{s:"Slide 11",q:"A patient with aplastic anemia has fatigue, recurrent infections, and petechiae. Which explanation best connects these findings?",o:["Excess antibody production","Failure of bone marrow production affecting multiple cell lines","Increased erythropoietin secretion","Excessive fibrin formation"],a:1,
+w:["Extra antibodies wouldn't cause fatigue, infections, and petechiae together.","Marrow failure lowers red cells (fatigue), white cells (infections), and platelets (petechiae) at once.","More EPO would encourage red cell production, not cause these problems.","Excess fibrin relates to clotting disorders like DIC."],
+e:"One broken factory, three empty shelves: not enough red cells (tired), white cells (sick a lot), or platelets (bruise and bleed)."},
+{s:"Slide 13",q:"Which patient pattern is most consistent with infectious mononucleosis?",o:["Older adult with painless progressive node enlargement and weight loss","Young adult with fever, sore throat, generalized lymphadenopathy, and atypical lymphocytes","Patient with petechiae and isolated thrombocytopenia","Patient with severe bone pain and hypercalcemia"],a:1,
+w:["Painless, growing nodes with weight loss suggest lymphoma.","EBV mono classically hits teens and young adults with fever, sore throat, swollen nodes throughout the body, and atypical lymphocytes.","Isolated low platelets suggests a platelet disorder such as ITP.","Bone pain with high calcium suggests multiple myeloma."],
+e:"Mono is the \"kissing disease\" caused by a virus spread through saliva. Young people get a fever, a bad sore throat, and swollen glands, and it usually goes away on its own."},
+{s:"Slide 15",q:"A patient with acute leukemia develops pallor, repeated infections, and easy bruising. Which mechanism best explains the combination?",o:["Excess mature leukocytes improve marrow function","Malignant cells interfere with normal blood-cell maturation","Lymph nodes produce excessive red cells","Platelets convert into leukemic cells"],a:1,
+w:["Leukemic cells are immature and dysfunctional, and they impair the marrow rather than improve it.","Leukemic cells crowd the marrow and block normal cells from developing: fewer RBCs (pallor), working WBCs (infections), and platelets (bruising).","Lymph nodes don't make red cells.","Platelets don't turn into leukemic cells."],
+e:"Cancer cells take over the bone marrow like weeds in a garden, crowding out the healthy plants. The body ends up short on every normal blood cell."},
+{s:"Slide 17",q:"Which assessment pattern is most concerning for a lymphoid malignancy?",o:["Tender cervical nodes during a cold that resolve","Painless progressive lymph node enlargement with night sweats and weight loss","One day of sore throat and fever","Transient node enlargement after vaccination"],a:1,
+w:["Tender nodes that go away with a cold are a normal reaction to infection.","Painless, growing nodes plus night sweats and weight loss is the warning pattern for lymphoma.","A one-day sore throat and fever fits a simple infection.","Temporary swelling after a vaccine is the immune system doing its job."],
+e:"Lymph nodes that swell and hurt during a cold are just working hard. Nodes that keep growing without pain, plus sweating at night and losing weight, are a red flag for cancer."},
+{s:"Slide 21",q:"Which finding is most specifically associated with Hodgkin lymphoma?",o:["Reed–Sternberg cells in lymph node tissue","Any elevated white blood cell count","A low platelet count","Hypercalcemia from bone destruction"],a:0,
+w:["Reed–Sternberg cells are the hallmark cells that identify Hodgkin lymphoma.","A high WBC count has many causes, such as infection.","Low platelets are nonspecific.","Hypercalcemia from bone destruction points to multiple myeloma."],
+e:"Hodgkin lymphoma has a signature \"fingerprint\" cell under the microscope called the Reed–Sternberg cell. Finding it is what makes it Hodgkin."},
+{s:"Slide 23",q:"Which description best fits an acute leukemia?",o:["Slow proliferation of well-differentiated cells only","Rapid accumulation of immature, poorly functioning cells","Isolated enlargement of one lymph node","Excess production of normal platelets"],a:1,
+w:["Slow growth of more mature cells describes chronic leukemia.","Acute leukemia is dominated by immature cells (blasts) that pile up quickly and don't work.","A single enlarged node fits lymphoma more than leukemia.","Leukemia doesn't produce excess normal platelets."],
+e:"Acute leukemia is a flood of \"baby\" cells that never grow up and can't do their jobs. It moves fast. Chronic leukemia involves more grown-up cells and moves slowly."},
+{s:"Slide 25",q:"Which patient with leukemia should the nurse assess first?",o:["Patient reporting fatigue after bathing","Patient with new fever and shaking chills","Patient with a small old bruise","Patient asking about meal choices"],a:1,
+w:["Fatigue after bathing is expected with anemia from leukemia.","New fever with shaking chills may signal sepsis in a patient with poor immune defense.","An old small bruise isn't urgent.","A meal question isn't urgent."],
+e:"Leukemia patients have weak germ defenses. A new fever with shaking means an infection may be spreading through the blood, which can become deadly fast."},
+{s:"Slide 27",q:"After treatment for a high-burden leukemia, which change most strongly suggests a complication from rapid tumor-cell destruction?",o:["New metabolic abnormalities with rising uric acid","Improved appetite","Decreased lymph node tenderness","Stable hemoglobin"],a:0,
+w:["Tumor lysis syndrome dumps cell contents into the blood, causing metabolic changes and rising uric acid that can injure the kidneys.","Better appetite is a good sign.","Less node tenderness suggests improvement.","Stable hemoglobin isn't a complication."],
+e:"When treatment kills a huge number of cancer cells at once, they burst and spill their insides into the blood. The kidneys get overwhelmed trying to clean up, and lab values like uric acid shoot up."},
+{s:"Slide 29",q:"Which cluster is most consistent with multiple myeloma?",o:["Bone pain, anemia, recurrent infections, and renal dysfunction","Sore throat, tender nodes, and a 2-day fever","Isolated petechiae with normal hemoglobin","Painless leg edema after a long flight"],a:0,
+w:["Myeloma plasma cells destroy bone (pain), crowd the marrow (anemia), impair normal antibodies (infections), and damage the kidneys with abnormal protein.","That fits a short viral or bacterial infection.","Isolated petechiae suggests a platelet problem.","Leg swelling after a flight raises concern for a clot (DVT)."],
+e:"Myeloma is a cancer of antibody-making cells. They eat away at bones, crowd out normal blood cells, make useless antibodies so infections slip through, and clog the kidneys with junk protein."},
+{s:"Slide 31, Patient A",q:"Severe neutropenia + fever + chills. What is the white cell problem?",o:["Neutropenia with likely infection","Lymphoma","Acute leukemia","Multiple myeloma"],a:0,
+w:["Too few neutrophils plus fever and chills means defense has failed and infection is likely.","Lymphoma would present with persistent painless nodes and constitutional symptoms.","Leukemia would add anemia, bruising, and blasts.","Myeloma would add bone pain, hypercalcemia, and kidney problems."],
+e:"No soldiers plus signs of a fight (fever and chills) means germs are winning."},
+{s:"Slide 31, Patient B",q:"Painless progressive lymphadenopathy + night sweats + weight loss. What is the white cell problem?",o:["Neutropenia with infection","Lymphoma (lymphoid malignancy)","Infectious mononucleosis","Multiple myeloma"],a:1,
+w:["Neutropenia presents with infection, not growing nodes.","Painless, growing nodes with constitutional symptoms is the lymphoma pattern.","Mono nodes are tender, come with sore throat and fever, and resolve.","Myeloma centers on bone, calcium, and kidneys."],
+e:"Glands that keep growing without hurting, plus night sweats and weight loss, point to cancer of the lymph system."},
+{s:"Slide 31, Patient C",q:"Fatigue + repeated infections + easy bruising + blasts. What is the white cell problem?",o:["Infectious mononucleosis","Lymphoma","Acute leukemia","Neutropenia alone"],a:2,
+w:["Mono shows atypical lymphocytes, not blasts, and doesn't cause easy bruising.","Lymphoma centers on lymph nodes.","Blasts (immature cells) in the blood plus problems in all three cell lines is acute leukemia crowding the marrow.","Neutropenia alone wouldn't explain fatigue, bruising, and blasts."],
+e:"Immature cancer cells flooding the blood, plus shortages of every normal blood cell: that's acute leukemia."},
+{s:"Slide 31, Patient D",q:"Bone pain + anemia + hypercalcemia + renal dysfunction. What is the white cell problem?",o:["Acute leukemia","Hodgkin lymphoma","Multiple myeloma","Aplastic anemia"],a:2,
+w:["Leukemia would show blasts, bleeding, and infection rather than bone and calcium problems.","Hodgkin centers on lymph nodes and Reed–Sternberg cells.","Bone destruction raises calcium and causes pain; marrow crowding causes anemia; abnormal protein damages kidneys. That's myeloma.","Aplastic anemia lowers all cell lines but doesn't destroy bone or raise calcium."],
+e:"Bones breaking down release calcium into the blood. Add anemia and kidney trouble and you have the classic myeloma picture."},
+{s:"Extra practice",q:"What causes infectious mononucleosis, and how is it usually spread?",o:["Epstein–Barr virus, through saliva","Bacteria, through contaminated food","Epstein–Barr virus, through mosquito bites","Autoimmune attack on neutrophils"],a:0,
+w:["Mono is caused by EBV and commonly spread through saliva.","Mono is viral, not foodborne bacteria.","EBV isn't spread by mosquitoes.","Mono is a lymphoproliferative response to a virus, not an autoimmune attack."],
+e:"Mono comes from a virus (EBV) passed through spit: kissing, sharing drinks or utensils."},
+{s:"Extra practice",q:"How does Hodgkin lymphoma typically spread?",o:["Randomly to distant organs from the start","From one lymph node region to neighboring (contiguous) nodes","Only within the bone marrow","Only through the bloodstream to bone"],a:1,
+w:["Random distant spread is more typical of non-Hodgkin lymphoma.","Hodgkin usually starts in one node region and moves step by step to the next nodes.","Marrow-centered disease describes leukemia.","Bone involvement is the myeloma pattern."],
+e:"Hodgkin spreads like stepping stones across a stream: from one group of nodes to the next one beside it, in order."},
+{s:"Extra practice",q:"What is leukostasis?",o:["Very high leukemic cell counts impair microvascular blood flow","A chronic leukemia turning aggressive","Low neutrophils after chemotherapy","Uric acid crystals in the kidney"],a:0,
+w:["Extremely high numbers of leukemic cells thicken the blood and clog small vessels. It's an emergency.","That's blast crisis.","That's neutropenia.","That relates to hyperuricemia and tumor lysis."],
+e:"So many cancer cells crowd the blood that it turns sludgy and can't flow through the tiniest vessels, like a traffic jam blocking every small street."},
+{s:"Extra practice",q:"Why does multiple myeloma cause hypercalcemia?",o:["The kidneys absorb too much calcium","Osteoclast activation destroys bone and releases calcium","Patients eat more calcium","Parathyroid tumors always occur with myeloma"],a:1,
+w:["Myeloma damages the kidneys rather than making them hoard calcium.","Myeloma activates osteoclasts, the bone-dissolving cells, which create lesions and release calcium into the blood.","Diet isn't the cause.","Parathyroid tumors aren't part of myeloma."],
+e:"Bones are the body's calcium bank. Myeloma sends in demolition crews that break bone down, dumping its calcium into the blood."},
+{s:"Extra practice",q:"What is agranulocytosis?",o:["Too many granulocytes","A profound or near-complete loss of granulocytes/neutrophils","A low platelet count","A type of lymphoma"],a:1,
+w:["Agranulocytosis means almost none, not too many.","It's the most severe form of neutropenia: neutrophils are nearly gone.","Low platelets is thrombocytopenia.","It isn't a cancer."],
+e:"\"A\" means without. Agranulocytosis means almost no neutrophils at all, so the body is nearly defenseless against bacteria and fungi."}
+]}
+];
+
+const TT=[
+{chap:"Ch 22",title:"Platelet or clotting-factor problem?",opts:["Platelet problem","Clotting-factor problem"],items:[
+["Petechiae on the lower legs",0,"Pinpoint bleeding in tiny vessels is the platelet pattern. Factor problems cause deeper bleeding instead.","Platelets patch the smallest leaks; when they're low, tiny red dots appear."],
+["Deep tissue hematoma after a minor bump",1,"Bleeding deep into tissue means fibrin can't form or hold: a clotting-factor problem. Platelet problems bleed at the surface.","The glue that seals deep wounds is missing, so blood pools under the skin."],
+["Nosebleeds and gum bleeding",0,"Mucocutaneous bleeding (nose, gums) is classic for low or poorly working platelets, not factor deficiency.","The thin linings of the nose and mouth leak first when platelets are short."],
+["Hemophilia A",1,"Hemophilia A is a missing clotting factor (VIII). Platelet number and function are normal.","The platelets are fine; one of the clotting workers is missing."],
+["Immune thrombocytopenia (ITP)",0,"ITP is immune destruction of platelets. The clotting factors are normal.","The immune system mistakenly attacks the platelets."],
+["Severe liver disease",1,"The liver makes most clotting factors, so liver failure is a factor problem, not a platelet problem.","The clotting-protein factory is broken."],
+["Vitamin K deficiency",1,"Vitamin K is needed to make several clotting factors; platelets aren't the issue.","Missing an ingredient the clotting factory needs."],
+["Purpura",0,"Purpura (purple spots from small-vessel bleeding) fits the platelet pattern, though fragile vessels can also cause it.","Bigger versions of the tiny red dots, from small vessels leaking."]]},
+{chap:"Ch 22",title:"Arterial or venous clot?",opts:["Arterial","Venous"],items:[
+["Prolonged bed rest after surgery",1,"Immobility slows venous flow (stasis), the main venous clot driver. Arterial clots come from wall damage and turbulence.","Blood sitting still in leg veins clots."],
+["Clot forming at damaged endothelium with turbulent flow",0,"Endothelial injury plus turbulence plus platelets is the arterial pattern. Venous clots form in slow flow.","Fast, churning blood snags on a damaged wall."],
+["Activated clotting factors build up in sluggish flow",1,"Accumulating clotting factors in slow flow is the venous mechanism, not arterial.","Still water lets clotting ingredients pile up."],
+["Platelet adherence is the main driver",0,"Platelet adherence dominates arterial thrombi; venous thrombi depend more on stasis and factors.","In fast arteries, platelets stick where the wall is hurt."],
+["Long flight with legs still for hours",1,"Sitting still for hours causes venous stasis in the legs, a venous risk.","Legs that don't move let blood pool."]]},
+{chap:"Ch 22",title:"Promotes clotting or limits clotting?",opts:["Promotes clotting","Limits clotting"],items:[
+["von Willebrand factor",0,"vWF sticks platelets to the injured wall and stabilizes factor VIII, so it promotes clotting.","It's the tape that holds the patch on."],
+["Antithrombin",1,"Antithrombin inactivates thrombin and some activated factors, keeping clots from spreading.","The firefighter that keeps the clot local."],
+["Thrombin",0,"Thrombin turns fibrinogen into fibrin, building the clot.","The builder that makes the clot's net."],
+["Plasmin",1,"Plasmin digests fibrin to dissolve clots, so it limits clotting.","The cleanup crew that cuts the net apart."],
+["Protein C and protein S",1,"They work together to limit selected clotting factors.","Brakes on the clotting system."],
+["Intact endothelium",1,"A healthy vessel lining discourages platelet adhesion and unneeded clotting.","A smooth, healthy pipe that nothing sticks to."],
+["Vitamin K",0,"Vitamin K is needed to make several clotting factors, so it supports clotting.","An ingredient the clotting factory needs."],
+["Fibrinogen",0,"Fibrinogen is the raw material that thrombin converts into fibrin.","The threads that get woven into the clot's net."]]},
+{chap:"Ch 23",title:"Small cells or large cells?",opts:["Microcytic (small)","Macrocytic (large)"],items:[
+["Iron-deficiency anemia",0,"Too little iron means too little hemoglobin, so cells are small and pale. Large cells come from DNA-synthesis problems.","Not enough paint, so cells come out small and pale."],
+["Vitamin B12 deficiency",1,"B12 is needed for DNA synthesis; without it, precursors grow large (megaloblastic).","Cells can't divide properly, so they grow too big."],
+["Folate deficiency",1,"Folate also supports DNA synthesis, so deficiency gives large cells, but without B12's nerve damage.","Same big-cell problem as B12, minus the nerve symptoms."],
+["Thalassemia",0,"Too few globin chains means too little hemoglobin, giving small pale cells.","Missing protein chains, so cells come out small."],
+["Pernicious anemia",1,"Pernicious anemia is B12 deficiency from lack of intrinsic factor, so cells are large.","The stomach can't absorb B12, so cells grow too big."],
+["Months of slow GI bleeding",0,"Chronic blood loss drains iron, leading to small pale cells.","A slow leak empties the iron bank."]]},
+{chap:"Ch 23",title:"Production problem or destruction problem?",opts:["Decreased production","Increased destruction"],items:[
+["Chronic kidney disease",0,"Less EPO means a weaker signal to the marrow, so production drops. Nothing is destroying cells.","The \"make more\" message never gets sent."],
+["G6PD deficiency during an infection",1,"Oxidative stress destroys vulnerable red cells early: hemolysis.","Cells without their rust-proof coating break apart under stress."],
+["Aplastic anemia",0,"The marrow fails, so production of all cell lines falls.","The factory has shut down."],
+["Sickle cell disease anemia",1,"Sickled cells hemolyze (break down early), causing chronic anemia.","Stiff, bent cells wear out and break quickly."],
+["High bilirubin with high reticulocytes",1,"Broken cells raise bilirubin; the marrow compensates with more retics. That's destruction.","Trash piling up plus the factory working overtime."],
+["Low reticulocytes and no bleeding",0,"The marrow isn't responding, so it's a production problem.","The factory isn't sending out new cells."],
+["Anemia of chronic inflammation",0,"Iron is locked in storage and the marrow responds less to EPO, so production falls.","Iron is hidden away and the factory slows down."],
+["Vitamin B12 deficiency",0,"Impaired DNA synthesis blocks normal cell production.","Missing an ingredient needed to build cells."]]},
+{chap:"Ch 23",title:"Iron deficiency or thalassemia?",opts:["Iron deficiency","Thalassemia"],items:[
+["Chronic menstrual or GI blood loss",0,"Ongoing blood loss depletes iron. Thalassemia is inherited, not caused by bleeding.","Losing blood means losing iron."],
+["Inherited decrease in alpha or beta globin chains",1,"Reduced globin-chain synthesis is the definition of thalassemia.","Born unable to make enough of the protein chains."],
+["Low dietary iron intake",0,"Not eating enough iron leads to iron deficiency.","Not enough iron coming in."],
+["Ineffective erythropoiesis from abnormal chain production",1,"Ineffective erythropoiesis from unbalanced chains is the thalassemia mechanism.","The factory builds faulty cells that don't make it out."],
+["Increased iron demand (growth, pregnancy)",0,"Higher demand than supply leads to iron deficiency.","Needing more iron than you take in."]]},
+{chap:"Ch 24",title:"Myeloid or lymphoid?",opts:["Myeloid","Lymphoid"],items:[
+["Neutrophil",0,"Neutrophils come from the myeloid line. Lymphoid cells are B, T, and NK cells.","The first-responder germ-eaters belong to the myeloid family."],
+["B lymphocyte",1,"B cells are lymphoid.","Antibody-makers are in the lymphoid family."],
+["Natural killer cell",1,"NK cells are lymphoid.","NK cells are part of the lymphoid family."],
+["Monocyte / macrophage",0,"Monocytes and macrophages are myeloid.","The big eater cells are myeloid."],
+["Eosinophil",0,"Eosinophils are myeloid (granulocytes).","Allergy and parasite fighters are myeloid."],
+["T lymphocyte",1,"T cells are lymphoid.","The immune system's specialists are lymphoid."],
+["Acute myelogenous leukemia (AML)",0,"\"Myelogenous\" means it comes from the myeloid line.","The name tells you: myelo = myeloid."],
+["Chronic lymphocytic leukemia (CLL)",1,"\"Lymphocytic\" means it comes from the lymphoid line.","The name tells you: lympho = lymphoid."]]},
+{chap:"Ch 24",title:"Stand or sit: reactive or concerning node?",opts:["Sit (reactive)","Stand (concerning)"],items:[
+["Painless node enlargement that keeps progressing",1,"Painless, progressive growth is the malignancy warning pattern; reactive nodes are tender and shrink.","Lumps that keep growing without pain need a closer look."],
+["Tender nodes with an acute sore throat",0,"Tender nodes during an infection are a normal immune reaction.","Sore glands during a cold mean they're working."],
+["Night sweats, weight loss, and persistent nodes",1,"Constitutional symptoms with persistent nodes suggest lymphoma.","Body-wide warning signs plus lumps that won't leave."],
+["Nodes that shrink as the infection resolves",0,"Shrinking with recovery shows a reactive response.","The glands calm down once the fight is over."],
+["Transient node swelling after vaccination",0,"Temporary swelling after a vaccine is a normal immune response.","The immune system practicing, then settling down."],
+["Painless nodes plus fever and organ involvement",1,"Painless lymphadenopathy progressing to systemic signs fits non-Hodgkin lymphoma.","Lumps plus whole-body symptoms are concerning."]]},
+{chap:"Ch 24",title:"Hodgkin or non-Hodgkin lymphoma?",opts:["Hodgkin","Non-Hodgkin"],items:[
+["Reed–Sternberg cells",0,"Reed–Sternberg cells are the hallmark of Hodgkin lymphoma.","Hodgkin's fingerprint cell."],
+["Spreads to contiguous (neighboring) nodes",0,"Orderly spread from one region to the next is the Hodgkin pattern; NHL spreads less predictably.","Stepping stones, one group to the next."],
+["A diverse group of B- or T-cell cancers",1,"NHL is many diseases, mostly B cell, some T cell.","A whole family of lymph cancers, not just one."],
+["Often involves extranodal tissues with less orderly spread",1,"Extranodal involvement and irregular spread fit NHL.","It can pop up outside the lymph nodes and jump around."],
+["Typically begins in a single node or chain",0,"Starting in one node or chain is typical of Hodgkin.","It starts in one spot."]]},
+{chap:"Ch 24",title:"Acute or chronic leukemia?",opts:["Acute","Chronic"],items:[
+["Dominated by immature cells (blasts)",0,"Acute leukemia is dominated by immature cells; chronic has more mature cells.","A flood of baby cells that never grow up."],
+["More differentiated cells, slower course",1,"Chronic leukemia involves more mature cells and often evolves slowly.","More grown-up cells, moving slowly."],
+["Can progress rapidly",0,"Acute disease progresses quickly.","\"Acute\" means fast."],
+["Can transform in a blast crisis",1,"Blast crisis is when a chronic leukemia turns into an aggressive, blast-dominant phase.","A slow leukemia that suddenly speeds up."]]}
+];
+
+const L="ABCD",KEY="bdsg-answers",TKEY="bdsg-tt";
+let saved={},tts={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}");tts=JSON.parse(localStorage.getItem(TKEY)||"{}")}catch(_){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(TKEY,JSON.stringify(tts))}catch(_){}};
+const VIEWS=[...CH.map(c=>({id:c.id,tab:c.tab})),{id:"this-or-that",tab:"This or That"},{id:"exam",tab:"Exam (25 min)"}];
+const tabs=document.getElementById("tabs"),main=document.getElementById("main");
+let hash0="";try{hash0=location.hash}catch(_){}
+let view=VIEWS.find(v=>"#"+v.id===hash0)||VIEWS[0],onlyMissed=false,ttSet="all",mixOrder={},exam=null,ticker=null,submitArmed=false;
+const EXAM_MIN=25,PASS=90;
+const scrollTop=()=>{try{window.scrollTo({top:0})}catch(_){}};
+
+const explain=(q,pick)=>{const ok=pick===q.a;
+ const head=pick===undefined?"Not answered. The answer is "+L[q.a]+".":ok?"Correct.":"Not quite. The answer is "+L[q.a]+".";
+ return `<p class="verdict ${ok?"ok":"no"}">${head}</p>
+ <ul class="why">${q.o.map((o,j)=>`<li class="${j===q.a?"c":""}"><span class="tag">${L[j]} ${j===q.a?"Right:":"Wrong:"}</span>${q.w[j]}</li>`).join("")}</ul>
+ <div class="simple"><strong>Explain it simply</strong>${q.e}</div>`};
+const optsHtml=(q,pick,done,attrs)=>q.o.map((o,j)=>`<button class="opt${done&&j===q.a?" right":""}${done&&j===pick&&j!==q.a?" wrong":""}${!done&&j===pick?" sel":""}" ${attrs(j)} ${done?"disabled":""}><b>${L[j]}</b><span>${o}</span></button>`).join("");
+
+const card=(c,i)=>{const q=c.qs[i],pick=saved[c.id+i],done=pick!==undefined,hidden=onlyMissed&&(!done||pick===q.a);
+ return `<article class="q${hidden?" hide":""}" id="q-${c.id}-${i}"><div class="src">Question ${i+1} · ${q.s}</div><h3>${q.q}</h3>
+ <div class="opts">${optsHtml(q,pick,done,j=>`data-c="${c.id}" data-i="${i}" data-j="${j}"`)}</div>${done?explain(q,pick):""}</article>`};
+
+const chapterView=c=>{const ans=c.qs.filter((q,i)=>saved[c.id+i]!==undefined).length,right=c.qs.filter((q,i)=>saved[c.id+i]===q.a).length;
+ return `<div class="top"><h2>${c.title}</h2><span class="score">${right} correct of ${ans} answered · ${c.qs.length} total</span></div>
+ <div class="meter"><i style="width:${ans/c.qs.length*100}%"></i></div>
+ <details class="review"><summary>Quick review before you quiz</summary>${c.review.map(r=>`<h3>${r[0]}</h3><ul>${r.slice(1).map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</details>
+ <div class="tools" style="margin-bottom:18px"><button class="btn" id="missed">${onlyMissed?"Show all questions":"Show only missed"}</button><button class="btn" id="reset">Reset this chapter</button></div>
+ ${c.qs.map((q,i)=>card(c,i)).join("")}`};
+
+const ttCard=(si,k,label)=>{const s=TT[si],it=s.items[k],pick=tts[si+"-"+k],done=pick!==undefined,ok=pick===it[1];
+ return `<article class="q" id="tt-${si}-${k}"><div class="src">${label||(k+1)+" of "+s.items.length}</div><h3>${it[0]}</h3>
+ <div class="tt">${s.opts.map((o,j)=>`<button class="opt tto${done&&j===it[1]?" right":""}${done&&j===pick&&!ok?" wrong":""}" data-s="${si}" data-k="${k}" data-j="${j}" ${done?"disabled":""}>${o}</button>`).join("")}</div>
+ ${done?`<p class="verdict ${ok?"ok":"no"}">${ok?"Correct.":"Not quite. It's "+s.opts[it[1]]+"."}</p>
+ <ul class="why"><li class="c"><span class="tag">Why it's ${s.opts[it[1]]}, not ${s.opts[1-it[1]]}:</span> ${it[2]}</li></ul>
+ <div class="simple"><strong>Explain it simply</strong>${it[3]}</div>`:""}</article>`};
+const GROUPS=[{id:"all",chap:"Mixed",title:"All chapters mixed"},...["Ch 22","Ch 23","Ch 24"].map(c=>({id:c,chap:"Mixed",title:c+" sets mixed"}))];
+const ttList=()=>{if(typeof ttSet==="number")return TT[ttSet].items.map((it,k)=>({si:ttSet,k}));
+ if(!mixOrder[ttSet]){const l=[];TT.forEach((st,si)=>{if(ttSet==="all"||st.chap===ttSet)st.items.forEach((it,k)=>l.push({si,k}))});mixOrder[ttSet]=shuffle(l)}return mixOrder[ttSet]};
+const ttLabel=(x,n,total)=>typeof ttSet==="number"?"":`${n} of ${total} · ${TT[x.si].chap} · ${TT[x.si].title}`;
+const ttScore=()=>{const l=ttList();let a=0,r=0;l.forEach(({si,k})=>{const p=tts[si+"-"+k];if(p!==undefined){a++;if(p===TT[si].items[k][1])r++}});return `${r} correct of ${a} sorted · ${l.length} total`};
+const ttView=()=>{const l=ttList(),mixed=typeof ttSet!=="number",title=mixed?GROUPS.find(g=>g.id===ttSet).title:TT[ttSet].title;
+ return `<div class="top"><h2>This or that</h2><span class="score" id="ttscore">${ttScore()}</span></div>
+ <p class="lead">Sort each finding into one of two buckets. Mix everything, mix one chapter, or drill one set:</p>
+ <div class="chips">${GROUPS.map(g=>`<button class="chip" data-set="${g.id}" aria-pressed="${g.id===ttSet}"><small>${g.chap}</small>${g.title}</button>`).join("")}
+ ${TT.map((st,i)=>`<button class="chip" data-set="${i}" aria-pressed="${i===ttSet}"><small>${st.chap}</small>${st.title}</button>`).join("")}</div>
+ <div class="top" style="margin-top:22px"><h2 style="font-size:24px">${title}</h2><div class="tools">${mixed?'<button class="btn" id="ttshuffle">Shuffle</button>':""}<button class="btn" id="ttreset">Reset these</button></div></div>
+ ${l.map((x,n)=>ttCard(x.si,x.k,ttLabel(x,n+1,l.length))).join("")}`};
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const startExam=scope=>{let pool=[];CH.forEach(c=>{if(scope==="all"||scope===c.id)c.qs.forEach((q,i)=>pool.push({c,i}))});
+ shuffle(pool);if(scope==="all")pool=pool.slice(0,40);
+ exam={scope,items:pool,picks:{},start:Date.now(),end:Date.now()+EXAM_MIN*60000,done:false};submitArmed=false;
+ clearInterval(ticker);ticker=setInterval(tick,1000);render();scrollTop()};
+const finish=()=>{if(!exam||exam.done)return;exam.done=true;exam.used=Math.min(Date.now(),exam.end)-exam.start;clearInterval(ticker);if(view.id==="exam"){render();scrollTop()}};
+const tick=()=>{if(!exam||exam.done)return;const left=exam.end-Date.now();const el=document.getElementById("clock");
+ if(el){el.textContent=fmt(left);el.parentElement.classList.toggle("low",left<5*60000)}if(left<=0)finish()};
+const examView=()=>{
+ if(!exam)return `<div class="top"><h2>Practice exam</h2></div>
+ <div class="examintro"><p><strong>${EXAM_MIN} minutes.</strong> You need <strong>${PASS}% or higher</strong> to pass; anything below ${PASS}% is a fail. You get no feedback until you submit. Unanswered questions count as wrong, and the exam submits itself when time runs out.</p>
+ <p>Choose what to be tested on:</p>
+ <div class="chips">
+ <button class="chip" data-exam="all"><small>Mixed</small>All chapters · 40 random questions</button>
+ ${CH.map(c=>`<button class="chip" data-exam="${c.id}"><small>${c.tab.split(" ").slice(0,2).join(" ")}</small>${c.title} · ${c.qs.length} questions</button>`).join("")}
+ </div></div>`;
+ const n=exam.items.length,answered=Object.keys(exam.picks).length;
+ if(!exam.done)return `<div class="timer"><span class="clockbox">Time left <b id="clock">${fmt(exam.end-Date.now())}</b></span><span id="answered">${answered} of ${n} answered</span><button class="btn primary" id="submit">${submitArmed&&answered<n?`Submit anyway (${n-answered} unanswered)`:"Submit exam"}</button></div>
+ ${exam.items.map((it,x)=>{const q=it.c.qs[it.i];return `<article class="q" id="ex-${x}"><div class="src">Question ${x+1} of ${n}</div><h3>${q.q}</h3><div class="opts">${optsHtml(q,exam.picks[x],false,j=>`data-x="${x}" data-j="${j}"`)}</div></article>`}).join("")}
+ <button class="btn primary wide" id="submit2">Submit exam</button>`;
+ const right=exam.items.filter((it,x)=>exam.picks[x]===it.c.qs[it.i].a).length,pct=Math.round(right/n*100),pass=pct>=PASS;
+ return `<div class="resultbox ${pass?"pass":"fail"}"><div class="big">${pct}%</div><div><h2>${pass?"Pass":"Fail"}</h2>
+ <p>${right} of ${n} correct · time used ${fmt(exam.used)} of ${EXAM_MIN}:00 · passing is ${PASS}%${pass?"":" (you needed "+Math.ceil(n*PASS/100)+" correct)"}</p>
+ <div class="tools"><button class="btn" data-exam="${exam.scope}">Retake same exam</button><button class="btn" id="newexam">Choose a different exam</button></div></div></div>
+ <h2 style="font-size:24px;margin:26px 0 14px">Review every question</h2>
+ ${exam.items.map((it,x)=>{const q=it.c.qs[it.i],p=exam.picks[x];return `<article class="q"><div class="src">Question ${x+1} · ${it.c.tab} · ${q.s}</div><h3>${q.q}</h3><div class="opts">${optsHtml(q,p,true,()=>"")}</div>${explain(q,p)}</article>`}).join("")}`};
+
+const render=()=>{tabs.innerHTML=VIEWS.map(v=>`<button role="tab" data-id="${v.id}" aria-selected="${v===view}">${v.tab}${v.id==="exam"&&exam&&!exam.done?" ●":""}</button>`).join("");
+ const c=CH.find(x=>x.id===view.id);main.innerHTML=c?chapterView(c):view.id==="this-or-that"?ttView():examView()};
+
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=VIEWS.find(v=>v.id===b.dataset.id);onlyMissed=false;try{history.replaceState(null,"","#"+view.id)}catch(_){}render();scrollTop()});
+main.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.c!==undefined&&!t.disabled){const c=CH.find(x=>x.id===t.dataset.c),i=+t.dataset.i;saved[c.id+i]=+t.dataset.j;store();
+  document.getElementById(`q-${c.id}-${i}`).outerHTML=card(c,i);
+  const ans=c.qs.filter((q,k)=>saved[c.id+k]!==undefined).length,right=c.qs.filter((q,k)=>saved[c.id+k]===q.a).length;
+  main.querySelector(".score").textContent=`${right} correct of ${ans} answered · ${c.qs.length} total`;main.querySelector(".meter i").style.width=ans/c.qs.length*100+"%";return}
+ if(t.dataset.s!==undefined&&!t.disabled){const si=+t.dataset.s,k=+t.dataset.k;tts[si+"-"+k]=+t.dataset.j;store();
+  const el=document.getElementById(`tt-${si}-${k}`),lab=typeof ttSet==="number"?"":el.querySelector(".src").textContent;el.outerHTML=ttCard(si,k,lab);document.getElementById("ttscore").textContent=ttScore();return}
+ if(t.dataset.set!==undefined){const v=t.dataset.set;ttSet=isNaN(+v)?v:+v;render();return}
+ if(t.dataset.exam!==undefined){startExam(t.dataset.exam);return}
+ if(t.dataset.x!==undefined&&exam&&!exam.done){const x=+t.dataset.x;exam.picks[x]=+t.dataset.j;
+  t.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",b===t));
+  const a=Object.keys(exam.picks).length;document.getElementById("answered").textContent=`${a} of ${exam.items.length} answered`;
+  if(submitArmed){submitArmed=false;document.getElementById("submit").textContent="Submit exam"}return}
+ if(t.id==="submit"||t.id==="submit2"){const left=exam.items.length-Object.keys(exam.picks).length;
+  if(left>0&&!submitArmed){submitArmed=true;const s=document.getElementById("submit");s.textContent=`Submit anyway (${left} unanswered)`;scrollTop();return}
+  finish();return}
+ if(t.id==="newexam"){exam=null;render();return}
+ if(t.id==="ttreset"){ttList().forEach(({si,k})=>delete tts[si+"-"+k]);if(typeof ttSet!=="number")delete mixOrder[ttSet];store();render();return}
+ if(t.id==="ttshuffle"){delete mixOrder[ttSet];render();return}
+ if(t.id==="reset"){const c=CH.find(x=>x.id===view.id);c.qs.forEach((q,i)=>delete saved[c.id+i]);store();onlyMissed=false;render();return}
+ if(t.id==="missed"){onlyMissed=!onlyMissed;render()}
+});
+addEventListener("hashchange",()=>{const v=VIEWS.find(v=>"#"+v.id===location.hash);if(v&&v!==view){view=v;render()}});
+render();
+}
+</script>
+</body>
+</html>
