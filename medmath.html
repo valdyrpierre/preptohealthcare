@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Med Math Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, encouraging — a drill partner, not a proctor.
+   IDEA: a med-cart drawer: one dose card at a time, drawn up in a real-looking syringe or cup.
+   PICTURE: the live problem card with its draggable syringe, cup, tablets or drip chamber.
+   COLOUR and TYPE: pharmacy-label blue band, white cards, coral misses, green hits; Atkinson Hyperlegible.
+   LAYOUT: blue band with mode tabs and stats, one focused card, cheat sheet below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1519);--card:light-dark(#ffffff,#152027);--ink:light-dark(#111c24,#e8eef2);--mute:light-dark(#55636d,#9fb0bb);--line:light-dark(#d9e0e5,#2a3943);--blue:light-dark(#0b5cad,#8fc1f5);--fill:light-dark(#5aa2e8,#3d86d1);--band:light-dark(#0b5cad,#0a3f78);--soft:light-dark(#e8f1fb,#14304d);--ok:light-dark(#1f8a4c,#4cc283);--bad:light-dark(#d6452a,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:860px;margin:0 auto}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(32px,6vw,46px)}
+header p{margin:8px 0 0;max-width:62ch;color:#dbe8f7}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:20px;max-width:480px}
+.tab{min-height:44px;padding:0 6px;font-size:15px;border-radius:10px;border:2px solid #ffffff70;background:transparent;color:#fff;font-weight:700}
+.tab[aria-selected=true]{background:#fff;color:#0b3c70;border-color:#fff}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:#dbe8f7}
+.stats b{font-size:24px;color:#fff;margin-right:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #ffffff80;background:transparent;color:#fff;font-size:15px}
+.chip[aria-pressed=true]{background:#fff;color:#0b3c70;border-color:#fff;font-weight:700}
+.small{font-size:14px;color:#c9dcf1;margin:12px 0 0}
+.tbtn{margin-top:16px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #ffffff90;background:transparent;color:#fff;font-size:16px}
+.tact{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tbtn2{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700}
+.tbtn2.pri{background:#fff;color:#0b3c70}
+</style>
+<header class="band">
+  <div class="wrap">
+    <h1>Med math practice</h1>
+    <p>Drills built from your MAPE, pediatric and IV handouts. New numbers every set.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-m="practice" aria-selected="true">Practice</button>
+      <button class="tab" role="tab" data-m="exam" aria-selected="false">Timed exam</button>
+      <button class="tab" role="tab" data-m="stats" aria-selected="false">My stats</button>
+    </div>
+    <div class="stats" aria-live="polite"><span><b id="sc">0</b>right on first try</span><span><b id="stk">0</b>streak</span><span><b id="best">0</b>best streak</span></div>
+    <button class="tbtn" id="tbtn" aria-expanded="false" aria-controls="tpanel">Topics: <b id="tsum">all 14</b> <span aria-hidden="true">▾</span></button>
+    <div id="tpanel" hidden>
+      <p class="small">Tap topics to turn them on or off, then tap Done for a new set.</p>
+      <div class="chips" id="chips" aria-label="Topics"></div>
+      <div class="tact"><button class="tbtn2" id="tall">Select all</button><button class="tbtn2" id="tnone">Clear</button><button class="tbtn2 pri" id="tdone">Done</button></div>
+    </div>
+    <p class="small">Drug names and numbers are for math practice only, not real dosing.</p>
+  </div>
+</header>
+
+<style>
+#main{padding-top:24px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.dot.cur{border-color:var(--blue);color:var(--blue)}
+.dot.right{background:var(--ok);border-color:var(--ok);color:#fff}.dot.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.dot.done{background:var(--soft);border-color:var(--blue)}
+.timer{margin-left:auto;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px clamp(16px,3vw,28px)}
+.card.right{border-color:var(--ok);box-shadow:inset 6px 0 0 var(--ok)}.card.wrong{border-color:var(--bad);box-shadow:inset 6px 0 0 var(--bad)}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.meta .tg{background:var(--soft);color:var(--blue);padding:3px 10px;border-radius:999px;font-weight:700}
+.lnk{margin-left:auto;min-height:40px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:0 12px;font-size:15px}
+.q{font-size:19px}
+.rule{font-size:14px;color:var(--mute);margin:8px 0 12px}
+.ans{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ans input,.gs input{width:150px;min-height:48px;font:inherit;font-size:18px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ans input:focus,.gs input:focus{border-color:var(--blue)}
+.unit{font-weight:700;white-space:nowrap}
+.go{min-height:48px;padding:0 20px;border-radius:10px;border:0;background:#0b5cad;color:#fff;font-weight:700}
+.choices{display:grid;gap:8px}
+.ch{min-height:48px;text-align:left;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.ch.on{border-color:var(--blue);background:var(--soft)}.ch.ok{border-color:var(--ok)}.ch.no{border-color:var(--bad)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tool{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;font-size:15px}
+.tool[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.fb{margin:12px 0 0;font-weight:700}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.hints{margin:12px 0 0;padding:12px 16px 12px 36px;background:var(--soft);border-radius:10px}.hints li{margin:4px 0}
+.guide{margin-top:14px;display:grid;gap:10px}
+.gs{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.gs.ok{border-color:var(--ok)}.gs p{margin:0}.gs .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gs .go{min-height:44px;padding:0 14px}.gs .done{color:var(--ok);font-weight:700}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--blue);font-weight:700;min-height:32px}
+details ol{margin:8px 0;padding-left:22px}details li{margin:4px 0}
+.final{font-weight:700;margin:6px 0 0}
+.intro{background:var(--soft);border-radius:14px;padding:16px 20px;margin-bottom:16px}
+.intro h2{font-size:20px;margin-bottom:6px}.intro ol{margin:0 0 10px;padding-left:22px}.intro li{margin:3px 0}
+.nextin{margin-top:12px;width:100%}
+.mini{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+.mini .cols{gap:14px}.mini h3{font-size:16px}
+.ask{margin-top:16px;padding:16px;border:2px solid var(--bad);border-radius:12px}
+.ask p{margin:0 0 10px;font-weight:700}
+.legend{font-size:13px;color:var(--mute);margin:-6px 0 12px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.nbtn{min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.nbtn.pri{background:#0b5cad;border-color:#0b5cad;color:#fff}
+.vial,.bottle{display:inline-grid;gap:2px;margin:12px 0 4px;padding:12px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--soft);max-width:440px}
+.vial b,.bottle b{font-size:20px;color:var(--blue)}.vial strong,.bottle strong{font-size:18px}.vial small,.bottle small{font-size:14px;line-height:1.4}
+.wid{margin-top:14px;touch-action:none;user-select:none}
+.wid svg{display:block;width:100%;height:auto}
+.wid .cap{font-size:14px;color:var(--mute);margin:4px 0 0}
+.wid.syrw svg{max-width:560px;cursor:ew-resize}.wid.cupw svg{max-width:180px;cursor:ns-resize}
+.tabw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tabw svg{max-width:300px;flex:1 1 200px}
+.tabw button{width:52px;min-height:44px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:700}
+.drip{display:flex;gap:16px;align-items:center;margin-top:14px}.drip svg{width:70px;flex:none}
+.drop{animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{transform:translateY(58px);opacity:1}100%{transform:translateY(62px);opacity:0}}
+.res h2{font-size:36px}.res .big{font-size:52px;font-weight:700;color:var(--blue);line-height:1}
+.rlist{display:grid;gap:10px;margin-top:18px}
+.ri{border:1px solid var(--line);border-radius:12px;padding:12px 16px}.ri.right{box-shadow:inset 5px 0 0 var(--ok)}.ri.wrong{box-shadow:inset 5px 0 0 var(--bad)}
+.ri p{margin:4px 0}
+.bars{display:grid;gap:10px;margin-top:16px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.bar .tr i{display:block;height:100%;background:var(--blue)}
+.bar span:last-child{text-align:right;white-space:nowrap;color:var(--mute)}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .tr{grid-column:1/-1;order:3}}
+</style>
+<main class="band" style="padding-top:0"><div class="wrap" id="main"></div></main>
+
+<style>
+.sheet{border-top:1px solid var(--line)}
+.sheet h2{font-size:32px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
+.cols h3{margin:0 0 6px;font-size:18px;color:var(--blue)}
+.cols ul{margin:0;padding-left:18px}.cols li{margin:3px 0}
+</style>
+<section class="band sheet">
+  <div class="wrap">
+    <h2>Cheat sheet</h2>
+    <div class="cols">
+      <div><h3>Formulas</h3><ul>
+        <li>Dose: D ÷ H × Q</li>
+        <li>Weight-based: kg × dose/kg, then D ÷ H × Q</li>
+        <li>Divided daily: (kg × mg/kg/day) ÷ doses per day</li>
+        <li>IV drip: mL ÷ minutes × drop factor = gtt/min</li>
+        <li>Pump: mL ÷ hours = mL/hr</li>
+      </ul></div>
+      <div><h3>Conversions</h3><ul>
+        <li>1 kg = 2.2 lb = 1,000 g</li>
+        <li>1 lb = 16 oz</li>
+        <li>1 g = 1,000 mg; 1 mg = 1,000 mcg</li>
+        <li>1 L = 1,000 mL</li>
+        <li>1 tsp = 5 mL; 1 tbsp = 15 mL</li>
+        <li>1 oz = 30 mL; 1 cup = 8 oz</li>
+      </ul></div>
+      <div><h3>Frequencies and rounding</h3><ul>
+        <li>BID or q12h = 2 doses a day</li>
+        <li>TID or q8h = 3 doses a day</li>
+        <li>QID or q6h = 4 doses a day</li>
+        <li>Keep every digit until the final answer</li>
+        <li>mL: nearest tenth, or hundredth if under 1 mL</li>
+        <li>Drops and pump rates: nearest whole number</li>
+      </ul></div>
+      <div><h3>Abbreviations</h3><ul>
+        <li>PO: by mouth</li><li>IM: into a muscle</li><li>IV: into a vein</li>
+        <li>SubQ: under the skin</li><li>PRN: as needed</li><li>gtt: drop</li>
+        <li>D: dose ordered; H: dose on hand; Q: amount it comes in</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const rd=(x,d)=>Math.round((x+Number.EPSILON)*10**d)/10**d;
+const f=n=>rd(n,4).toLocaleString('en-US',{maximumFractionDigits:4});
+const ml=x=>x<1?rd(x,2):rd(x,1);
+const S=(p,v,u,s)=>({p,v,u,s});
+const RML='Round mL to the nearest tenth (nearest hundredth if under 1 mL).';
+const FREQ=[['every 12 hours',2],['BID',2],['every 8 hours',3],['TID',3],['every 6 hours',4],['QID',4]];
+
+function wt(kinds){
+  const k=P(kinds);let kg,txt,st=[];
+  if(k==='kg'){kg=rd(R(35,350)/10,1);txt=f(kg)+' kg'}
+  else if(k==='lb'){const lb=R(9,77)+P([0,0,0.5,0.4]);kg=lb/2.2;txt=f(lb)+' lb';st.push(S('Convert the weight to kg (lb ÷ 2.2). Keep the decimals.',kg,'kg',`${f(lb)} lb ÷ 2.2 = ${f(kg)} kg`))}
+  else if(k==='g'){const g=R(25,65)*100;kg=g/1000;txt=f(g)+' g';st.push(S('Convert grams to kg (g ÷ 1,000).',kg,'kg',`${f(g)} g ÷ 1,000 = ${f(kg)} kg`))}
+  else{const lb=R(5,19),oz=R(1,15),t=lb+oz/16;kg=t/2.2;txt=`${lb} lb ${oz} oz`;
+    st.push(S('Turn the ounces into pounds (oz ÷ 16).',oz/16,'lb',`${oz} oz ÷ 16 = ${f(oz/16)} lb`),S('What is the total weight in lb?',t,'lb',`${lb} + ${f(oz/16)} = ${f(t)} lb`),S('Convert to kg (lb ÷ 2.2).',kg,'kg',`${f(t)} lb ÷ 2.2 = ${f(kg)} kg`))}
+  return {kg,txt,st};
+}
+
+const G={
+tablets:['Tablets',()=>{
+  const n=P(['Metoprolol','Cephalexin','Furosemide','Lisinopril','Tetracycline','Levothyroxine']);
+  const hs={Metoprolol:[25,50,100],Cephalexin:[250,500],Furosemide:[20,40],Lisinopril:[5,10,20],Tetracycline:[250,500],Levothyroxine:[25,50,75,100,150]}[n];
+  const H=P(hs),k=P([0.25,0.5,1,1.5,2,2,3]),D=H*k,st=[];let u='mg',ord;
+  if(n==='Levothyroxine'){u='mcg';ord=f(D/1000)+' mg';st.push(S('Convert the order from mg to mcg (× 1,000).',D,'mcg',`${f(D/1000)} mg × 1,000 = ${f(D)} mcg`))}
+  else if(n==='Tetracycline'&&Math.random()<.6){ord=f(D/1000)+' g';st.push(S('Convert the order from g to mg (× 1,000).',D,'mg',`${f(D/1000)} g × 1,000 = ${f(D)} mg`))}
+  else ord=f(D)+' mg';
+  st.push(S('How many tablets? (D ÷ H × 1 tablet)',k,'tablet(s)',`${f(D)} ${u} ÷ ${H} ${u} × 1 tablet = ${f(k)} tablet(s)`));
+  return {q:`Ordered: ${n} ${ord} PO. On hand: ${n} ${H} ${u} tablets. How many tablets will you give?`,ans:k,unit:'tablet(s)',rule:'Use the ¼ buttons or type a decimal (0.5 = half a tablet).',st};
+}],
+liquid:['Liquids',()=>{
+  const [n,H,Q,rt]=P([['Amoxicillin',250,5,'PO'],['Phenytoin',125,5,'PO'],['Furosemide',40,1,'IV'],['Furosemide',10,1,'IV'],['Methylprednisolone',250,2,'IV'],['Methylprednisolone',125,2,'IV'],['Cimetidine',300,5,'PO'],['Morphine oral solution',20,1,'PO'],['Ondansetron',2,1,'IV'],['Haloperidol',5,1,'IM'],['Ketorolac',30,1,'IM'],['Promethazine',25,1,'IM']]);
+  const step=H>=100?5:H>=10?1:0.5,D=Math.max(step,Math.round(H*R(2,40)/10/step)*step);
+  const st=[];let ord=f(D)+' mg';
+  if(D>=100&&D%50===0&&Math.random()<.35){ord=f(D/1000)+' g';st.push(S('Convert the order from g to mg.',D,'mg',`${f(D/1000)} g × 1,000 = ${f(D)} mg`))}
+  const x=D/H*Q;st.push(S('Set up D ÷ H × Q. How many mL, before rounding?',x,'mL',`${f(D)} mg ÷ ${H} mg × ${Q} mL = ${f(x)} mL`));
+  return {q:`Ordered: ${n} ${ord} ${rt}. On hand: ${H} mg per ${Q} mL. How many mL will you give?`,ans:ml(x),unit:'mL',rule:RML,st};
+}],
+units:['Units',()=>{
+  const [n,H,Q,rt]=P([['Heparin',5000,1,'SubQ'],['Heparin',10000,1,'SubQ'],['Penicillin G',3000000,5,'IM'],['Penicillin G benzathine',600000,1,'IM'],['Penicillin G',1000000,2,'IM']]);
+  const D=H*P([0.2,0.3,0.4,0.5,0.6,0.75,0.8,1.2,1.5]),x=D/H*Q;
+  return {q:`Ordered: ${n} ${f(D)} units ${rt}. On hand: ${f(H)} units per ${Q} mL. How many mL will you give?`,ans:ml(x),unit:'mL',rule:RML,st:[S('Set up D ÷ H × Q. How many mL?',x,'mL',`${f(D)} units ÷ ${f(H)} units × ${Q} mL = ${f(x)} mL`)]};
+}],
+convert:['Conversions',()=>{
+  const c=P([
+    ()=>{const v=P([0.1,0.25,0.5,1.5,2,4,0.03]);return [`${f(v)} g`,'mg',v*1000,`${f(v)} × 1,000`,'1 g = 1,000 mg']},
+    ()=>{const v=P([50,125,250,500,750,1500,2500]);return [`${f(v)} mg`,'g',v/1000,`${f(v)} ÷ 1,000`,'1 g = 1,000 mg']},
+    ()=>{const v=P([0.025,0.05,0.1,0.125,0.15,0.2,0.5]);return [`${f(v)} mg`,'mcg',v*1000,`${f(v)} × 1,000`,'1 mg = 1,000 mcg']},
+    ()=>{const v=P([25,50,75,125,300,500,1500]);return [`${f(v)} mcg`,'mg',v/1000,`${f(v)} ÷ 1,000`,'1 mg = 1,000 mcg']},
+    ()=>{const v=P([250,500,750,1500,2000,10000]);return [`${f(v)} mL`,'L',v/1000,`${f(v)} ÷ 1,000`,'1 L = 1,000 mL']},
+    ()=>{const v=P([0.5,1,1.5,2.5,3]);return [`${f(v)} L`,'mL',v*1000,`${f(v)} × 1,000`,'1 L = 1,000 mL']},
+    ()=>{const v=R(1,10);return [`${v} oz`,'mL',v*30,`${v} × 30`,'1 oz = 30 mL']},
+    ()=>{const v=P([0.5,1,1.5,2,3]);return [`${f(v)} tsp`,'mL',v*5,`${f(v)} × 5`,'1 tsp = 5 mL']},
+    ()=>{const v=R(1,4);return [`${v} tbsp`,'mL',v*15,`${v} × 15`,'1 tbsp = 15 mL']},
+    ()=>{const v=R(1,4);return [`${v} cup(s)`,'mL',v*240,`${v} × 8 oz × 30 mL`,'1 cup = 8 oz, 1 oz = 30 mL']},
+    ()=>{const v=P([5,10,25,40,68,90]);return [`${v} kg`,'lb',rd(v*2.2,1),`${v} × 2.2`,'1 kg = 2.2 lb']}
+  ])();
+  return {q:`Convert: ${c[0]} = ? ${c[1]}`,ans:c[2],unit:c[1],rule:'Exact answer.',st:[S(`Use ${c[4]}. What is ${c[0]} in ${c[1]}?`,c[2],c[1],`${c[3]} = ${f(c[2])} ${c[1]}`)]};
+}],
+lbkg:['lb to kg',()=>{
+  const lb=R(15,280)+(Math.random()<.4?R(1,9)/10:0),x=lb/2.2;
+  return {q:`A patient weighs ${f(lb)} lb. What is the weight in kg?`,ans:rd(x,1),unit:'kg',rule:'Round to the nearest tenth.',st:[S('Divide by 2.2 and keep all the decimals.',x,'kg',`${f(lb)} lb ÷ 2.2 = ${f(x)} kg`),S('Now round to the nearest tenth.',rd(x,1),'kg',`Rounded: ${f(rd(x,1))} kg`)]};
+}],
+wtDaily:['Weight-based mg',()=>{
+  const [n,ds,rt]=P([['Enoxaparin (Lovenox)',[1,1.5,2.5],'SubQ'],['Gentamicin',[3,5],'IV'],['Vancomycin',[15,20],'IV'],['Methylprednisolone',[1,2],'IV']]);
+  const d=P(ds);let lb,kg;
+  if(Math.random()<.5){kg=R(45,120);lb=rd(kg*2.2,1)}else{lb=R(100,280);kg=lb/2.2}
+  const x=kg*d;
+  return {q:`${n} is ordered at ${d} mg/kg ${rt}. The patient weighs ${f(lb)} lb. What is the dose in mg?`,ans:rd(x,1),unit:'mg',rule:'Do not round the weight. Round the final mg to the nearest tenth.',st:[S('Convert the weight to kg (lb ÷ 2.2).',kg,'kg',`${f(lb)} lb ÷ 2.2 = ${f(kg)} kg`),S('Multiply kg × mg/kg.',x,'mg',`${f(kg)} kg × ${d} mg/kg = ${f(x)} mg`)]};
+}],
+peds:['Pediatric per dose',()=>{
+  const [n,ds,u,H,Q]=P([['Acetaminophen',[10,12,15],'mg',160,5],['Ibuprofen',[5,10],'mg',100,5],['Cefdinir',[7],'mg',125,5],['Ondansetron',[0.1,0.15],'mg',4,5],['Phenobarbital',[3,5],'mg',20,5],['Digoxin',[5,8,10],'mcg',50,1],['Morphine',[0.05,0.1],'mg',1,1]]);
+  const d=P(ds),w=wt(['kg','lb','g','lboz']),dose=w.kg*d,x=dose/H*Q;
+  return {q:`${n} ${d} ${u}/kg/dose is ordered for a child weighing ${w.txt}. On hand: ${H} ${u} per ${Q} mL. How many mL per dose?`,ans:ml(x),unit:'mL',rule:RML,
+    st:[...w.st,S(`Find the dose: kg × ${d} ${u}/kg.`,dose,u,`${f(w.kg)} kg × ${d} ${u}/kg = ${f(dose)} ${u}`),S('Find the volume: dose ÷ H × Q.',x,'mL',`${f(dose)} ${u} ÷ ${H} ${u} × ${Q} mL = ${f(x)} mL`)]};
+}],
+divided:['Divided daily dose',()=>{
+  const [n,ds,H,Q]=P([['Amoxicillin',[40,45,80,90],400,5],['Cephalexin',[25,50],250,5],['Cefuroxime',[20,30],125,5],['Amoxicillin-clavulanate',[25,45],200,5],['Clindamycin',[20,30],75,5]]);
+  const d=P(ds),[fq,nd]=P(FREQ),w=wt(['kg','lb']),day=w.kg*d,per=day/nd,x=per/H*Q;
+  return {q:`${n} ${d} mg/kg/day is ordered, divided ${fq}. The child weighs ${w.txt}. On hand: ${H} mg per ${Q} mL. How many mL per dose?`,ans:ml(x),unit:'mL',rule:RML,
+    st:[...w.st,S('Find the total per day: kg × mg/kg/day.',day,'mg/day',`${f(w.kg)} kg × ${d} = ${f(day)} mg/day`),S(`How many doses a day is ${fq}?`,nd,'doses',`${fq} = ${nd} doses a day`),S('Split the daily total into one dose.',per,'mg',`${f(day)} ÷ ${nd} = ${f(per)} mg per dose`),S('Find the volume: mg ÷ H × Q.',x,'mL',`${f(per)} mg ÷ ${H} mg × ${Q} mL = ${f(x)} mL`)]};
+}],
+safe:['Safe dose range',()=>{
+  const [n,lo,hi]=P([['Cefuroxime',75,150],['Cephalexin',25,50],['Amoxicillin',20,40],['Clindamycin',8,25],['Ampicillin',100,200]]);
+  const lb=R(12,70),kg=lb/2.2,mn=kg*lo,mx=kg*hi,[fq,nd]=P(FREQ),cat=R(0,2);
+  const t=cat===0?mn*P([.6,.75]):cat===2?mx*P([1.25,1.4]):mn+(mx-mn)*P([.3,.5,.7]);
+  const per=Math.max(5,Math.round(t/nd/5)*5),day=per*nd,real=day<mn?0:day>mx?2:1;
+  const ch=['Below the range (underdose)','Within the range (safe)','Above the range (overdose)'];
+  return {q:`${n} ${f(per)} mg is ordered ${fq} for a child weighing ${lb} lb. The safe range is ${lo}–${hi} mg/kg/day. Is the order safe?`,choices:ch,ans:real,unit:'',rule:'Find the safe range per day, then the ordered amount per day, and compare.',fin:ch[real],
+    st:[S('Convert the weight to kg.',kg,'kg',`${lb} lb ÷ 2.2 = ${f(kg)} kg`),S(`Lowest safe amount a day (kg × ${lo}).`,mn,'mg/day',`${f(kg)} × ${lo} = ${f(mn)} mg/day`),S(`Highest safe amount a day (kg × ${hi}).`,mx,'mg/day',`${f(kg)} × ${hi} = ${f(mx)} mg/day`),S(`Ordered amount a day (${f(per)} mg × doses).`,day,'mg/day',`${f(per)} mg × ${nd} = ${f(day)} mg/day, which is ${['below','within','above'][real]} the range`)]};
+}],
+tsp:['Teaspoons',()=>{
+  const [n,H]=P([['Cimetidine',300],['Amoxicillin',250],['Cefaclor',125],['Ibuprofen',100],['Acetaminophen',160],['Cefprozil',250]]);
+  const t=P([0.5,1,1.5,2,2.5,3]),D=H*t;
+  return {q:`Ordered: ${n} ${f(D)} mg PO. On hand: ${H} mg per 5 mL. How many teaspoons will you give?`,ans:t,unit:'tsp',rule:'1 tsp = 5 mL.',st:[S('How many mL? (D ÷ H × 5 mL)',t*5,'mL',`${f(D)} mg ÷ ${H} mg × 5 mL = ${f(t*5)} mL`),S('Convert mL to tsp (÷ 5).',t,'tsp',`${f(t*5)} mL ÷ 5 = ${f(t)} tsp`)]};
+}],
+recon:['Reconstitution',()=>{
+  const p=P([{n:'Ampicillin',pow:'1 g',max:1000,dil:3.5,c:250,u:'mg',rt:'IM',fr:6},{n:'Ampicillin',pow:'500 mg',max:500,dil:1.8,c:250,u:'mg',rt:'IM',fr:6},{n:'Ceftriaxone',pow:'1 g',max:1000,dil:2.1,c:350,u:'mg',rt:'IM',fr:24},{n:'Cefazolin',pow:'1 g',max:1000,dil:2.5,c:330,u:'mg',rt:'IM',fr:8},{n:'Penicillin G potassium',pow:'5,000,000 units',max:5000000,dil:8.2,c:500000,u:'units',rt:'IM',fr:4}]);
+  const lab=`<div class="vial"><b>${p.n}</b><span>for injection · ${p.pow} vial (practice label)</span><small>For ${p.rt} use, add ${p.dil} mL sterile diluent. Each mL then contains ${f(p.c)} ${p.u}. Usual dosage: ${p.rt} every ${p.fr} hours.</small></div>`;
+  const k=P(['give','give','give','dil','conc','fr']);
+  if(k==='give'){const D=P(p.u==='units'?[500000,1000000,1500000,2000000]:[250,500,750,1000].filter(v=>v<=p.max)),x=D/p.c;
+    return {q:`Order: ${p.n} ${f(D)} ${p.u} ${p.rt} every ${p.fr} hours. Using the label, how many mL will you give?`,lab,ans:ml(x),unit:'mL',rule:RML,st:[S('What is the concentration after mixing? (read the label)',p.c,p.u+'/mL',`Each mL contains ${f(p.c)} ${p.u}`),S('How many mL? (D ÷ concentration)',x,'mL',`${f(D)} ÷ ${f(p.c)} × 1 mL = ${f(x)} mL`)]}}
+  if(k==='dil')return {q:`Using the label, how much diluent do you add for ${p.rt} use?`,lab,ans:p.dil,unit:'mL',rule:'Read it from the label.',st:[S('Find the diluent amount on the label.',p.dil,'mL',`The label says to add ${p.dil} mL.`)]};
+  if(k==='conc')return {q:`Using the label, what is the concentration after mixing?`,lab,ans:p.c,unit:p.u+'/mL',rule:'Read it from the label.',st:[S('Find "each mL contains" on the label.',p.c,p.u+'/mL',`Each mL contains ${f(p.c)} ${p.u}.`)]};
+  return {q:`According to the label, how often is this medication given?`,lab,ans:p.fr,unit:'hours',rule:'Read it from the label.',st:[S('Find the usual dosage line.',p.fr,'hours',`Every ${p.fr} hours.`)]};
+}],
+label:['Label reading',()=>{
+  const p=P([{n:'Fluoxetine oral solution',a:20,per:5,v:120},{n:'Docusate sodium liquid',a:100,per:10,v:10},{n:'Acetaminophen oral solution',a:160,per:5,v:120},{n:'Morphine oral solution',a:20,per:1,v:30},{n:'Amoxicillin suspension',a:250,per:5,v:100},{n:'Lactulose solution',a:10000,per:15,v:240}]);
+  const am=p.a>=1000?`${f(p.a/1000)} g (${f(p.a)} mg)`:`${p.a} mg`;
+  const lab=`<div class="bottle"><b>${p.n}</b><strong>${am} per ${p.per} mL</strong><small>${p.v} mL container (practice label)</small></div>`;
+  const k=P(['give','give','total','perml']);
+  if(k==='give'){const m=P([0.25,0.5,1,1.5,2,3]),D=p.a*m,x=p.per*m;
+    return {q:`Order: ${f(D)} mg PO. Using the label, how many mL will you give?`,lab,ans:ml(x),unit:'mL',rule:RML,st:[S('How many mL? (D ÷ H × Q)',x,'mL',`${f(D)} mg ÷ ${f(p.a)} mg × ${p.per} mL = ${f(x)} mL`)]}}
+  if(k==='total'){const x=p.a/p.per*p.v;return {q:`How many mg of drug are in the whole container?`,lab,ans:x,unit:'mg',rule:'Exact answer.',st:[S('How many mg in 1 mL?',p.a/p.per,'mg/mL',`${f(p.a)} mg ÷ ${p.per} mL = ${f(p.a/p.per)} mg/mL`),S('Multiply by the container size.',x,'mg',`${f(p.a/p.per)} × ${p.v} mL = ${f(x)} mg`)]}}
+  const x=p.a/p.per;return {q:`How many mg are in each mL?`,lab,ans:rd(x,2),unit:'mg',rule:'Round to the nearest hundredth if needed.',st:[S('Divide the mg by the mL on the label.',x,'mg',`${f(p.a)} mg ÷ ${p.per} mL = ${f(x)} mg per mL`)]};
+}],
+drip:['IV drip (gtt/min)',()=>{
+  const v=P([100,150,250,500,750,1000,1500]),df=P([10,15,20,60]),fl=P(['0.9% NS','D5W',"Lactated Ringer's",'0.45% NS','an antibiotic']);
+  let min,tt,st=[];
+  if(Math.random()<.55){const h=P([1,2,3,4,6,8,10,12,24]);min=h*60;tt=`${h} hour${h>1?'s':''}`;st.push(S('Convert the time to minutes.',min,'min',`${h} h × 60 = ${min} min`))}
+  else{min=P([20,30,45,60,90,120,180]);tt=`${min} minutes`}
+  const x=v/min*df;st.push(S('mL ÷ minutes × drop factor (before rounding).',x,'gtt/min',`${v} ÷ ${min} × ${df} = ${f(x)} gtt/min`));
+  return {q:`Infuse ${v} mL of ${fl} over ${tt}. The drop factor is ${df} gtt/mL. What is the flow rate?`,ans:Math.round(x),unit:'gtt/min',rule:'Round to the nearest whole drop.',st};
+}],
+pump:['IV pump (mL/hr)',()=>{
+  const v=P([50,100,250,500,600,1000,1200,1500,2000,3000]);let h,tt,st=[];
+  if(Math.random()<.6){h=P([1,2,4,5,6,8,10,12,24]);tt=`${h} hour${h>1?'s':''}`}
+  else{const m=P([20,30,45,60,90,120,180]);h=m/60;tt=`${m} minutes`;st.push(S('Convert the time to hours (min ÷ 60).',h,'h',`${m} min ÷ 60 = ${f(h)} h`))}
+  const x=v/h;st.push(S('mL ÷ hours (before rounding).',x,'mL/hr',`${v} mL ÷ ${f(h)} h = ${f(x)} mL/hr`));
+  return {q:`${v} mL is to infuse by pump over ${tt}. What rate do you set?`,ans:Math.round(x),unit:'mL/hr',rule:'Round to the nearest whole number.',st};
+}]
+};
+
+/* ---------- state ---------- */
+const keys=Object.keys(G),on=new Set(keys);
+let mode='practice',pr={set:[],cur:0},ex=null,streak=0,tick=null;
+let store={t:{},best:0,seen:false};
+try{const s=JSON.parse(localStorage.getItem('medmath'));if(s&&s.t)store=s}catch(e){}
+const save=()=>{try{localStorage.setItem('medmath',JSON.stringify(store))}catch(e){}};
+const rec=(k,ok)=>{const t=store.t[k]||(store.t[k]={a:0,c:0});t.a++;if(ok)t.c++;save()};
+const $=id=>document.getElementById(id),M=$('main');
+const near=(v,a)=>Math.abs(v-a)<1e-6*Math.max(1,Math.abs(a))+1e-4;
+const gnear=(x,v)=>Math.abs(x-v)<=Math.max(0.011*Math.abs(v),Math.abs(v)<1?0.006:0.051);
+const num=s=>{s=String(s||'').replace(/,/g,'').trim();if(s.includes('/')){const [a,b]=s.split('/').map(Number);return a/b}return s===''?NaN:Number(s)};
+function make(k){const p=G[k][1]();p.k=k;p.user='';p.hints=0;p.guided=false;p.g=[];p.gok=[];return p}
+function newSet(n){const pool=[...(on.size?on:keys)].sort(()=>Math.random()-.5),s=[];for(let i=0;i<n;i++)s.push(make(pool[i%pool.length]));return s.sort(()=>Math.random()-.5)}
+
+/* ---------- widgets ---------- */
+const SY={1:[.05,.1,.01],3:[.1,.5,.1],5:[.2,1,.1],10:[.2,1,.1]};
+function syr(cap,v){
+  v=isNaN(v)?0:Math.max(0,Math.min(v,cap));const [mi,la]=SY[cap],X=40,W=280,x=X+v/cap*W;let t='';
+  for(let i=0;i<=Math.round(cap/mi);i++){const val=i*mi,tx=X+val/cap*W,maj=Math.abs(val/la-Math.round(val/la))<1e-6;
+    t+=`<line x1="${tx}" x2="${tx}" y1="16" y2="${maj?32:24}" stroke="currentColor" stroke-width="${maj?1.4:.8}"/>`;
+    if(maj)t+=`<text x="${tx}" y="70" font-size="11" text-anchor="middle" fill="currentColor">${f(val)}</text>`}
+  return `<svg viewBox="0 0 370 78" role="img" aria-label="${cap} mL syringe filled to ${f(v)} mL">
+  <line x1="2" y1="34" x2="22" y2="34" stroke="currentColor" stroke-width="1.5"/><rect x="22" y="28" width="18" height="12" rx="2" fill="var(--soft)" stroke="currentColor"/>
+  <rect x="${X}" y="17" width="${x-X}" height="34" fill="var(--fill)" opacity=".8"/>
+  <rect x="${X}" y="15" width="${W}" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>${t}
+  <rect x="${x}" y="15" width="8" height="38" rx="2" fill="currentColor"/><rect x="${x+8}" y="30" width="${348-x}" height="8" fill="currentColor" opacity=".55"/>
+  <rect x="${Math.max(x+8,348)}" y="8" width="9" height="52" rx="3" fill="currentColor"/>
+  <line x1="${X+W}" y1="8" x2="${X+W}" y2="60" stroke="currentColor" stroke-width="2"/></svg>`;
+}
+function cup(v){
+  v=isNaN(v)?0:Math.max(0,Math.min(v,30));const y=190-v/30*170,lx=40-(190-y)/170*15,rx=130+(190-y)/170*15;let t='';
+  for(let m=5;m<=30;m+=5){const ty=190-m/30*170,ex=130+(190-ty)/170*15;t+=`<line x1="${ex-22}" x2="${ex}" y1="${ty}" y2="${ty}" stroke="currentColor"/><text x="${ex-26}" y="${ty+4}" font-size="11" text-anchor="end" fill="currentColor">${m} mL</text>`}
+  return `<svg viewBox="0 0 170 205" role="img" aria-label="Medicine cup filled to ${f(v)} mL"><polygon points="40,190 130,190 ${rx},${y} ${lx},${y}" fill="var(--fill)" opacity=".75"/><polygon points="25,20 145,20 130,190 40,190" fill="none" stroke="currentColor" stroke-width="1.8"/>${t}</svg>`;
+}
+function tabs(v){
+  v=isNaN(v)?0:Math.max(0,Math.min(v,4));const n=Math.floor(v+1e-9),r=rd(v-n,2);let s='';const cnt=Math.max(1,Math.ceil(v-1e-9));
+  for(let i=0;i<cnt;i++){const cx=30+i*58,cy=30,R2=24;s+=`<circle cx="${cx}" cy="${cy}" r="${R2}" fill="none" stroke="currentColor" stroke-dasharray="${i<n||r?'0':'4 3'}"/><line x1="${cx}" x2="${cx}" y1="${cy-R2}" y2="${cy+R2}" stroke="currentColor" opacity=".4"/>`;
+    if(i<n)s+=`<circle cx="${cx}" cy="${cy}" r="${R2}" fill="var(--fill)"/>`;
+    else if(r>0){const a=r*2*Math.PI,ex=cx+R2*Math.sin(a),ey=cy-R2*Math.cos(a);s+=`<path d="M${cx} ${cy}L${cx} ${cy-R2}A${R2} ${R2} 0 ${r>.5?1:0} 1 ${ex} ${ey}Z" fill="var(--fill)"/>`}}
+  return `<svg viewBox="0 0 ${Math.max(60,cnt*58+4)} 60" style="max-width:${Math.max(60,cnt*58+4)*1.2}px" role="img" aria-label="${f(v)} tablets">${s}</svg>`;
+}
+function wkind(p){if(p.choices)return '';if(p.unit==='mL'&&p.ans<=30)return p.ans<=10?'syr':'cup';if(p.unit==='tablet(s)')return 'tab';return ''}
+const capOf=p=>p.ans<=1?1:p.ans<=3?3:p.ans<=5?5:10;
+function widget(p,i){
+  const k=wkind(p),v=num(p.user);
+  if(k==='syr')return `<div class="wid syrw" data-i="${i}" data-k="syr" data-cap="${capOf(p)}">${syr(capOf(p),v)}<p class="cap">Drag along the syringe to draw up the dose, or type it above.</p></div>`;
+  if(k==='cup')return `<div class="wid cupw" data-i="${i}" data-k="cup">${cup(v)}<p class="cap">Drag up or down to pour, or type it above.</p></div>`;
+  if(k==='tab')return `<div class="wid tabw" data-i="${i}"><button class="tm" data-i="${i}" aria-label="Remove a quarter tablet">−¼</button>${tabs(v)}<button class="tp" data-i="${i}" aria-label="Add a quarter tablet">+¼</button></div>`;
+  return '';
+}
+function drip(rate){const s=60/rate;
+  return `<div class="drip"><svg viewBox="0 0 70 130" aria-hidden="true"><rect x="22" y="4" width="26" height="14" rx="3" fill="currentColor" opacity=".5"/><rect x="12" y="18" width="46" height="84" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="82" width="42" height="18" rx="6" fill="var(--fill)" opacity=".7"/><circle class="drop" cx="35" cy="24" r="4" fill="var(--fill)" style="animation-duration:${rd(Math.max(s,.15),3)}s"/><line x1="35" y1="102" x2="35" y2="128" stroke="currentColor" stroke-width="3"/></svg>
+  <p>At ${rate} gtt/min the chamber drips about once every ${f(rd(s,2))} seconds. Count the drops for 15 seconds and multiply by 4 to check it at the bedside.</p></div>`}
+
+/* ---------- views ---------- */
+function answerBox(p,i,lock){
+  if(p.choices)return `<div class="choices">${p.choices.map((c,j)=>`<button class="ch ${p.pick===j?(mode==='exam'&&!lock?'on':j===p.ans?'ok':'no'):''}" data-i="${i}" data-j="${j}" ${lock?'disabled':''}>${c}</button>`).join('')}</div>`;
+  return `<form class="ans" data-i="${i}"><input id="in${i}" inputmode="decimal" autocomplete="off" placeholder="Answer" aria-label="Your answer" value="${p.user}" ${lock?'disabled':''}><span class="unit">${p.unit}</span>${mode==='practice'?'<button class="go">Check</button>':''}</form>`;
+}
+function guidedHTML(p,i){
+  let h='<div class="guide">',open=true;
+  p.st.forEach((s,j)=>{if(!open)return;const ok=p.gok[j];
+    h+=`<form class="gs ${ok?'ok':''}" data-i="${i}" data-g="${j}"><p><b>Step ${j+1}.</b> ${s.p}</p>${ok?`<p class="done">✓ ${s.s}</p>`:`<div class="row"><input inputmode="decimal" autocomplete="off" aria-label="Step ${j+1} answer" value="${p.g[j]||''}"><span class="unit">${s.u}</span><button class="go">Check step</button></div><p class="fb gfb"></p>`}</form>`;
+    if(!ok)open=false});
+  if(p.gok.length===p.st.length&&p.gok.every(Boolean))h+=`<p class="fb ok">All steps done. Now round if needed and enter the final answer above.</p>`;
+  return h+'</div>';
+}
+function cardHTML(p,i){
+  const ex1=mode==='exam',done=p.status==='right';
+  let h=`<article class="card ${!ex1&&p.status?p.status:''}"><div class="meta"><span>Problem ${i+1} of ${ex1?ex.set.length:pr.set.length}</span><span class="tg">${G[p.k][0]}</span>${ex1?'':`<button class="lnk re" data-i="${i}">New numbers</button>`}</div>
+  <div class="q">${p.q}</div>${p.lab||''}<p class="rule">${p.rule}</p>${answerBox(p,i,false)}${widget(p,i)}`;
+  if(!ex1){
+    h+=`<p class="fb ${p.fbc||''}" id="fb${i}" aria-live="polite">${p.fbt||''}</p>`;
+    if(done&&p.unit==='gtt/min')h+=drip(p.ans);
+    if(done)h+=`<button class="nbtn pri nextin">${pr.cur===pr.set.length-1?'Start a new set':'Next problem →'}</button>`;
+    h+=`<div class="tools"><button class="tool hint" data-i="${i}" ${p.hints>=p.st.length?'disabled':''}>Hint ${p.hints}/${p.st.length}</button><button class="tool walk" data-i="${i}" aria-pressed="${p.guided}">Walk me through it</button><button class="tool form" data-i="${i}" aria-pressed="${!!p.sheet}">Formulas</button></div>`;
+    if(p.sheet)h+=`<div class="mini">${document.querySelector('.sheet .cols').outerHTML}</div>`;
+    if(p.hints)h+=`<ol class="hints">${p.st.slice(0,p.hints).map(s=>`<li>${s.p}</li>`).join('')}</ol>`;
+    if(p.guided)h+=guidedHTML(p,i);
+    h+=`<details><summary>Show full solution</summary><ol>${p.st.map(s=>`<li>${s.s}</li>`).join('')}</ol><p class="final">Answer: ${p.fin||f(p.ans)+' '+p.unit}</p></details>`;
+  }
+  return h+'</article>';
+}
+function dots(set,cur,exm){return set.map((p,i)=>`<button class="dot ${i===cur?'cur':''} ${exm?(p.user!==''||p.pick!==undefined?'done':''):(p.status||'')}" data-d="${i}" aria-label="Problem ${i+1}">${i+1}</button>`).join('')}
+function render(){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===mode));
+  if(mode==='practice'){const s=pr.set,c=pr.cur;
+    M.innerHTML=`${store.seen?'':`<div class="intro"><h2>How it works</h2><ol><li>Work the problem on paper.</li><li>Type your answer, or drag the syringe, then tap Check.</li><li>Stuck? Tap Hint for the next step, Walk me through it to answer step by step, or Show full solution.</li></ol><button class="nbtn pri gotit">Got it</button></div>`}<div class="dots">${dots(s,c,false)}</div><p class="legend">Green = right on first try, red = missed. Tap a number to jump to it.</p>${cardHTML(s[c],c)}<div class="nav"><button class="nbtn prev" ${c===0?'disabled':''}>Previous</button><button class="nbtn newset">New set</button><button class="nbtn pri next">${c===s.length-1?'Start a new set':'Next problem'}</button></div>`}
+  else if(mode==='exam'){
+    if(!ex){M.innerHTML=`<article class="card res"><h2>Timed exam</h2><p>Ten problems from your chosen topics, with a clock running. There are no hints or feedback until you submit, like the MAPE. Then you'll see your score and every solution.</p><div class="nav"><button class="nbtn pri startex">Start exam</button></div></article>`}
+    else if(!ex.done){const c=ex.cur;M.innerHTML=`<div class="dots">${dots(ex.set,c,true)}<span class="timer" id="tmr">${clock()}</span></div>${cardHTML(ex.set[c],c)}<div class="nav"><button class="nbtn eprev" ${c===0?'disabled':''}>Previous</button><button class="nbtn submit">Submit exam</button><button class="nbtn pri enext" ${c===ex.set.length-1?'disabled':''}>Next</button></div>${ex.ask?`<div class="ask"><p>${ex.ask} question${ex.ask>1?'s are':' is'} still blank. Submit anyway?</p><div class="tact" style="margin:0"><button class="nbtn pri submit2">Submit anyway</button><button class="nbtn keep">Keep working</button></div></div>`:''}`}
+    else results()}
+  else statsView();
+  hdr();persist();
+}
+function finish(){ex.ask=0;ex.set.forEach(p=>{p.ok=p.choices?p.pick===p.ans:near(num(p.user),p.ans);rec(p.k,p.ok)});ex.done=true;ex.end=Date.now();clearInterval(tick);render();window.scrollTo({top:M.offsetTop-20})}
+function clock(){const s=Math.floor(((ex.end||Date.now())-ex.start)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function results(){
+  const n=ex.set.filter(p=>p.ok).length,pct=Math.round(n/ex.set.length*100);
+  M.innerHTML=`<article class="card res"><h2>Exam results</h2><p><span class="big">${pct}%</span></p><p>${n} of ${ex.set.length} correct in ${clock()}.</p>
+  <div class="rlist">${ex.set.map((p,i)=>`<div class="ri ${p.ok?'right':'wrong'}"><p><b>${i+1}. ${p.ok?'Correct':'Missed'}</b> · ${G[p.k][0]}</p><p>${p.q}</p>${p.lab||''}
+  <p>Your answer: <b>${p.choices?(p.pick!==undefined?p.choices[p.pick]:'blank'):(p.user===''?'blank':p.user+' '+p.unit)}</b>${p.ok?'':` · Correct: <b>${p.fin||f(p.ans)+' '+p.unit}</b>`}</p>
+  <details><summary>Solution</summary><ol>${p.st.map(s=>`<li>${s.s}</li>`).join('')}</ol></details></div>`).join('')}</div>
+  <div class="nav"><button class="nbtn pri startex">Retake with new numbers</button></div></article>`;
+}
+function statsView(){
+  const rows=keys.map(k=>({k,t:store.t[k]||{a:0,c:0}})),tot=rows.reduce((a,r)=>a+r.t.a,0);
+  const weak=rows.filter(r=>r.t.a>=3).sort((a,b)=>a.t.c/a.t.a-b.t.c/b.t.a).slice(0,3).filter(r=>r.t.c/r.t.a<.8);
+  M.innerHTML=`<article class="card res"><h2>My stats</h2><p>${tot?`${tot} problems answered on this device. First tries count.`:'Answer some problems and your accuracy by topic shows up here.'}</p>
+  ${weak.length?`<p><b>Work on next:</b> ${weak.map(r=>G[r.k][0]).join(', ')}. <button class="lnk focus" data-ks="${weak.map(r=>r.k).join(',')}" style="margin-left:6px">Practice these</button></p>`:''}
+  <div class="bars">${rows.map(r=>{const pc=r.t.a?Math.round(r.t.c/r.t.a*100):0;return `<div class="bar"><span>${G[r.k][0]}</span><span class="tr"><i style="width:${pc}%"></i></span><span>${r.t.a?`${pc}% · ${r.t.c}/${r.t.a}`:'none yet'}</span></div>`}).join('')}</div>
+  <div class="nav"><button class="nbtn reset">Reset my stats</button></div></article>`;
+}
+function persist(){store.pr=pr;store.streak=streak;save()}
+function hdr(){
+  $('tsum').textContent=on.size===keys.length?'all 14':on.size===1?G[[...on][0]][0]:on.size+' selected';
+  $('sc').textContent=pr.set.filter(p=>p.first===true).length;$('stk').textContent=streak;$('best').textContent=store.best||0;
+  $('chips').innerHTML=keys.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${on.has(k)}">${G[k][0]}</button>`).join('');
+}
+
+/* ---------- actions ---------- */
+const rel=(a,b)=>Math.abs(a-b)<=Math.max(0.02*Math.abs(b),0.01);
+function diagnose(p,v){
+  const last=p.st[p.st.length-1],ex=last.v,A=[p.ans,ex],W=['peds','divided','wtDaily','lbkg'].includes(p.k);
+  if(near(v,ex)&&!near(ex,p.ans))return 'Your math is right. Now round it: '+p.rule;
+  const nd=(p.st.find(s=>s.u==='doses')||{}).v;
+  if(nd&&A.some(a=>rel(v,a*nd)))return `That is the whole day's amount. Divide by ${nd} doses a day to get one dose.`;
+  if(W&&A.some(a=>rel(v,a*2.2)||rel(v,a/2.2)))return 'Looks like a pounds and kilograms mix-up. Divide pounds by 2.2 to get kg before you multiply.';
+  if(A.some(a=>rel(v,a*1000)||rel(v,a/1000)))return 'Off by 1,000. Check your g, mg or mcg conversion.';
+  if((p.k==='drip'||p.k==='pump')&&A.some(a=>rel(v,a*60)||rel(v,a/60)))return 'Check your time units. Drip rates use minutes and pump rates use hours.';
+  if(p.k==='tsp'&&rel(v,p.ans*5))return 'That is the amount in mL. Divide by 5 to get teaspoons.';
+  if(Math.abs(v-p.ans)/Math.max(Math.abs(p.ans),1e-9)<0.06)return 'Very close. Did you round the weight or a middle step too early? Keep every decimal until the last step.';
+  return 'Not quite. Try again, tap Hint for the next step, or use Walk me through it.';
+}
+function check(i){
+  const p=pr.set[i];let ok;
+  if(p.choices)ok=p.pick===p.ans;else{const v=num(p.user);if(isNaN(v)){p.fbc='bad';p.fbt='Type a number first.';return render()}ok=near(v,p.ans)}
+  if(p.first===undefined){p.first=ok;rec(p.k,ok);if(ok){streak++;if(streak>(store.best||0)){store.best=streak;save()}}else streak=0}
+  p.status=ok?'right':'wrong';p.fbc=ok?'ok':'bad';
+  p.fbt=ok?(p.first?'Correct on the first try!':'Correct.'):(p.choices?'Not quite. Work out the lowest and highest safe amounts a day, then the ordered amount a day.':diagnose(p,num(p.user)));
+  render();if(ok){const n=M.querySelector('.nextin');if(n)n.focus({preventScroll:true})}
+}
+function setVal(i,v){const p=pr.set[i]||(ex&&ex.set[i]);const s=mode==='exam'?ex.set[i]:pr.set[i];s.user=v===''?'':String(rd(v,2));const inp=$('in'+i);if(inp)inp.value=s.user;const w=M.querySelector('.wid');if(w)redrawW(w,s)}
+function redrawW(w,p){const v=num(p.user);if(w.dataset.k==='syr')w.firstElementChild.outerHTML=syr(+w.dataset.cap,v);else if(w.dataset.k==='cup')w.firstElementChild.outerHTML=cup(v);else{const s=w.querySelector('svg');if(s)s.outerHTML=tabs(v)}}
+const cur=()=>mode==='exam'?ex.set:pr.set;
+
+M.addEventListener('submit',e=>{e.preventDefault();const fm=e.target,i=+fm.dataset.i;
+  if(fm.classList.contains('gs')){const p=pr.set[i],j=+fm.dataset.g,inp=fm.querySelector('input'),v=num(inp.value);p.g[j]=inp.value;
+    if(!isNaN(v)&&gnear(v,p.st[j].v)){p.gok[j]=true;render();const nx=M.querySelector('.gs:not(.ok) input');if(nx)nx.focus()}
+    else{const fb=fm.querySelector('.gfb');fb.className='fb gfb bad';fb.textContent=isNaN(v)?'Type a number first.':'Not yet. Check this step and try again.'}}
+  else if(mode==='practice'){if(pr.set[i].status==='right'){M.querySelector('.nextin').click()}else check(i)}
+  else if(ex&&ex.cur<ex.set.length-1){ex.cur++;render()}});
+M.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('in')){const i=+t.id.slice(2),p=cur()[i];p.user=t.value;if(mode==='practice'&&p.status==='wrong'){p.fbt='';const fb=$('fb'+i);if(fb)fb.textContent=''}const w=M.querySelector('.wid');if(w)redrawW(w,p)}});
+M.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.classList,i=+b.dataset.i;
+  if(b.dataset.d!==undefined){if(mode==='exam')ex.cur=+b.dataset.d;else pr.cur=+b.dataset.d;render()}
+  else if(c.contains('ch')){const p=cur()[i];p.pick=+b.dataset.j;if(mode==='practice')check(i);else render()}
+  else if(c.contains('re')){pr.set[i]=make(pr.set[i].k);render()}
+  else if(c.contains('hint')){const p=pr.set[i];if(p.hints<p.st.length)p.hints++;render()}
+  else if(c.contains('walk')){const p=pr.set[i];p.guided=!p.guided;render()}
+  else if(c.contains('tm')||c.contains('tp')){const p=cur()[i],v=num(p.user)||0;setVal(i,Math.max(0,Math.min(4,v+(c.contains('tp')?.25:-.25))))}
+  else if(c.contains('prev')){pr.cur--;render()}
+  else if(c.contains('next')){if(pr.cur<pr.set.length-1)pr.cur++;else{pr.set=newSet(10);pr.cur=0}render();window.scrollTo({top:M.offsetTop-20})}
+  else if(c.contains('newset')){pr.set=newSet(10);pr.cur=0;render()}
+  else if(c.contains('eprev')){ex.cur--;render()}else if(c.contains('enext')){ex.cur++;render()}
+  else if(c.contains('startex')){ex={set:newSet(10),cur:0,start:Date.now(),done:false};clearInterval(tick);tick=setInterval(()=>{const t=$('tmr');if(t)t.textContent=clock()},1000);render()}
+  else if(c.contains('submit')){const bl=ex.set.filter(p=>p.choices?p.pick===undefined:p.user==='').length;if(bl){ex.ask=bl;render();M.querySelector('.ask').scrollIntoView({block:'center'});return}finish()}
+  else if(c.contains('submit2'))finish();
+  else if(c.contains('keep')){ex.ask=0;const k=ex.set.findIndex(p=>p.choices?p.pick===undefined:p.user==='');if(k>=0)ex.cur=k;render()}
+  else if(c.contains('gotit')){store.seen=true;save();render()}
+  else if(c.contains('form')){const p=pr.set[i];p.sheet=!p.sheet;render()}
+  else if(c.contains('nextin')){if(pr.cur<pr.set.length-1)pr.cur++;else{pr.set=newSet(10);pr.cur=0}render();window.scrollTo({top:M.offsetTop-20})}
+  else if(c.contains('reset')){store={t:{},best:0};streak=0;save();render()}
+  else if(c.contains('focus')){on.clear();b.dataset.ks.split(',').forEach(k=>on.add(k));mode='practice';pr.set=newSet(10);pr.cur=0;render()}
+});
+let drag=null;
+function dragTo(w,e){const s=w.querySelector('svg').getBoundingClientRect(),i=+w.dataset.i;let v;
+  if(w.dataset.k==='syr'){const cap=+w.dataset.cap,x=(e.clientX-s.left)/s.width*370;v=Math.round(Math.max(0,Math.min(cap,(x-40)/280*cap))/SY[cap][2])*SY[cap][2]}
+  else{const y=(e.clientY-s.top)/s.height*205;v=Math.round(Math.max(0,Math.min(30,(190-y)/170*30))*2)/2}
+  setVal(i,v)}
+M.addEventListener('pointerdown',e=>{const w=e.target.closest('.syrw,.cupw');if(!w)return;drag=w;w.setPointerCapture(e.pointerId);dragTo(w,e);e.preventDefault()});
+M.addEventListener('pointermove',e=>{if(drag)dragTo(drag,e)});
+M.addEventListener('pointerup',()=>{drag=null});M.addEventListener('pointercancel',()=>{drag=null});
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;mode=t.dataset.m;render()});
+let dirty=false;
+const tp=$('tpanel'),tb=$('tbtn');
+function closeTopics(){tp.hidden=true;tb.setAttribute('aria-expanded','false');if(!on.size)keys.forEach(x=>on.add(x));if(dirty){dirty=false;pr.set=newSet(10);pr.cur=0;if(mode==='stats')mode='practice'}render()}
+tb.addEventListener('click',()=>{if(tp.hidden){tp.hidden=false;tb.setAttribute('aria-expanded','true')}else closeTopics()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);dirty=true;hdr()});
+$('tall').onclick=()=>{keys.forEach(x=>on.add(x));dirty=true;hdr()};
+$('tnone').onclick=()=>{on.clear();dirty=true;hdr()};
+$('tdone').onclick=closeTopics;
+if(store.pr&&store.pr.set&&store.pr.set.length){pr=store.pr;streak=store.streak||0}else pr.set=newSet(10);
+render();
+}
+</script>
+</body>
+</html>
