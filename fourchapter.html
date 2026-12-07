@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NSG 2013 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear, friendly tutor; no jargon without a plain meaning beside it.
+   IDEA: a nurse's pocket reference binder: tabbed chapters, index cards, a quiz at the back.
+   PICTURE: the quiz card itself plus big chapter tabs; term cards read like flashcards.
+   COLOUR and TYPE: scrub teal dominant, white cards, coral accent for traps; Figtree throughout.
+   LAYOUT: sticky tab row, one readable column of sections, cards in a wrapping grid, quiz last. */
+:root{color-scheme:light dark;--bg:light-dark(#eef6f6,#0c1b1d);--card:light-dark(#ffffff,#132a2d);--ink:light-dark(#12272a,#e4f1f1);--mute:light-dark(#4b6467,#9db8ba);--teal:light-dark(#0e6f7a,#4fc0cb);--teal2:light-dark(#d6ecee,#1b3d41);--coral:light-dark(#d9482f,#ff8a73);--coral2:light-dark(#fde8e3,#3a2420);--ok:light-dark(#1d7a46,#62d293);--ok2:light-dark(#e3f5ea,#173726);--line:light-dark(#d3e2e3,#26444a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,5vw,40px);font-weight:800}h3{font-size:21px;font-weight:800;margin:28px 0 10px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+p{margin:0 0 12px}.mute{color:var(--mute)}b{font-weight:800}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom));padding-top:env(safe-area-inset-top)}
+.view[hidden]{display:none}
+/* bottom tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.tabbar button{background:none;border:0;color:var(--mute);padding:8px 4px 10px;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:600;position:relative}
+.tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current=page]{color:var(--teal)}
+.tabbar button[aria-current=page]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--teal)}
+.tabbar .badge{position:absolute;top:2px;left:calc(50% + 14px);background:var(--coral);color:#fff;font-size:11px;padding:1px 6px;border-radius:999px;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:16px;width:440px;border-radius:18px;border:1px solid var(--line)}}
+/* hero */
+.hero{background:var(--teal);color:#fff}
+.hero h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+.hero p{max-width:60ch;color:#e3f6f7;font-size:18px;margin-top:12px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px}
+.how button{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#0e3f45;border:0;border-radius:14px;padding:14px 16px;min-height:64px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.how b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff}
+.how span{font-size:15px;line-height:1.3}.how strong{display:block;font-size:17px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:18px}
+.chgrid a{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;border-radius:12px;padding:12px 14px;font-weight:600;border:1px solid rgba(255,255,255,.3)}
+.chgrid a small{display:block;font-weight:400;opacity:.85;font-size:13px}
+.totop{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+</style>
+
+<style>
+.appbar{display:flex;align-items:center;gap:10px;padding:10px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line)}
+.appbar .name{font-weight:800;font-size:17px;color:var(--teal)}
+.appbar .home{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--teal2);color:var(--teal);border:0;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:15px}
+.appbar .home svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.appbar .home[aria-current=page]{background:var(--teal);color:#fff}
+</style>
+<div class="appbar"><span class="name">NSG 2013 Study</span><button type="button" class="home" id="home" data-go="quiz"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg>Home (Quiz)</button></div>
+
+<div class="view" id="v-study">
+<header class="band hero">
+  <div class="wrap">
+    <h1>NSG 2013 study guide</h1>
+    <p>Chapters 8, 9, 10 and 14, explained in plain words. Follow the three steps below, or tap a chapter to start reading.</p>
+    <div class="how">
+      <button type="button" data-go="ch8"><b>1</b><span><strong>Read</strong>Go chapter by chapter</span></button>
+      <button type="button" data-go="quiz"><b>2</b><span><strong>Practice</strong>Quiz and This or that</span></button>
+      <button type="button" data-go="exam"><b>3</b><span><strong>Test</strong>25-minute timed exam</span></button>
+    </div>
+    <nav class="chgrid" aria-label="Chapters">
+      <a href="#ch8">Communication<small>Chapter 8</small></a>
+      <a href="#ch9">Teaching &amp; counseling<small>Chapter 9</small></a>
+      <a href="#ch10">Leading &amp; delegating<small>Chapter 10</small></a>
+      <a href="#ch14">Clinical judgment<small>Chapter 14</small></a>
+      <a href="#tricks">Memory tricks<small>Cheat sheet</small></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.sticky{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+.sticky a{flex:none;text-decoration:none;color:var(--teal);font-weight:600;padding:8px 14px;border-radius:999px;background:var(--teal2);font-size:15px}
+.big{font-size:20px;font-weight:600;border-left:5px solid var(--teal);padding:6px 0 6px 16px;margin:16px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:18px;color:var(--teal)}
+.card p{margin:0 0 6px;font-size:16px}
+.card .ex{font-size:15px;color:var(--mute);font-style:italic}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 60px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--teal2);font-weight:800}
+.trap{background:var(--coral2);border-radius:14px;padding:16px 18px;margin-top:12px}
+.trap h4{margin:0 0 8px;color:var(--coral);font-size:18px}
+.trap ul{margin:0;padding-left:20px}.trap li{margin-bottom:6px}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.say div{border-radius:14px;padding:14px 16px}.say .g{background:var(--ok2)}.say .b{background:var(--coral2)}
+.say h4{margin:0 0 6px;font-size:17px}.say .g h4{color:var(--ok)}.say .b h4{color:var(--coral)}
+.say ul{margin:0;padding-left:20px;font-size:16px}
+section.band:nth-of-type(even){background:light-dark(#f7fbfb,#10221f)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;font-weight:800;white-space:normal}}
+</style>
+<nav class="sticky" aria-label="Chapters">
+  <a href="#ch8">Ch 8</a><a href="#ch9">Ch 9</a><a href="#ch10">Ch 10</a><a href="#ch14">Ch 14</a><a href="#tricks">Memory tricks</a>
+</nav>
+<section class="band" id="ch8"><div class="wrap">
+  <h2>Chapter 8: Communication</h2>
+  <p class="big">Good nurse communication means letting the patient talk, really listening, and showing you care, not rushing to fix things or calm them with empty promises.</p>
+
+  <h3>How a message travels</h3>
+  <p>Think of passing a note in class. Someone has a reason to write it, writes it, sends it, and the other person reads it and replies.</p>
+  <ol class="steps">
+    <li><b>Stimulus</b>: the reason to talk. Example: the patient is in pain.</li>
+    <li><b>Sender (encoder)</b>: the person who starts talking.</li>
+    <li><b>Message</b>: what is said or shown.</li>
+    <li><b>Channel</b>: how it travels: seeing (visual), hearing (auditory), or touch (kinesthetic).</li>
+    <li><b>Receiver (decoder)</b>: the person who takes in the message and figures out what it means.</li>
+    <li><b>Feedback</b>: the reply that proves the message was understood.</li>
+  </ol>
+  <p style="margin-top:12px"><b>"Noise"</b> is anything that messes up the message: a loud room, pain, a language barrier. Each person's past, feelings and culture also color how they hear things. This model is by Berlo (1960).</p>
+
+  <h3>Two ways we communicate</h3>
+  <div class="cards">
+    <div class="card"><h4>Verbal</h4><p>Words, spoken or written.</p></div>
+    <div class="card"><h4>Nonverbal</h4><p>Body language: touch, eye contact, facial expressions, posture, the way you walk, gestures, how you dress, sounds and even silence.</p><p class="ex">Crossed arms can say "I'm closed off" without a word.</p></div>
+  </div>
+
+  <h3>Levels of communication</h3>
+  <div class="cards">
+    <div class="card"><h4>Intrapersonal</h4><p>Talking to yourself in your head (self-talk). Keep it positive.</p></div>
+    <div class="card"><h4>Interpersonal</h4><p>Two or more people talking: nurse and patient, family, other staff.</p></div>
+    <div class="card"><h4>Small group</h4><p>A nurse with two or more people.</p><p class="ex">Staff meetings, care conferences.</p></div>
+    <div class="card"><h4>Organizational</h4><p>Groups across a whole hospital working toward goals.</p><p class="ex">A hospital-wide safety committee.</p></div>
+  </div>
+  <p style="margin-top:12px"><b>Group dynamics</b> = how members of a group get along while working together. Watching them tells you if a group is working well. <b>Electronic communication:</b> texts, e-mail and social media can leak private patient info. The ANA and NCSBN (nursing organizations) have social media rules, and nurses must keep professional boundaries online.</p>
+
+  <h3>SBAR: the script for calling a doctor</h3>
+  <p>When a nurse calls a doctor about a patient, SBAR keeps the call short and complete so nothing important is forgotten. It's also used at shift hand-off.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Letter</th><th>Means</th><th>What you say</th></tr></thead><tbody>
+    <tr><td><b>S</b></td><td>Situation</td><td>What's happening right now. "I'm calling about Mr. Lee in room 4. His blood pressure dropped to 88/50."</td></tr>
+    <tr><td><b>B</b></td><td>Background</td><td>History and current state: mental status, skin, oxygen. "He had surgery yesterday. He's now confused and his skin is cold and sweaty."</td></tr>
+    <tr><td><b>A</b></td><td>Assessment</td><td>What YOU think is wrong. "I think he may be bleeding."</td></tr>
+    <tr><td><b>R</b></td><td>Recommendation</td><td>What you want done. "Can you come see him now? Should I draw labs?"</td></tr>
+  </tbody></table></div>
+  <p class="mute" style="font-size:15px;margin-top:8px">The SBAR form also lists warning numbers, e.g., BP over 200 or under 100, pulse over 130 or under 40, breathing under 8 or over 30, oxygen saturation under 88%, urine under 25 mL/hr.</p>
+
+  <h3>Personal space bubbles</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Zone</th><th>Distance</th><th>Who's in it</th></tr></thead><tbody>
+    <tr><td>Intimate</td><td>0–18 inches</td><td>Hugging distance: parent and child, very close people</td></tr>
+    <tr><td>Personal</td><td>18 inches–4 feet</td><td>Close friends</td></tr>
+    <tr><td>Social</td><td>4–12 feet</td><td>Coworkers, acquaintances</td></tr>
+    <tr><td>Public</td><td>12–25 feet</td><td>Speaking to a group or audience</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:10px">Nurses often have to enter the intimate zone, so <b>ask permission before touching</b>, and remember cultures differ.</p>
+
+  <h3>What affects communication</h3>
+  <div class="cards">
+    <div class="card"><h4>Age / development</h4><p>A child and an older adult understand illness differently. Check older adults for hearing or vision loss, confusion, depression.</p></div>
+    <div class="card"><h4>Gender &amp; culture</h4><p>People read body language differently. Hospitals have their own "language," so use everyday words, not medical terms.</p></div>
+    <div class="card"><h4>Values &amp; state of mind</h4><p>Both the nurse's and patient's beliefs, plus how they feel physically and emotionally.</p></div>
+    <div class="card"><h4>Environment</h4><p>Calm, private, few distractions. Kids may need a comfort item ("security blanket").</p></div>
+    <div class="card"><h4>Roles</h4><p>Don't stereotype people by their job.</p></div>
+  </div>
+
+  <h3>The helping relationship</h3>
+  <p>The nurse–patient relationship isn't a friendship. It's a <b>helping relationship</b>: the nurse helps, the patient is helped.</p>
+  <div class="cards">
+    <div class="card"><h4>It has a purpose</h4><p>It doesn't happen by chance; it exists to meet the patient's needs.</p></div>
+    <div class="card"><h4>Sharing is one-sided</h4><p>The patient shares personal health info; the nurse shares only professional info.</p></div>
+    <div class="card"><h4>It's about the patient</h4><p>Built on the patient's needs, never the nurse's.</p></div>
+    <div class="card"><h4>Time-limited &amp; accountable</h4><p>It has goals and an end. The nurse is responsible for results. Don't promise what you can't deliver.</p></div>
+  </div>
+  <h3>Three phases: meet, work, goodbye</h3>
+  <ol class="steps">
+    <li><b>Orientation</b> (meeting): share names, explain roles, agree on goals, explain how the hospital works to calm nerves.</li>
+    <li><b>Working</b> (doing; the longest phase): meet the patient's needs, teach, counsel, let them express feelings.</li>
+    <li><b>Termination</b> (goodbye): at discharge or end of shift. Review which goals were met, let the patient share feelings about ending, hand them off to another nurse if needed.</li>
+  </ol>
+
+  <h3>What makes communication work</h3>
+  <div class="cards">
+    <div class="card"><h4>Your personality traits</h4><p>Warmth and friendliness (smile!), openness, respect, empathy (feel with them but stay objective), honesty, caring, competence.</p></div>
+    <div class="card"><h4>Rapport builders</h4><p>Know why you're talking, relaxed setting, privacy, confidentiality (say who you'll share info with), focus on the patient not the task, let them set the pace.</p></div>
+    <div class="card"><h4>Talking skills</h4><p>Watch your tone, know your topic, be flexible, clear, truthful and open-minded. Avoid words with double meanings.</p></div>
+    <div class="card"><h4>Listening skills</h4><p>Sit down, keep eye contact (if culturally OK), relax, nod, don't fake listening, think before answering, listen for themes, use silence, touch and humor wisely.</p></div>
+  </div>
+
+  <h3>Question types</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Open-ended</td><td>Can't be answered yes/no; lets them talk</td><td>"Tell me about your chest pain."</td></tr>
+    <tr><td>Closed</td><td>Gets a short or yes/no answer</td><td>"Are you feeling better today?"</td></tr>
+    <tr><td>Validating</td><td>Checks what you notice</td><td>"I see you're grimacing. Still in pain?"</td></tr>
+    <tr><td>Clarifying</td><td>Asks what they mean</td><td>"What do you mean by 'I don't feel right'?"</td></tr>
+    <tr><td>Reflective</td><td>Repeats their feeling back</td><td>"You feel upset…"</td></tr>
+    <tr><td>Sequencing</td><td>Puts events in order</td><td>"Did the pain start during exercise or after?"</td></tr>
+    <tr><td>Directing</td><td>Goes back to an earlier topic</td><td>"You mentioned this pain before. How long ago?"</td></tr>
+  </tbody></table></div>
+
+  <h3>Say this, not that</h3>
+  <div class="say">
+    <div class="g"><h4>Helpful (therapeutic)</h4><ul><li>"It sounds like you're really frightened."</li><li>"What concerns you most?"</li><li>"You feel nobody is listening."</li><li>Sit at eye level, open posture, nod, allow silence</li></ul></div>
+    <div class="b"><h4>Blocks (nontherapeutic)</h4><ul><li><b>Clichés / false reassurance:</b> "Don't worry, it'll be fine."</li><li><b>"Why" questions:</b> "Why did you do that?" (feels like blame)</li><li><b>Probing:</b> "Let's get to the bottom of this."</li><li><b>Leading:</b> hinting at the answer you want</li><li><b>Advice:</b> "You should…" (unless asked)</li><li><b>Judging:</b> "It's just a little needle."</li><li>Pet names ("honey"), changing the subject, gossip, not listening</li></ul></div>
+  </div>
+
+  <h3>Assertive vs. aggressive</h3>
+  <div class="say">
+    <div class="g"><h4>Assertive (good)</h4><ul><li>Honest and direct, calm, confident posture</li><li>Uses "I" statements: "I feel…"</li><li>Asks for help, admits mistakes, gives and takes compliments</li></ul></div>
+    <div class="b"><h4>Aggressive (bad)</h4><ul><li>Angry tone, accusations, intolerance</li><li>Steps on other people's rights</li><li>Wants to "win at all costs"</li></ul></div>
+  </div>
+
+  <h3>Bad behavior at work</h3>
+  <p><b>Incivility</b> = rudeness. <b>Lateral (horizontal) violence</b> = nurses bullying other nurses. It causes more mistakes, headaches, poor sleep, stomach problems, stress and burnout. Hospitals fight it with respect training for everyone, zero tolerance, and a reporting system. <b>Workplace violence</b> includes physical attacks, threats, yelling, harassment and hostile sarcasm. If a patient becomes aggressive: stay professional, respond assertively, deal with it directly, and get support from your nurse manager.</p>
+
+  <div class="trap"><h4>Exam traps</h4><ul>
+    <li>Any answer that says "don't worry" or promises things will be fine is wrong.</li>
+    <li>The best answer usually names the patient's feeling or asks an open question.</li>
+    <li>"Why" questions and advice-giving are wrong answers.</li>
+  </ul></div>
+</div></section>
+
+<section class="band" id="ch9"><div class="wrap">
+  <h2>Chapter 9: Teaching and counseling</h2>
+  <p class="big">Teaching patients isn't reading them a pamphlet. Find out what they already know, teach in plain words, make the plan together, and prove they learned it.</p>
+
+  <h3>Why nurses teach</h3>
+  <div class="cards">
+    <div class="card"><h4>Promote health</h4><p>Help people value health: nutrition, exercise, hygiene, mental and spiritual health.</p></div>
+    <div class="card"><h4>Prevent illness</h4><p>Self-care: first aid, safety, vaccines, screenings, managing risk factors.</p></div>
+    <div class="card"><h4>Restore health</h4><p>Explain the illness, the treatment plan and how the patient can help.</p></div>
+    <div class="card"><h4>Help them cope</h4><p>Stress management, community resources, referrals (PT, OT, support groups), grief support.</p></div>
+  </div>
+  <p style="margin-top:12px">Good teaching leads to wellness, early detection, quicker recovery with fewer complications, better coping with life changes and illness, and families accepting needed lifestyle changes.</p>
+
+  <h3>The TEACH method</h3>
+  <ol class="steps">
+    <li><b>T</b>une in to the patient: listen first.</li>
+    <li><b>E</b>dit information: only what they need, not everything you know.</li>
+    <li><b>A</b>ct on every teaching moment: teach whenever a chance shows up.</li>
+    <li><b>C</b>larify often: check they understood.</li>
+    <li><b>H</b>onor the patient as a partner: they're on the team, not just listening.</li>
+  </ol>
+  <p style="margin-top:12px">Teaching happens to prepare patients for care and for going home, and it must always be <b>documented</b>.</p>
+
+  <h3>Teach differently by age</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Who</th><th>How to teach</th></tr></thead><tbody>
+    <tr><td>Infants / toddlers</td><td>Teach the parent or caregiver</td></tr>
+    <tr><td>Preschoolers</td><td>Same teacher each time, use play, short simple words</td></tr>
+    <tr><td>School-age kids</td><td>Include them, keep it simple and logical, repeat it</td></tr>
+    <tr><td>Teens</td><td>Treat more like adults, respect independence, build trust</td></tr>
+    <tr><td>Adults</td><td>Make it useful now (see Knowles below)</td></tr>
+    <tr><td>Older adults</td><td>Check hearing/vision/mobility, extra time, short sessions, fewer distractions, connect to things they already know</td></tr>
+  </tbody></table></div>
+  <div class="card" style="margin-top:12px"><h4>Knowles' 4 rules about adults</h4><p>1) Adults want to be independent. 2) Their life experience helps them learn. 3) They're ready to learn when their life role needs it (new parent, new diagnosis). 4) They want info they can use <b>right now</b>. Adults must believe they need to learn before they will.</p></div>
+
+  <h3>Other things that affect learning</h3>
+  <div class="cards">
+    <div class="card"><h4>Health literacy</h4><p>Being able to read, understand and act on health info. Only about 12% of Americans are good at it, so write at a 5th-grade level.</p></div>
+    <div class="card"><h4>Ask Me 3</h4><p>Every patient should know: 1) What is my main problem? 2) What do I need to do? 3) Why is it important?</p></div>
+    <div class="card"><h4>Family &amp; money</h4><p>Watch how the family works together, and refer to support groups or funding if money is tight.</p></div>
+    <div class="card"><h4>Culture &amp; language</h4><p>Learn their beliefs, use materials in their language. Don't assume a family member translates correctly.</p></div>
+  </div>
+
+  <h3>Assess before you teach</h3>
+  <p>The <b>patient is the main source</b> of info; the chart and family are backup sources. Check 4 things: what they need to know or do, whether they're <b>ready</b> (willing), whether they're <b>able</b>, and their strengths.</p>
+  <p><b>"Noncompliance"</b> (not following the plan) always has a reason: fear, money, confusion, not ready, wrong teaching style. Find the reason and make a plan <b>together</b> that they can and will follow.</p>
+
+  <h3>Three kinds of learning: head, hands, heart</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Domain</th><th>Plain meaning</th><th>Example</th><th>Teach with</th></tr></thead><tbody>
+    <tr><td>Cognitive (head)</td><td>Knowing facts</td><td>Explains how exercise helps the heart</td><td>Lecture, panel, discovery, reading</td></tr>
+    <tr><td>Psychomotor (hands)</td><td>Doing a skill</td><td>Checks own blood sugar</td><td>Demonstration, discovery, printed steps</td></tr>
+    <tr><td>Affective (heart)</td><td>Feelings and attitudes</td><td>Feels less anxious after talking to social work</td><td>Role modeling, discussion, videos</td></tr>
+  </tbody></table></div>
+
+  <h3>Ways to teach</h3>
+  <div class="cards">
+    <div class="card"><h4>Lecture</h4><p>Talking to a big group. Best when interactive with Q&amp;A.</p></div>
+    <div class="card"><h4>Discussion</h4><p>Two-way conversation; good one-on-one or in groups.</p></div>
+    <div class="card"><h4>Panel</h4><p>2+ people share experiences and emotions.</p></div>
+    <div class="card"><h4>Demonstration</h4><p>Show the skill, then the patient shows it back (return demonstration).</p></div>
+    <div class="card"><h4>Discovery</h4><p>Give a problem and guide them to solve it. Builds independent thinking.</p></div>
+    <div class="card"><h4>Role playing</h4><p>Acting it out. Great for kids; lets feelings out.</p></div>
+    <div class="card"><h4>Printed / AV / web</h4><p>Pamphlets, videos, websites. Never use alone; talk about them before and after.</p></div>
+    <div class="card"><h4>Programmed instruction</h4><p>Self-paced lessons; check in before and after.</p></div>
+  </div>
+
+  <h3>Making it work</h3>
+  <p>Teach the most important things first. Keep sessions short (15–30 minutes). Choose group or one-on-one, planned or on-the-spot. Be sincere, use simple words, skip extra detail, ask for questions, cheer them on, vary your tone, don't interrupt, pick a quiet place and a good time.</p>
+  <p><b>Check learning the whole time</b>: ask questions, watch them, have them demonstrate. Praise effort (positive reinforcement). Criticism does NOT work. If it isn't working, change the plan.</p>
+  <p><b>Teach-back</b> is the gold standard: "Can you tell me in your own words what you'll do at home?" It beats "Do you understand?" because people often say yes when they don't.</p>
+  <p><b>Document it</b> (it's a legal duty): what they needed, the plan, what you did, and proof they learned.</p>
+
+  <h3>Nurse as counselor</h3>
+  <p>Counseling = helping patients make decisions that are good for them. Be warm, open, caring. Types: <b>short-term</b> for a sudden crisis (a new diagnosis), <b>long-term</b> for a life-stage crisis (aging, becoming a parent), and <b>motivational interviewing</b> (a proven method of talking through feelings and reasons to change). Refer to a specialist when the patient needs more than a nurse can give.</p>
+
+  <div class="trap"><h4>Common teaching mistakes (Box 9-12)</h4><ul>
+    <li>Using medical jargon, or overloading with too much info</li>
+    <li>Wrong timing (patient in pain, anxious, or tired)</li>
+    <li>Not agreeing on goals together, or not accepting that patients can change their mind</li>
+    <li>Repeating teaching others already did; ignoring limits of the patient's home</li>
+    <li>Relying only on pamphlets or videos; not checking what they learned; not documenting</li>
+  </ul></div>
+</div></section>
+
+<section class="band" id="ch10"><div class="wrap">
+  <h2>Chapter 10: Leading, managing and delegating</h2>
+  <p class="big">A good leader motivates people toward a goal. A good nurse hands off simple tasks to helpers, but never hands off thinking, and stays responsible for the outcome.</p>
+
+  <h3>Power</h3>
+  <div class="cards">
+    <div class="card"><h4>Explicit power</h4><p>Comes from your job title or position.</p><p class="ex">A new charge nurse.</p></div>
+    <div class="card"><h4>Implicit power</h4><p>Comes from who you are, like personality.</p><p class="ex">The nurse everyone listens to without a title.</p></div>
+  </div>
+  <p style="margin-top:12px"><b>Leader qualities:</b> charismatic, dynamic, enthusiastic, poised, confident, self-directed, flexible, knowledgeable, politically aware. <b>Leader skills:</b> commitment to excellence, problem solving, passion for the work, trustworthiness, respect, being accessible, empathy, helping staff grow.</p>
+
+  <h3>Leadership styles</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Style</th><th>In plain words</th><th>Watch-out</th></tr></thead><tbody>
+    <tr><td><b>Autocratic</b></td><td>"I decide." The boss makes all decisions. Fast.</td><td>Staff feel ignored, burn out, quit</td></tr>
+    <tr><td><b>Democratic</b></td><td>"We decide." Decisions are shared. Staff are happier.</td><td>Slower</td></tr>
+    <tr><td><b>Laissez-faire</b></td><td>"You decide." The leader steps back; the group runs itself.</td><td>Little direction</td></tr>
+    <tr><td><b>Transactional</b></td><td>"Do the job, get the reward." Rewards good work, punishes bad.</td><td>Not inspiring</td></tr>
+    <tr><td><b>Transformational</b></td><td>"Let's change the world." Inspiring, shared vision, takes risks.</td><td>—</td></tr>
+    <tr><td><b>Servant</b></td><td>"How can I help you?" Puts others' needs first.</td><td>—</td></tr>
+  </tbody></table></div>
+
+  <h3>What a nurse manager does</h3>
+  <ol class="steps">
+    <li><b>Planning</b>: spot problems, set goals and strategies.</li>
+    <li><b>Organizing</b>: get and manage resources (people, supplies, money).</li>
+    <li><b>Staffing</b>: hiring, orientation, training.</li>
+    <li><b>Directing</b>: leading the team day to day, like helping with patient flow when someone calls out.</li>
+    <li><b>Controlling</b>: checking quality and the budget on an ongoing basis.</li>
+  </ol>
+  <p style="margin-top:12px"><b>Mentor</b> = an experienced person who advises you, unpaid. <b>Preceptor</b> = an experienced person who orients you to a new job, usually paid. Professional organizations and continuing education also build leaders.</p>
+
+  <h3>Handling conflict</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Strategy</th><th>What happens</th></tr></thead><tbody>
+    <tr><td>Collaborating</td><td>Work together so both sides fully win (best)</td></tr>
+    <tr><td>Compromising</td><td>Both win some, both give something up</td></tr>
+    <tr><td>Competing</td><td>One side wins no matter what happens to the other</td></tr>
+    <tr><td>Accommodating</td><td>One side gives in to the other</td></tr>
+    <tr><td>Avoiding</td><td>Ignore or hide the conflict</td></tr>
+    <tr><td>Smoothing</td><td>Calm things down with compliments and kindness</td></tr>
+  </tbody></table></div>
+
+  <h3>Managing change (Lewin): think ice cube</h3>
+  <ol class="steps">
+    <li><b>Unfreeze</b>: everyone realizes the old way isn't working.</li>
+    <li><b>Move</b>: carefully plan and make the change.</li>
+    <li><b>Refreeze</b>: the new way becomes normal.</li>
+  </ol>
+  <p style="margin-top:12px"><b>Before changing, ask:</b> what can change, how does the group work together, are they ready and how fast, is the change big or small?</p>
+  <p><b>8 steps of planned change:</b> 1) notice signs and gather data, 2) name the problem, 3) look at possible solutions, 4) pick one, 5) plan it, 6) do it, 7) check how it went, 8) make it stick.</p>
+  <p><b>Why people resist:</b> feel threatened, don't understand, hate change, don't think it helps, fear more work. <b>How to win them over:</b> explain it, list the benefits, connect it to their values, keep communication open, say how it will be judged, go gradually, offer rewards.</p>
+  <p><b>SWOT</b> = strengths, weaknesses, opportunities, threats (to plan action). <b>SOAR</b> = strengths, opportunities, aspirations, results (to build a shared vision).</p>
+  <p><b>Daily time management:</b> set the day's goals and priorities, check they meet patient needs, make a timeline, review how it went, use that to plan tomorrow.</p>
+  <p><b>Clinical Nurse Leader (CNL):</b> a role created by the AACN. Coordinates care with the team, uses evidence-based practice, watches risks, and acts as patient advocate and educator.</p>
+
+  <h3>Delegation</h3>
+  <p><b>Delegating</b> = handing a task to a helper (AP or UAP, an assistant without a nursing license) while <b>you stay responsible</b> for how it turns out. You can never delegate the nursing process (the thinking part).</p>
+  <div class="say">
+    <div class="b"><h4>RN must do</h4><ul><li>First assessment of a patient</li><li>Care planning and discharge planning</li><li>Teaching</li><li>Triage, interpreting results</li><li>Evaluating progress</li><li>Invasive lines and IV/injected meds</li></ul></div>
+    <div class="g"><h4>OK to delegate</h4><ul><li>Basic care (bathing, feeding)</li><li>Vital signs on a stable patient</li><li>Recording intake and output</li><li>Simple dressing changes</li><li>Moving or transferring patients</li><li>Care after death</li></ul></div>
+  </div>
+  <p style="margin-top:12px"><b>Before delegating, check:</b> your state's Nurse Practice Act, hospital policy, the helper's skills, how stable the patient is, how complex the task is, the chance of harm, how predictable the result is, and what else the patient needs. See the <a href="https://www.mass.gov/info-details/five-rights-of-delegation">5 Rights of Delegation</a>.</p>
+
+  <div class="trap"><h4>Exam traps</h4><ul>
+    <li>If the task includes assess, teach, plan or evaluate, the RN keeps it.</li>
+    <li>"No agenda, members lead" = laissez-faire. "Team makes the plan together" = democratic.</li>
+    <li>Hiring = staffing. Budget = controlling. Helping during a call-out = directing.</li>
+  </ul></div>
+</div></section>
+
+<section class="band" id="ch14"><div class="wrap">
+  <h2>Chapter 14: Clinical judgment</h2>
+  <p class="big">Clinical judgment is how a nurse notices something is off, figures out why, acts, and checks if it worked. The new NCLEX tests exactly this.</p>
+
+  <h3>Four thinking words</h3>
+  <div class="cards">
+    <div class="card"><h4>Critical thinking</h4><p>Thinking carefully and questioning, not just accepting.</p></div>
+    <div class="card"><h4>Clinical reasoning</h4><p>Using that thinking on a real patient.</p></div>
+    <div class="card"><h4>Clinical judgment</h4><p>The decision you reach and act on.</p></div>
+    <div class="card"><h4>Situational awareness</h4><p>Knowing what's going on around you.</p></div>
+  </div>
+
+  <h3>Tanner's model</h3>
+  <ol class="steps">
+    <li><b>Noticing</b>: first impression of what's happening, based on experience and what's normal vs. not.</li>
+    <li><b>Interpreting</b>: figuring out what it means.</li>
+    <li><b>Responding</b>: deciding what to do (or not do) and watching results.</li>
+    <li><b>Reflecting</b>: thinking about it during (in-action) and after (on-action).</li>
+  </ol>
+
+  <h3>The NCLEX model (CJMM)</h3>
+  <p>The <b>Clinical Judgment Measurement Model</b> comes from the NCSBN (the group that makes the NCLEX licensing exam) and is the basis of the Next-Generation NCLEX. A <b>cue</b> = a clue about the patient. A <b>hypothesis</b> = a guess about what's wrong.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>CJMM step</th><th>Plain meaning</th><th>Nursing process step</th></tr></thead><tbody>
+    <tr><td>1. Recognize cues</td><td>Spot the clues</td><td>Assessment</td></tr>
+    <tr><td>2. Analyze cues</td><td>Figure out what they mean</td><td>Analysis</td></tr>
+    <tr><td>3. Prioritize hypotheses</td><td>Decide the most urgent problem</td><td>Planning</td></tr>
+    <tr><td>4. Generate solutions</td><td>Come up with what to do</td><td>Planning</td></tr>
+    <tr><td>5. Take actions</td><td>Do it</td><td>Implementation</td></tr>
+    <tr><td>6. Evaluate outcomes</td><td>Check if it worked</td><td>Evaluation</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:12px">The model has layers 0–4. Layers 0–2 show how judgment leads to decisions; layers 3–4 are what students should do in case scenarios. Layer 4 lists outside factors (time pressure, resources, task complexity, culture, the environment) and personal factors (knowledge, skills, experience). The <b>CJAM</b> (Clinical Judgment Action Model) links the 6 steps to those factors.</p>
+
+  <h3>Other models and theories</h3>
+  <div class="cards">
+    <div class="card"><h4>Nursing process</h4><p>A mental map: assess, find problems, plan, choose interventions with reasons, evaluate.</p></div>
+    <div class="card"><h4>COPA model</h4><p>8 skills nurses need: assessment/intervention, communication, critical thinking, caring, management, leadership, teaching, knowledge integration.</p></div>
+    <div class="card"><h4>Humanistic–intuitive</h4><p>You start following rules; with experience you use instinct.</p></div>
+    <div class="card"><h4>Information-processing</h4><p>Thinking works like a computer.</p></div>
+    <div class="card"><h4>Cognitive continuum</h4><p>Mixes gut feeling and step-by-step analysis.</p></div>
+    <div class="card"><h4>Rest framework</h4><p>4 parts of moral (right vs. wrong) reasoning that happen before a moral action.</p></div>
+  </div>
+  <p style="margin-top:12px">Other models named: Lasater Clinical Judgment Rubric, Developing Nurses' Thinking Model, California Critical Thinking Disposition Inventory. Competency also comes from professional guidance, QSEN (Quality &amp; Safety Education for Nurses) and the Interprofessional Education Collaborative. Your judgment grows from school, life, health care experience and reflection.</p>
+
+  <div class="trap"><h4>Exam traps</h4><ul>
+    <li>"Recognize cues … evaluate outcomes" = CJMM.</li>
+    <li>"Noticing, interpreting, responding, reflecting" = Tanner.</li>
+    <li>"Moral reasoning" = Rest. "Computer" = information processing.</li>
+  </ul></div>
+</div></section>
+
+<section class="band" id="tricks"><div class="wrap">
+  <h2>Memory tricks</h2>
+  <div class="cards" style="margin-top:16px">
+    <div class="card"><h4>SBAR</h4><p>"Say, Back up, Assess, Request"</p></div>
+    <div class="card"><h4>Helping phases</h4><p>Meet, work, goodbye: Orientation, Working, Termination</p></div>
+    <div class="card"><h4>Space zones</h4><p>18 inches, 4 feet, 12 feet, 25 feet</p></div>
+    <div class="card"><h4>Learning domains</h4><p>Head (cognitive), hands (psychomotor), heart (affective)</p></div>
+    <div class="card"><h4>Manager jobs</h4><p>"Please Organize Staff, Don't Complain": Planning, Organizing, Staffing, Directing, Controlling</p></div>
+    <div class="card"><h4>Lewin</h4><p>Ice cube: unfreeze, move, refreeze</p></div>
+    <div class="card"><h4>Delegation</h4><p>"EAT stays with the RN": Evaluate, Assess, Teach (plus plan and IV meds)</p></div>
+    <div class="card"><h4>CJMM</h4><p>"Really Amazing People Get The Exam": Recognize, Analyze, Prioritize, Generate, Take action, Evaluate</p></div>
+    <div class="card"><h4>Mentor vs. preceptor</h4><p>A preceptor gets a paycheck</p></div>
+  </div>
+</div></section>
+</div>
+<style>
+.pz{max-width:720px;margin:0 auto}
+.pz h2{margin-bottom:6px}
+.intro{color:var(--mute);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:2px solid var(--teal);background:transparent;color:var(--teal);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.prog{height:10px;background:var(--teal2);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.q .tag{font-size:13px;color:var(--mute);font-weight:600}
+.q h4{font-size:19px;margin:6px 0 16px;line-height:1.4}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:54px;font-size:16px}
+.opts.two .opt{justify-content:center;text-align:center;font-weight:600}
+.opt .k{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt:disabled{cursor:default}
+.opt.picked{border-color:var(--teal);background:var(--teal2)}
+.opt.right{border-color:var(--ok);background:var(--ok2)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--coral);background:var(--coral2)}.opt.wrong .k{background:var(--coral);border-color:var(--coral);color:#fff}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:16px;animation:pop .25s ease-out}
+.fb.ok{background:var(--ok2)}.fb.no{background:var(--coral2)}
+.fb strong{display:block;font-size:19px;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--coral)}
+.fb .why{margin-top:8px}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.rnav{display:flex;gap:10px;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:12px 20px;min-height:52px;font-weight:800;font-size:17px}
+.btn.pri{background:var(--teal);color:#fff;flex:1}
+.btn.sec{background:var(--teal2);color:var(--teal)}
+.btn.warn{background:var(--coral);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{font-size:14px;color:var(--mute);text-align:center;margin-top:10px}
+.done{background:var(--card);border:2px solid var(--teal);border-radius:18px;padding:24px;text-align:center}
+.done .big2{font-size:clamp(44px,10vw,64px);font-weight:800;color:var(--teal);line-height:1}
+.done p{margin:10px 0}
+.done .acts{display:grid;gap:10px;margin-top:16px}
+.ring{font-size:15px;color:var(--mute)}
+/* exam */
+.timer{position:sticky;top:0;z-index:6;display:flex;gap:12px;align-items:center;background:var(--teal);color:#fff;border-radius:0 0 16px 16px;padding:10px 16px;margin:0 0 14px}
+.timer .t{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.timer .t.low{color:#ffd0c4}
+.timer span{font-size:14px;opacity:.9}
+.timer .btn{margin-left:auto;background:#fff;color:var(--teal);min-height:44px;padding:8px 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:16px}
+.grid button{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
+.grid button.ans{background:var(--teal2);border-color:var(--teal2)}
+.grid button.cur{border-color:var(--teal)}
+.grid button.r{background:var(--ok2);border-color:var(--ok)}.grid button.w{background:var(--coral2);border-color:var(--coral)}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.rules ul{padding-left:20px;margin:10px 0 18px}.rules li{margin-bottom:6px}
+.review .q{margin-bottom:12px}
+.confirm{margin-top:12px}
+</style>
+
+<div class="view" id="v-quiz" hidden>
+<section class="band"><div class="pz">
+  <h2>Practice quiz</h2>
+  <p class="intro">Welcome! Answer one question at a time: you'll see right or wrong and why, then tap Next. Use the buttons at the bottom to read the chapters, play This or that, or take the timed exam.</p>
+  <div class="chips" id="qf"></div>
+  <div id="qrun"></div>
+</div></section>
+</div>
+
+<div class="view" id="v-tot" hidden>
+<section class="band"><div class="pz">
+  <h2>This or that</h2>
+  <p class="intro">Fast round: pick one of two. Great for quick review on the go.</p>
+  <div id="trun"></div>
+</div></section>
+</div>
+
+<div class="view" id="v-exam" hidden>
+<div id="ebar"></div>
+<section class="band" style="padding-top:12px"><div class="pz">
+  <div id="ebody"></div>
+</div></section>
+</div>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top">↑</button>
+
+<nav class="tabbar" aria-label="Sections">
+  <button type="button" data-v="study"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Reading</button>
+  <button type="button" data-v="tot"><svg viewBox="0 0 24 24"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>This or that</button>
+  <button type="button" data-v="exam"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>Exam<span class="badge" id="ebadge" hidden></span></button>
+</nav>
+
+<script>
+{
+const Q=[
+{c:8,q:'A patient says, "I\'m scared about my surgery tomorrow." What is the best response?',o:['"Don\'t worry, your surgeon is excellent."','"Why are you scared?"','"Tell me what worries you most."','"Everyone feels that way."'],a:2,e:'When someone is scared, the best thing is to let them talk. "Tell me what worries you most" is an open-ended question, so they can explain in their own words.',w:['This promises something you can\'t guarantee. That\'s false reassurance, and it makes the fear sound unimportant.','"Why" questions feel like you\'re asking them to defend themselves.',null,'This is a cliché. It brushes the feeling aside instead of exploring it.']},
+{c:8,q:'A nurse introduces herself and explains what she\'ll do for the patient today. Which phase of the helping relationship is this?',o:['Orientation','Working','Termination','Evaluation'],a:0,e:'Orientation is the "meeting" stage: names, roles, and agreeing on goals.',w:[null,'Working is when the actual care and teaching happen, after introductions.','Termination is the goodbye stage at discharge or end of shift.','Evaluation isn\'t one of the three phases (orientation, working, termination).']},
+{c:8,q:'On a call to the doctor, the nurse says, "I think the patient may be bleeding." Which part of SBAR is this?',o:['Situation','Background','Assessment','Recommendation'],a:2,e:'Assessment is where you say what YOU think the problem is. "I think he may be bleeding" is the nurse\'s opinion.',w:['Situation is just the facts happening right now, like a vital sign.','Background is the patient\'s history and current state.',null,'Recommendation is what you want done, like "Please come see him."']},
+{c:8,q:'A nurse is talking with a close friend about 3 feet away. Which space zone is this?',o:['Intimate (0–18 inches)','Personal (18 inches–4 feet)','Social (4–12 feet)','Public (12–25 feet)'],a:1,e:'3 feet falls between 18 inches and 4 feet, which is the personal zone, used with close friends.',w:['Intimate is closer than 18 inches, like hugging.',null,'Social starts at 4 feet, for coworkers and acquaintances.','Public is 12–25 feet, for speaking to a crowd.']},
+{c:8,q:'Which of these is a BLOCK to communication?',o:['"You seem upset."','"Tell me more about that."','"Why didn\'t you take your medicine?"','Sitting quietly while the patient thinks'],a:2,e:'"Why" questions put people on the defensive, like they\'re being blamed. That shuts down conversation.',w:['This reflects the patient\'s feeling. That\'s helpful.','This is open-ended and invites them to keep talking. Helpful.',null,'Silence gives the patient time to think. Used well, it\'s helpful.']},
+{c:8,q:'A nurse calmly says to a coworker, "I feel frustrated when I don\'t get help with turning patients." This is an example of:',o:['Aggressive communication','Assertive communication','Passive communication','Lateral violence'],a:1,e:'Assertive communication is honest, calm and direct, and it uses "I" statements like "I feel…". It stands up for yourself without attacking anyone.',w:['Aggressive would be angry, blaming, or trying to "win."',null,'Passive would be saying nothing or hiding the problem.','Lateral violence is nurse-to-nurse bullying. This is the opposite: respectful.']},
+{c:9,q:'What is the BEST way to check that a patient can give themselves an insulin shot?',o:['Ask, "Do you understand?"','Have them explain the steps','Watch them do it','Give them a pamphlet'],a:2,e:'Giving a shot is a hands-on skill (psychomotor). The only real proof is watching them do it. This is called return demonstration.',w:['People often say "yes" even when they don\'t understand.','Explaining proves they can talk about it, not that their hands can do it.',null,'A pamphlet doesn\'t check learning at all.']},
+{c:9,q:'A patient says they feel much less anxious after talking with social work. Which learning domain is this?',o:['Cognitive','Psychomotor','Affective','Developmental'],a:2,e:'Affective = heart = feelings and attitudes. Feeling less anxious is a change in feelings.',w:['Cognitive = head = knowing facts.','Psychomotor = hands = doing physical skills.',null,'Developmental isn\'t one of the three learning domains.']},
+{c:9,q:'According to Knowles, adults learn best when information is:',o:['Useful right away','Taught through play','Given to their caregiver','Saved for the future'],a:0,e:'Adults pay attention when information solves a problem they have NOW.',w:[null,'Play is for young children.','Teaching the caregiver is for infants and toddlers.','Adults tend to tune out "you might need this someday" info.']},
+{c:9,q:'A patient hasn\'t been taking a prescribed medication. What should the nurse do FIRST?',o:['Document "noncompliant"','Re-teach the instructions','Ask what is getting in the way','Call the provider'],a:2,e:'Not following the plan always has a real reason: cost, fear, side effects, confusion. Find the reason first so you can fix the right problem.',w:['A label doesn\'t solve anything.','Re-teaching won\'t help if the real problem is money or fear.',null,'The provider may need to know, but finding the cause comes first.']},
+{c:9,q:'Which question checks understanding using teach-back?',o:['"Any questions?"','"Do you understand?"','"Can you tell me in your own words what you\'ll do at home?"','"Did you read the pamphlet?"'],a:2,e:'Teach-back means the patient explains it back in their own words. That proves they understood, instead of just saying yes.',w:['Many people won\'t ask questions even when confused.','"Yes" doesn\'t prove anything.',null,'Reading something doesn\'t mean they understood it.']},
+{c:9,q:'Patient education materials should usually be written at what reading level?',o:['5th grade','8th grade','High school','College'],a:0,e:'Only about 12% of Americans have strong health literacy, so materials are written at a 5th-grade level so nearly everyone can understand.',w:[null,'Too hard for many patients.','Too hard for many patients.','Way too hard for most patients.']},
+{c:10,q:'A nurse manager makes every decision alone, and the unit has high turnover. Which leadership style?',o:['Democratic','Laissez-faire','Autocratic','Transformational'],a:2,e:'"Auto" = self. Autocratic leaders decide everything alone. It\'s fast, but staff feel ignored and quit.',w:['Democratic shares decisions with staff.','Laissez-faire lets the group decide everything.',null,'Transformational inspires people with a shared vision.']},
+{c:10,q:'Which task can a nurse safely delegate to a nursing assistant?',o:['Teaching a new diabetic','Vital signs on a stable post-op patient','Admission assessment','Starting an IV antibiotic'],a:1,e:'Safe to delegate = routine, predictable, stable patient. Vitals on a stable patient fit.',w:['Teaching stays with the RN.',null,'Assessment stays with the RN.','IV meds stay with the RN.']},
+{c:10,q:'A committee chair has no agenda; members suggest topics and lead the discussion. Which style?',o:['Laissez-faire','Decentralization','Autocratic','Democratic'],a:0,e:'Laissez-faire (French for "let it be") means the leader steps back and the group runs itself.',w:[null,'Decentralization is a way of organizing, not a leadership style.','Autocratic is the opposite: the leader controls everything.','Democratic still has a leader guiding shared decisions. Here the leader has stepped back entirely.']},
+{c:10,q:'A staff nurse is promoted to charge nurse. What type of power does she now have?',o:['Explicit','Implied','Reward','Coercive'],a:0,e:'Explicit power comes from your position or title. Being named charge nurse gives that.',w:[null,'Implicit power comes from personality, not a title.','Reward power isn\'t the type this chapter tied to a new title.','Coercive (force-based) power isn\'t what a title gives.']},
+{c:10,q:'Staff all agree the current charting system isn\'t working. In Lewin\'s theory, this is:',o:['Unfreezing','Moving','Refreezing','Evaluating'],a:0,e:'Think of an ice cube. Unfreezing = realizing the old way doesn\'t work. Nothing has changed yet.',w:[null,'Moving is when the change actually happens.','Refreezing is when the new way becomes normal.','Evaluating isn\'t one of Lewin\'s three stages.']},
+{c:10,q:'Which conflict strategy lets both sides fully get what they need?',o:['Compromising','Collaborating','Accommodating','Smoothing'],a:1,e:'Collaborating = working together for a true win-win.',w:['Compromise means both give something up.',null,'Accommodating means one side gives in.','Smoothing just calms things with compliments; it doesn\'t solve the problem.']},
+{c:14,q:'Recognizing cues, analyzing cues, prioritizing hypotheses, generating solutions, taking actions and evaluating outcomes belong to:',o:['Clinical Judgment Measurement Model','Tanner\'s Model','The Nursing Process','Developing Nurses\' Thinking Model'],a:0,e:'These are the six steps of the CJMM, the NCSBN model the Next-Gen NCLEX is built on.',w:[null,'Tanner uses noticing, interpreting, responding, reflecting.','The nursing process uses assessment, diagnosis, planning, implementation, evaluation.','This model doesn\'t use those six steps.']},
+{c:14,q:'Which framework has four components of moral reasoning?',o:['Information-processing','Cognitive continuum','Rest framework','Humanistic–intuitive'],a:2,e:'"Moral" = right vs. wrong. The Rest framework describes four thinking steps before a moral action.',w:['This compares thinking to a computer.','This mixes gut feeling with analysis.',null,'This says decisions move from rules to instinct with experience.']},
+{c:14,q:'In Tanner\'s model, a nurse thinks back after a shift about how she handled a patient. This step is:',o:['Noticing','Interpreting','Responding','Reflecting'],a:3,e:'Reflecting means thinking it over, during the action (in-action) or after it (on-action).',w:['Noticing is the first impression of a situation.','Interpreting is figuring out what the data means.','Responding is deciding and acting.',null]},
+{c:14,q:'In the CJMM, "taking actions" matches which nursing process step?',o:['Assessment','Planning','Implementation','Evaluation'],a:2,e:'Taking action = doing it = implementation.',w:['Assessment matches recognizing cues.','Planning matches prioritizing hypotheses and generating solutions.',null,'Evaluation matches evaluating outcomes.']},
+{c:14,q:'Which theory says decisions shift from following rules to using intuition as you gain experience?',o:['Humanistic–intuitive','Information-processing','Rest framework','COPA model'],a:0,e:'The humanistic–intuitive approach: beginners follow rules; experienced nurses use instinct.',w:[null,'This compares thinking to a computer.','Rest is about moral reasoning.','COPA lists eight nursing competencies; it isn\'t a decision theory.']},
+{c:14,q:'In the CJMM, a "cue" is best described as:',o:['A clue about the patient','A guess about the problem','A nursing order','A test result only'],a:0,e:'A cue is any clue about the patient: what you see, hear, measure or are told.',w:[null,'A guess about the problem is a hypothesis.','Orders aren\'t cues.','Cues include much more than test results.']}
+];
+const T=[
+['"Don\'t worry, everything will be fine."','Therapeutic','Nontherapeutic',1,'Promising everything will be fine is false reassurance. It brushes off the patient\'s fear, so it blocks communication.'],
+['"Tell me more about that."','Therapeutic','Nontherapeutic',0,'It\'s open-ended: it invites the patient to keep talking. That\'s therapeutic (helpful).'],
+['"Are you in pain right now?"','Open-ended','Closed',1,'It can be answered with a simple yes or no, so it\'s a closed question.'],
+['"Why didn\'t you call for help?"','Therapeutic','Nontherapeutic',1,'"Why" questions sound like blame and make people defensive.'],
+['"I feel frustrated when I don\'t get help turning patients."','Assertive','Aggressive',0,'Calm, honest and uses an "I" statement. That\'s assertive.'],
+['"You ALWAYS leave your work for me!"','Assertive','Aggressive',1,'Blaming, angry and accusing. That\'s aggressive.'],
+['Standing about 10 feet from a coworker','Personal zone','Social zone',1,'The social zone is 4–12 feet. Personal is only 18 inches to 4 feet.'],
+['"I think the patient may be bleeding."','Assessment (A)','Recommendation (R)',0,'Saying what YOU think is wrong is the Assessment part of SBAR.'],
+['"Please come see the patient now."','Assessment (A)','Recommendation (R)',1,'Asking for what you want done is the Recommendation part of SBAR.'],
+['Patient practices checking their blood sugar','Cognitive','Psychomotor',1,'It\'s a hands-on skill, so it\'s psychomotor (hands).'],
+['Patient explains how salt affects blood pressure','Cognitive','Affective',0,'Knowing and explaining facts is cognitive (head).'],
+['Best way to check a patient can change a dressing','Return demonstration','Ask "Do you understand?"','0','Watching them do it proves the skill. "Yes, I understand" proves nothing.'],
+['Taking vital signs on a stable patient','Delegate to UAP','RN must do it',0,'It\'s routine, predictable and the patient is stable, so it can be delegated.'],
+['Teaching a newly diagnosed diabetic','Delegate to UAP','RN must do it',1,'Teaching can never be delegated. It stays with the RN.'],
+['A new charge nurse\'s power from her title','Explicit','Implicit',0,'Power from a position or title is explicit.'],
+['The respected nurse everyone follows, with no title','Explicit','Implicit',1,'Power from personality, not position, is implicit.'],
+['Experienced nurse paid to orient a new grad','Mentor','Preceptor',1,'A preceptor is usually paid. A mentor advises without pay.'],
+['The whole team decides the care plan together','Democratic','Autocratic',0,'Shared decisions = democratic. Autocratic means the leader decides alone.'],
+['Leader inspires the staff with a shared vision','Transformational','Transactional',0,'Inspiring and motivating = transformational. Transactional uses rewards and punishments.'],
+['Both sides fully get what they need','Collaborating','Compromising',0,'Collaborating is a true win-win. In compromise, both give something up.'],
+['Counseling after a sudden new diagnosis','Short-term','Long-term',0,'A sudden crisis gets short-term counseling. Long-term is for life-stage changes.'],
+['"Noticing, interpreting, responding, reflecting"','Tanner\'s model','CJMM',0,'Those four steps are Tanner. CJMM uses recognize cues through evaluate outcomes.'],
+['Realizing the old way isn\'t working','Unfreezing','Refreezing',0,'Unfreezing is recognizing the need for change. Refreezing is when the new way becomes normal.'],
+['The longest phase of the helping relationship','Orientation','Working',1,'The working phase is the longest, where the real care and teaching happen.']
+];
+const E=[
+{c:8,q:'A patient says, "I just don\'t feel right." The nurse asks, "What do you mean by not right?" This technique is:',o:['Clarifying','Reflecting','Sequencing','Directing'],a:0,e:'Clarifying means asking what the patient means so you understand them better.'},
+{c:8,q:'"Did the pain start before or after you ate?" is an example of which technique?',o:['Validating','Sequencing','Closed questioning only','Reflecting'],a:1,e:'Sequencing puts events in order (before or after), building a timeline of what happened.'},
+{c:8,q:'Which phase of the helping relationship usually lasts the longest?',o:['Orientation','Working','Termination','Introduction'],a:1,e:'The working phase is the longest: it\'s where the nurse and patient actually meet the patient\'s needs through care, teaching and counseling.'},
+{c:8,q:'Nurse-to-nurse bullying is called:',o:['Incivility','Lateral (horizontal) violence','Workplace aggression','Group dynamics'],a:1,e:'Lateral or horizontal violence means hostility between people at the same level, nurse to nurse. Incivility is general rudeness.'},
+{c:8,q:'Which statement belongs in the "B" (Background) part of SBAR?',o:['"I think he\'s going into shock."','"Please come see him now."','"He\'s confused and his skin is cold and clammy."','"I\'m calling about Mr. Lee in room 4."'],a:2,e:'Background covers the patient\'s current state and history, such as mental status and skin. The others are Assessment, Recommendation and Situation.'},
+{c:8,q:'Communicating through touch uses which channel?',o:['Visual','Auditory','Kinesthetic','Verbal'],a:2,e:'Kinesthetic = touch. Visual = sight, auditory = hearing.'},
+{c:8,q:'A patient starts yelling at the nurse. What should the nurse do?',o:['Yell back so the patient listens','Walk away and ignore it','Stay calm and professional, address it directly, and get support from the nurse manager','Refuse to care for the patient'],a:2,e:'The slides say to keep a professional demeanor, respond assertively, deal with the issue directly, and seek support from the nurse manager.'},
+{c:9,q:'In the TEACH acronym, "A" stands for:',o:['Assess the patient','Act on every teaching moment','Ask for questions','Adjust the plan'],a:1,e:'TEACH = Tune in, Edit information, Act on every teaching moment, Clarify often, Honor the patient as a partner.'},
+{c:9,q:'A nurse needs to teach about a toddler\'s new medication. Who should be taught?',o:['The toddler only','The parent or caregiver','An older sibling','No one; it isn\'t needed'],a:1,e:'Infants and toddlers are too young to learn this, so teaching is aimed at the parent or caregiver.'},
+{c:9,q:'Which is a common teaching MISTAKE?',o:['Using plain language','Teaching essential information first','Overloading the patient with information','Using teach-back'],a:2,e:'Giving too much information at once overwhelms the patient. The other three are good practice.'},
+{c:9,q:'Which is one of the "Ask Me 3" questions?',o:['How much will this cost?','Why is it important for me to do this?','Who is my doctor?','When can I go home?'],a:1,e:'Ask Me 3: What is my main problem? What do I need to do? Why is it important for me to do this?'},
+{c:9,q:'Short-term counseling is used for:',o:['A situational crisis, like a sudden new diagnosis','A developmental crisis, like aging','Teaching a skill','Group therapy only'],a:0,e:'Short-term counseling focuses on an immediate problem. Long-term counseling is for a developmental (life-stage) crisis.'},
+{c:9,q:'What is the PRIMARY source of information about a patient\'s learning needs?',o:['The medical record','The family','The patient','The doctor'],a:2,e:'The patient is the primary (main) source. The chart and family are secondary (backup) sources.'},
+{c:9,q:'A short teaching session is usually about how long?',o:['5 minutes or less','15–30 minutes','1 hour','2 hours'],a:1,e:'Short sessions run 15–30 minutes so the patient doesn\'t get tired or overloaded.'},
+{c:10,q:'A nurse manager uses a weekly system to keep the staffing budget balanced. Which management function is this?',o:['Planning','Staffing','Directing','Controlling'],a:3,e:'Controlling means ongoing checks on quality and money, like keeping a budget balanced.'},
+{c:10,q:'An experienced nurse is paid to orient a new graduate to the unit. This nurse is a:',o:['Mentor','Preceptor','Charge nurse','Case manager'],a:1,e:'A preceptor orients someone to new responsibilities and is generally paid. A mentor advises without pay.'},
+{c:10,q:'A leader gives bonuses for good work and discipline for poor work. Which style?',o:['Transformational','Transactional','Servant','Laissez-faire'],a:1,e:'Transactional leadership is a trade: good work gets rewards, bad work gets punishment.'},
+{c:10,q:'Which task must the RN NOT delegate?',o:['Bathing a patient','Transferring a patient to a chair','Postmortem care','Discharge planning'],a:3,e:'Discharge planning takes nursing judgment, so the RN keeps it. The other three are listed as tasks that can be delegated.'},
+{c:10,q:'In a SWOT analysis, the "O" stands for:',o:['Outcomes','Objectives','Opportunities','Operations'],a:2,e:'SWOT = Strengths, Weaknesses, Opportunities, Threats.'},
+{c:10,q:'Two nurses settle a disagreement where each gives up something. This is:',o:['Collaborating','Compromising','Accommodating','Avoiding'],a:1,e:'Compromising means both sides win a little and give up a little. Collaborating would mean both fully win.'},
+{c:10,q:'The hospital starts actually using a new charting system. In Lewin\'s theory, this is:',o:['Unfreezing','Moving','Refreezing','Planning'],a:1,e:'Moving is the stage where the change is put into action. Refreezing comes later, when it becomes the normal way.'},
+{c:14,q:'What is the FIRST step of Tanner\'s Clinical Judgment Model?',o:['Interpreting','Noticing','Responding','Reflecting'],a:1,e:'Tanner\'s order: Noticing, Interpreting, Responding, Reflecting. You have to notice something before you can do anything about it.'},
+{c:14,q:'In the CJMM, deciding which problem is most urgent is called:',o:['Recognizing cues','Analyzing cues','Prioritizing hypotheses','Generating solutions'],a:2,e:'A hypothesis is a guess about what\'s wrong. Prioritizing hypotheses means ranking those guesses by urgency.'},
+{c:14,q:'Cognitive continuum theory combines:',o:['Intuition and analysis','Rules and punishments','Moral reasoning steps','Computer-style processing only'],a:0,e:'Cognitive continuum theory blends gut feeling (intuition) with careful step-by-step thinking (analysis).'},
+{c:14,q:'COPA stands for:',o:['Clinical Outcomes and Patient Assessment','Competency Outcomes Performance Assessment','Care Organization and Planning Approach','Critical Observation of Patient Actions'],a:1,e:'COPA = Competency Outcomes Performance Assessment model, which lists eight core nursing competencies.'}
+];
+const L=['A','B','C','D'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const mix=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem('nsg-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('nsg-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- views & routing ---------- */
+const views=['study','quiz','tot','exam'],anchors=['ch8','ch9','ch10','ch14','tricks'];
+function route(){let h=location.hash.slice(1)||'quiz',v=views.includes(h)?h:(anchors.includes(h)?'study':'quiz');
+ views.forEach(x=>{$('v-'+x).hidden=x!==v});
+ document.querySelectorAll('.tabbar button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(v==='quiz')$('home').setAttribute('aria-current','page');else $('home').removeAttribute('aria-current');
+ if(anchors.includes(h)){const t=$(h);if(t)requestAnimationFrame(()=>t.scrollIntoView())}else window.scrollTo(0,0);
+ tot.classList.toggle('on',false)}
+const tot=$('totop');
+document.querySelector('.tabbar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>location.hash=b.dataset.go));
+window.addEventListener('hashchange',route);
+window.addEventListener('scroll',()=>tot.classList.toggle('on',!$('v-study').hidden&&scrollY>900),{passive:true});
+tot.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ---------- one-at-a-time runner (quiz + this-or-that) ---------- */
+function Runner(cfg){
+ let items=[],pos=0,ans={},filt=0;
+ const host=$(cfg.host);
+ function build(src){items=mix(src).map(i=>{const d=cfg.data[i],ord=cfg.two?mix([0,1]):mix(d.o.map((_,j)=>j));return{i,ord}});pos=0;ans={};draw()}
+ function pool(){return cfg.data.map((_,i)=>i).filter(i=>!filt||cfg.data[i].c===filt)}
+ function right(n){return ans[n]===cfg.data[items[n].i].a}
+ function score(){return Object.keys(ans).filter(n=>right(+n)).length}
+ function card(n){const it=items[n],d=cfg.data[it.i],p=n in ans,pk=ans[n],ok=p&&pk===d.a;let fb='';
+  if(p){const L2=j=>cfg.two?'':L[it.ord.indexOf(j)]+'. ';
+   fb=`<div class="fb ${ok?'ok':'no'}" role="status"><strong>${ok?'Right! ✓':'Not quite ✗'}</strong>${ok?'':`The answer is <b>${L2(d.a)}${esc(d.o[d.a])}</b>.`}${!ok&&d.w&&d.w[pk]?`<div class="why"><b>Why your pick is wrong:</b> ${esc(d.w[pk])}</div>`:''}<div class="why"><b>${ok?'Why':'Why the answer is right'}:</b> ${esc(d.e)}</div></div>`}
+  return `<div class="q"><div class="tag">${d.c?'Chapter '+d.c:''}</div><h4>${esc(d.q)}</h4><div class="opts ${cfg.two?'two':''}">${it.ord.map((j,k)=>`<button type="button" class="opt ${p&&j===d.a?'right':''} ${p&&j===pk&&j!==d.a?'wrong':''}" data-o="${j}" ${p?'disabled':''}>${cfg.two?'':`<span class="k">${L[k]}</span>`}<span>${esc(d.o[j])}</span></button>`).join('')}</div>${fb}</div>`}
+ function draw(){
+  if(pos>=items.length)return end();
+  const done=Object.keys(ans).length,last=pos===items.length-1;
+  host.innerHTML=`<div class="meta"><span>Question ${pos+1} of ${items.length}</span><span>Score ${score()} / ${done}</span></div><div class="prog"><i style="width:${(done/items.length*100).toFixed(1)}%"></i></div>${card(pos)}
+  <div class="rnav"><button type="button" class="btn sec" data-a="back" ${pos?'':'disabled'}>← Back</button><button type="button" class="btn pri" data-a="next" ${pos in ans?'':'disabled'}>${last?'See my score':'Next →'}</button></div>
+  <p class="hint">${pos in ans?'Tap Next to keep going.':'Pick an answer to unlock Next.'}</p>`}
+ function end(){const n=items.length,s=score(),pct=Math.round(s/n*100),miss=items.map((_,k)=>k).filter(k=>!right(k)).length,key=cfg.host+(filt||''),best=Math.max(store.get(key)||0,pct);store.set(key,best);
+  host.innerHTML=`<div class="done"><div class="big2">${s} / ${n}</div><p style="font-size:20px;font-weight:800">${pct}% ${pct>=90?'Excellent!':pct>=78?'Nice work!':pct>=60?'Getting there!':'Keep practicing!'}</p><p class="ring">Your best on this set: ${best}%</p>
+  <div class="acts">${miss?`<button type="button" class="btn pri" data-a="miss">Retry the ${miss} I missed</button>`:''}<button type="button" class="btn ${miss?'sec':'pri'}" data-a="again">Start over (new order)</button><button type="button" class="btn sec" data-a="review">Review all answers</button></div></div>`}
+ function review(){host.innerHTML=`<div class="review">${items.map((_,k)=>card(k)).join('')}</div><div class="rnav"><button type="button" class="btn pri" data-a="again">Start over (new order)</button></div>`;window.scrollTo(0,host.offsetTop-20)}
+ host.addEventListener('click',e=>{const o=e.target.closest('.opt');
+  if(o&&!o.disabled&&host.querySelector('.rnav [data-a=next]')){ans[pos]=+o.dataset.o;draw();const f=host.querySelector('.fb');if(f){const r=f.getBoundingClientRect(),limit=innerHeight-90;if(r.bottom>limit)window.scrollBy({top:Math.min(r.bottom-limit+80,r.top-80),behavior:'smooth'})}return}
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='back'&&pos>0){pos--;draw()}
+  else if(a==='next'&&pos in ans){pos++;draw();host.scrollIntoView({block:'nearest'})}
+  else if(a==='again')build(pool());
+  else if(a==='miss'){const m=items.filter((_,k)=>!right(k)).map(x=>x.i);build(m)}
+  else if(a==='review')review()});
+ document.addEventListener('keydown',e=>{if(host.closest('.view').hidden||e.target.tagName==='INPUT')return;const k=e.key;
+  if(/^[1-4]$/.test(k)){const b=host.querySelectorAll('.opt')[+k-1];if(b&&!b.disabled)b.click()}
+  else if(k==='Enter'||k==='ArrowRight'){const b=host.querySelector('[data-a=next]');if(b&&!b.disabled){e.preventDefault();b.click()}}
+  else if(k==='ArrowLeft'){const b=host.querySelector('[data-a=back]');if(b&&!b.disabled)b.click()}});
+ if(cfg.filters){const f=$(cfg.filters),fs=[[0,'All chapters'],[8,'Ch 8'],[9,'Ch 9'],[10,'Ch 10'],[14,'Ch 14']];
+  const df=()=>f.innerHTML=fs.map(([v,t])=>`<button type="button" class="chip" data-f="${v}" aria-pressed="${filt===v}">${t}</button>`).join('');
+  f.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=+b.dataset.f;df();build(pool())});df()}
+ build(pool());
+}
+Runner({host:'qrun',filters:'qf',data:Q.map(q=>({c:q.c,q:q.q,o:q.o,a:q.a,e:q.e,w:q.w}))});
+Runner({host:'trun',two:true,data:T.map(t=>({q:t[0],o:[t[1],t[2]],a:+t[3],e:t[4]}))});
+
+/* ---------- exam ---------- */
+const DUR=25*60*1000;let eo=[],ep=[],ea={},cur=0,end=0,tick=null,st='idle',auto=false;
+const bar=$('ebar'),body=$('ebody'),badge=$('ebadge');
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const nAns=()=>Object.keys(ea).length;
+function ecard(n,show){const i=eo[n],q=E[i],ord=ep[i],pk=ea[i];let fb='';
+ if(show){const ok=pk===q.a,P=j=>L[ord.indexOf(j)];fb=`<div class="fb ${ok?'ok':'no'}"><strong>${ok?'Right! ✓':pk===undefined?'Skipped':'Not quite ✗'}</strong>${ok?'':`${pk===undefined?'':`You picked ${P(pk)}. `}The answer is <b>${P(q.a)}. ${esc(q.o[q.a])}</b>.`}<div class="why"><b>Why:</b> ${esc(q.e)}</div></div>`}
+ return `<div class="q"><div class="tag">Question ${n+1} of ${E.length} · Chapter ${q.c}</div><h4>${esc(q.q)}</h4><div class="opts">${ord.map((j,k)=>`<button type="button" class="opt ${!show&&pk===j?'picked':''} ${show&&j===q.a?'right':''} ${show&&j===pk&&j!==q.a?'wrong':''}" data-o="${j}" ${show?'disabled':''} aria-pressed="${pk===j}"><span class="k">${L[k]}</span><span>${esc(q.o[j])}</span></button>`).join('')}</div>${fb}</div>`}
+function eidle(){bar.innerHTML='';const b=store.get('exam');
+ body.innerHTML=`<h2>Timed exam</h2><p class="intro">All four chapters mixed, like the real thing.</p><div class="rules"><b>How it works</b><ul><li>25 questions, 25 minutes (about 1 minute each)</li><li>No feedback until the end, like a real test</li><li>Skip a question and come back using the number grid</li><li>When time runs out it grades itself</li><li>Every attempt shuffles the questions and answers</li></ul>${b!=null?`<p class="ring">Your best score: ${b}%</p>`:''}<button type="button" class="btn pri" style="width:100%" data-x="start">Start exam</button></div>`}
+function ebar(){bar.innerHTML=`<div class="timer"><div><div class="t" id="clk">${fmt(end-Date.now())}</div><span>${nAns()} of ${E.length} answered</span></div><button type="button" class="btn" data-x="submit">Submit</button></div>`}
+function erun(){ebar();const last=cur===E.length-1;
+ body.innerHTML=`<div class="prog"><i style="width:${(nAns()/E.length*100).toFixed(1)}%"></i></div>${ecard(cur,false)}
+ <div class="rnav"><button type="button" class="btn sec" data-x="prev" ${cur?'':'disabled'}>← Back</button><button type="button" class="btn pri" data-x="${last?'submit':'next'}">${last?'Finish & submit':(eo[cur]in ea?'Next →':'Skip for now →')}</button></div>
+ <p class="hint" style="text-align:left;margin-top:16px"><b>Jump to a question</b> (filled = answered)</p>
+ <div class="grid">${eo.map((i,n)=>`<button type="button" class="${i in ea?'ans':''} ${n===cur?'cur':''}" data-j="${n}" aria-label="Question ${n+1}${i in ea?', answered':''}">${n+1}</button>`).join('')}</div><div id="conf"></div>`}
+function tickf(){const left=end-Date.now(),c=$('clk');if(c){c.textContent=fmt(left);c.classList.toggle('low',left<=5*60e3)}badge.hidden=false;badge.textContent=fmt(left);if(left<=0){auto=true;finish()}}
+function start(){eo=mix(E.map((_,i)=>i));ep=E.map(q=>mix(q.o.map((_,j)=>j)));ea={};cur=0;auto=false;st='run';end=Date.now()+DUR;clearInterval(tick);tick=setInterval(tickf,250);erun();tickf();window.scrollTo(0,0)}
+function finish(){clearInterval(tick);st='done';badge.hidden=true;const used=DUR-Math.max(0,end-Date.now()),right=E.filter((q,i)=>ea[i]===q.a).length,pct=Math.round(right/E.length*100);
+ store.set('exam',Math.max(store.get('exam')||0,pct));
+ const by=[8,9,10,14].map(c=>{const ids=E.map((_,i)=>i).filter(i=>E[i].c===c),r=ids.filter(i=>ea[i]===E[i].a).length;return `<span style="display:inline-block;margin:2px 8px"><b>Ch ${c}:</b> ${r}/${ids.length}</span>`}).join('');
+ bar.innerHTML='';
+ body.innerHTML=`<div class="done"><div class="big2">${right} / ${E.length}</div><p style="font-size:20px;font-weight:800">${pct}% ${pct>=90?'Excellent!':pct>=78?'Nice work!':pct>=60?'Getting there!':'Keep studying!'}</p><p class="ring">${auto?'Time ran out, so it was graded automatically. ':''}Time used: ${fmt(used)}</p><p>${by}</p><p class="ring">Best score: ${store.get('exam')}%</p><div class="acts"><button type="button" class="btn pri" data-x="start">Retake (new order)</button></div></div>
+ <h3>Review your answers</h3><div class="grid" style="margin:0 0 14px">${eo.map((i,n)=>`<button type="button" class="${ea[i]===E[i].a?'r':'w'}" data-r="${n}" aria-label="Question ${n+1}">${n+1}</button>`).join('')}</div>
+ <div class="review">${eo.map((_,n)=>`<div id="rv${n}" style="margin-bottom:12px">${ecard(n,true)}</div>`).join('')}</div>`;window.scrollTo(0,0)}
+function tryFinish(){const left=E.length-nAns();if(left&&!$('confirm')){$('conf').innerHTML=`<div class="fb no" id="confirm"><strong>${left} question${left>1?'s':''} unanswered</strong>Skipped questions count as wrong.<div class="rnav"><button type="button" class="btn sec" data-x="cancel">Keep working</button><button type="button" class="btn warn" data-x="force">Submit anyway</button></div></div>`;$('conf').scrollIntoView({block:'nearest'});return}finish()}
+function onClick(e){const x=e.target.closest('[data-x]'),o=e.target.closest('.opt'),j=e.target.closest('[data-j]'),r=e.target.closest('[data-r]');
+ if(r){$('rv'+r.dataset.r).scrollIntoView();return}
+ if(x){const a=x.dataset.x;if(a==='start')start();else if(a==='prev'){cur--;erun()}else if(a==='next'){cur++;erun()}else if(a==='submit')tryFinish();else if(a==='force')finish();else if(a==='cancel')$('conf').innerHTML='';return}
+ if(st!=='run')return;
+ if(j){cur=+j.dataset.j;erun();return}
+ if(o&&!o.disabled){ea[eo[cur]]=+o.dataset.o;erun()}}
+bar.addEventListener('click',onClick);body.addEventListener('click',onClick);
+eidle();route();
+}
+</script>
+</body>
+</html>
