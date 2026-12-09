@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patho Study Guide · Chapters 48, 49 & 52</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1d2430; --muted:#5d6675; --line:#e3dfd6;
+  --c48:#b5452f; --c49:#2f6db5; --c52:#7a4bb0; --accent:var(--c48);
+  --flag:#c0392b; --flagbg:#fdecea; --tip:#1f7a52; --tipbg:#e8f6ef;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--ink);color:#fff;padding:28px 20px 22px}
+header.top h1{margin:0 0 4px;font-size:1.6rem;letter-spacing:-.01em}
+header.top p{margin:0;color:#c9d0db;font-size:.95rem}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:10px 12px;overflow-x:auto}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+nav.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:920px;margin:0 auto;padding:20px 16px 80px}
+.panel{display:none}.panel.active{display:block}
+.chap-head{border-left:6px solid var(--accent);padding:4px 0 4px 14px;margin:6px 0 18px}
+.chap-head h2{margin:0;font-size:1.45rem}
+.chap-head p{margin:2px 0 0;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.toc a{font-size:.82rem;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 8px;margin:0 0 16px;scroll-margin-top:64px}
+section.card h3{margin:0 0 10px;font-size:1.12rem;color:var(--accent)}
+section.card h4{margin:14px 0 6px;font-size:.98rem}
+dl.terms{margin:0 0 10px}
+dl.terms dt{font-weight:700;margin-top:8px}
+dl.terms dd{margin:2px 0 0 0;color:#2d3542}
+ul,ol{padding-left:20px;margin:6px 0 12px}
+li{margin:3px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0 14px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfaf7}
+.mini b{display:block;margin-bottom:3px}
+.flag,.tip{border-radius:10px;padding:10px 12px;margin:6px 0 14px;font-size:.95rem}
+.flag{background:var(--flagbg);border-left:4px solid var(--flag)}
+.flag::before{content:"🚩 Priority: ";font-weight:700;color:var(--flag)}
+.tip{background:var(--tipbg);border-left:4px solid var(--tip)}
+.tip::before{content:"💡 Remember: ";font-weight:700;color:var(--tip)}
+.table-wrap{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1eee7}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:8px 10px 8px 44px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fbfaf7}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+details.case{border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;margin:8px 0 14px;background:#fff}
+details.case summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details.case .story{margin:8px 0;color:#2d3542}
+details.case .ans{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.reveal{margin-top:6px}
+.reveal button{font:inherit;font-size:.85rem;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer}
+.reveal .hidden{display:none;margin-top:8px}
+.reveal.open .hidden{display:block}
+/* Quiz */
+.qbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.qbar select,.qbar button{font:inherit;font-size:.9rem;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.qbar button.primary{background:var(--ink);color:#fff;border-color:var(--ink);cursor:pointer}
+.score{font-weight:700;margin-left:auto}
+.q{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 12px}
+.q .tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.q p{margin:4px 0 10px;font-weight:600}
+.q .opt{display:block;width:100%;text-align:left;font:inherit;padding:9px 12px;margin:5px 0;border:1px solid var(--line);border-radius:8px;background:#fbfaf7;cursor:pointer}
+.q .opt:disabled{cursor:default}
+.q .opt.right{background:#e3f5ea;border-color:#2e9b5d}
+.q .opt.wrong{background:#fbe6e4;border-color:var(--flag)}
+.q .why{display:none;margin-top:8px;font-size:.93rem;color:#2d3542}
+.q.done .why{display:block}
+/* Flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.fc{width:100%;max-width:560px;min-height:200px;perspective:1000px;cursor:pointer}
+.fc-inner{position:relative;width:100%;min-height:200px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;font-size:1.15rem}
+.fc-face.back{transform:rotateY(180deg);background:#fbfaf7;font-size:1rem}
+.fc-ctrl{display:flex;gap:8px;align-items:center}
+.fc-ctrl button,.fc-ctrl select{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.fb{margin-top:10px;border-radius:10px;padding:12px 14px;font-size:.95rem;line-height:1.55}
+.fb.ok{background:#e8f6ef;border-left:4px solid #2e9b5d}
+.fb.no{background:#fdecea;border-left:4px solid #c0392b}
+.fb .verdict{font-weight:800;font-size:1.02rem;margin-bottom:4px}
+.fb p{margin:6px 0;font-weight:400}
+.fb .rightans{font-weight:400}
+.fb .explain{background:#fff;border-radius:8px;padding:8px 10px}
+.fb details.others{margin-top:6px}.fb details.others summary{cursor:pointer;font-weight:700;color:#5d6675}
+.q .opt.sel{background:#e7eefb;border-color:#2f6db5;font-weight:600}
+.tot-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
+.tot-q{font-size:1.2rem;font-weight:700;margin:10px 0 16px}
+.tot-opts{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tot-btn{flex:1 1 160px;max-width:260px;font:inherit;font-weight:700;font-size:1.02rem;padding:16px 12px;border-radius:12px;border:2px solid var(--line);background:#fbfaf7;cursor:pointer}
+.tot-btn.right{background:#e3f5ea;border-color:#2e9b5d}.tot-btn.wrong{background:#fbe6e4;border-color:#c0392b}
+.or{font-weight:800;color:var(--muted)}
+.tot-btn:disabled,.q .opt:disabled{color:var(--ink);opacity:1}
+.tot-card .fb{text-align:left}
+.bigbtn{font:inherit;font-weight:700;padding:11px 18px;border-radius:10px;border:none;background:var(--accent);color:#fff;cursor:pointer;margin-top:12px}
+.ghost{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.ghost:disabled{opacity:.4;cursor:default}
+.muted{color:var(--muted);font-size:.9rem}
+.ex-intro,.ex-result{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.ex-intro h3,.ex-result h3{margin-top:0}
+.ex-top{position:sticky;top:54px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.92rem}
+.timer{font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums}
+.timer.warn{color:#ffd166}.timer.crit{color:#ff6b6b;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.45}}
+.ex-nav{display:flex;justify-content:space-between;gap:8px;margin:6px 0 12px}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-bottom:12px}
+.pal{font:inherit;font-size:.85rem;padding:7px 0;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.pal.ans{background:#e7eefb;border-color:#2f6db5}.pal.flg{box-shadow:inset 0 -3px 0 #c0392b}.pal.cur{outline:2px solid var(--ink)}
+.ex-submit{text-align:center}
+.bigscore{font-size:2.2rem;font-weight:800}.bigscore span{font-size:1.1rem;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{background:#f1eee7;border-radius:999px;padding:4px 10px;font-size:.85rem;font-weight:600}
+.ex-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rev.r-ok{border-left:4px solid #2e9b5d}.rev.r-no{border-left:4px solid #c0392b}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
+@media print{nav.tabs,.qbar,.reveal button{display:none}.panel{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Pathophysiology Study Guide</h1>
+  <p>Ch 48 Musculoskeletal: Trauma, Infection &amp; Neoplasms · Ch 49 Musculoskeletal: Developmental &amp; Metabolic · Ch 52 Skin Integrity &amp; Function · Dr. William Mar, Curry College</p>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="ch48" data-color="var(--c48)" class="active">Ch 48</button>
+  <button data-tab="ch49" data-color="var(--c49)">Ch 49</button>
+  <button data-tab="ch52" data-color="var(--c52)">Ch 52</button>
+  <button data-tab="flags" data-color="#c0392b">🚩 Red Flags</button>
+  <button data-tab="cards" data-color="#1d2430">Flashcards</button>
+  <button data-tab="quiz" data-color="#1d2430">Practice Quiz</button>
+  <button data-tab="tot" data-color="#d17a00">This or That</button>
+  <button data-tab="exam" data-color="#0e6b5c">⏱ Exam Mode</button>
+</nav>
+
+<main>
+
+<!-- ===================== CHAPTER 48 ===================== -->
+<div class="panel active" id="ch48">
+  <div class="chap-head">
+    <h2>Chapter 48: Trauma, Infection, and Neoplasms</h2>
+    <p>Goals: tell injuries to muscle, tendon, ligament, joint, and bone apart; know how bone heals and which changes need urgent assessment; explain how infection, poor blood supply, and tumors weaken bone.</p>
+  </div>
+  <div class="toc">
+    <a href="#c48-structure">Structure</a><a href="#c48-soft">Soft tissue injury</a><a href="#c48-frac">Fractures</a><a href="#c48-heal">Bone healing</a><a href="#c48-comp">Complications</a><a href="#c48-inf">Infection</a><a href="#c48-necro">Osteonecrosis</a><a href="#c48-tumor">Tumors</a><a href="#c48-recap">Recap</a>
+  </div>
+
+  <section class="card" id="c48-structure">
+    <h3>Normal structure supports movement</h3>
+    <div class="grid">
+      <div class="mini"><b>Bone</b>Supports the body and stores minerals.</div>
+      <div class="mini"><b>Cartilage</b>Smooth surface; distributes joint forces.</div>
+      <div class="mini"><b>Tendon</b>Muscle → bone.</div>
+      <div class="mini"><b>Ligament</b>Bone → bone; stabilizes the joint.</div>
+      <div class="mini"><b>Perfusion</b>Blood flow through tissue. Blood brings oxygen.</div>
+      <div class="mini"><b>Nerves</b>Support feeling and movement.</div>
+    </div>
+    <h4>How injuries happen</h4>
+    <dl class="terms">
+      <dt>Acute injury</dt><dd>A sudden force causes damage (fall, collision, abrupt twist).</dd>
+      <dt>Overuse injury</dt><dd>Repeated stress causes small injuries when tissue doesn't have enough time to recover.</dd>
+    </dl>
+    <div class="tip">Injury history explains the tissue damage. A stress fracture does <b>not</b> need one big event.</div>
+  </section>
+
+  <section class="card" id="c48-soft">
+    <h3>Soft tissue injuries</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Injury</th><th>What happens</th></tr>
+      <tr><td><b>Contusion</b></td><td>Blunt trauma damages small vessels and soft tissue; blood outside vessels = bruising.</td></tr>
+      <tr><td><b>Hematoma</b></td><td>Localized collection of blood; increases swelling and pressure.</td></tr>
+      <tr><td><b>Laceration</b></td><td>Tear in tissue continuity; open wound raises bleeding and infection risk.</td></tr>
+      <tr><td><b>Strain</b></td><td>Muscle or <b>tendon</b> stretches or tears.</td></tr>
+      <tr><td><b>Sprain</b></td><td><b>Ligament</b> stretches or tears; joint may become less stable.</td></tr>
+      <tr><td><b>Dislocation</b></td><td>Bone ends move out of their normal joint position.</td></tr>
+    </table></div>
+    <div class="tip"><b>S</b>train = mu<b>S</b>cle / tendon. Spr<b>A</b>in = lig<b>A</b>ment.</div>
+    <h4>Soft tissue repair takes time</h4>
+    <ol class="steps">
+      <li><b>Inflammation &amp; circulation:</b> clears damaged tissue; new capillaries deliver oxygen and nutrients.</li>
+      <li><b>Collagen formation:</b> fibroblasts (repair cells) make collagen, a protein that strengthens tissue.</li>
+      <li><b>Recovery of function:</b> repair tissue needs time to mature; scar tissue may be less flexible than the original.</li>
+    </ol>
+    <details class="case"><summary>Clinical check: ankle sprain</summary>
+      <div class="story">A patient twists an ankle and has a sprain. Which structure is injured? A. Muscle · B. Ligament · C. Joint cartilage · D. Bone marrow</div>
+      <div class="ans"><b>B. Ligament.</b> A sprain is a ligament stretch or tear.</div>
+    </details>
+  </section>
+
+  <section class="card" id="c48-frac">
+    <h3>Fractures</h3>
+    <h4>Why a bone fractures</h4>
+    <div class="grid">
+      <div class="mini"><b>Traumatic</b>Sudden force is more than the bone can absorb.</div>
+      <div class="mini"><b>Stress</b>Repeated loading causes damage faster than bone can repair it.</div>
+      <div class="mini"><b>Pathologic</b>Bone weakened by disease breaks with less force than expected.</div>
+    </div>
+    <h4>Classification</h4>
+    <div class="table-wrap"><table>
+      <tr><th>Describes</th><th>Terms</th></tr>
+      <tr><td>Skin integrity</td><td><b>Closed:</b> skin intact. <b>Open:</b> a wound connects to the fracture, giving a route for contamination.</td></tr>
+      <tr><td>Location</td><td><b>Proximal:</b> nearer the body. <b>Shaft:</b> middle. <b>Distal:</b> farther from the body.</td></tr>
+      <tr><td>Pattern</td><td><b>Comminuted:</b> several fragments. <b>Compression:</b> collapse under load. <b>Greenstick:</b> incomplete fracture.</td></tr>
+    </table></div>
+    <h4>Findings</h4>
+    <ul>
+      <li><b>Pain and tenderness:</b> injury and inflammation stimulate pain; tenderness localizes the area.</li>
+      <li><b>Swelling and deformity:</b> bleeding and edema add volume; displaced fragments change alignment.</li>
+      <li><b>Loss of function:</b> pain and loss of continuity limit movement and weight bearing.</li>
+    </ul>
+    <h4>Treatment</h4>
+    <ol class="steps">
+      <li><b>Reduction:</b> bone pieces return to alignment (manipulation or surgery).</li>
+      <li><b>Immobilization:</b> cast, splint, or fixation device keeps it stable.</li>
+      <li><b>Rehabilitation:</b> preserve or restore movement, strength, and daily function.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="c48-heal">
+    <h3>Bone healing: 5 stages</h3>
+    <ol class="steps">
+      <li><b>Hematoma formation:</b> disrupted vessels bleed at the site; local response starts repair.</li>
+      <li><b>Cellular proliferation:</b> repair cells multiply; new small blood vessels grow.</li>
+      <li><b>Callus formation:</b> repair tissue starts connecting fragments. Not yet mature bone.</li>
+      <li><b>Ossification:</b> repair tissue becomes bone and gains strength.</li>
+      <li><b>Remodeling:</b> the body reshapes new bone over time.</li>
+    </ol>
+    <div class="tip">Mnemonic: <b>H</b>ealing <b>C</b>an <b>C</b>ome <b>O</b>nly <b>R</b>ight. (Hematoma → Cells → Callus → Ossification → Remodeling.) Less pain does <b>not</b> prove full structural recovery.</div>
+    <h4>Why healing may be delayed</h4>
+    <div class="grid">
+      <div class="mini"><b>Blood supply</b>Circulatory problems cut oxygen and nutrients.</div>
+      <div class="mini"><b>Stability</b>Excess movement or stress disrupts the new connection.</div>
+      <div class="mini"><b>Patient factors</b>Nutrition, illness, age, medications.</div>
+    </div>
+    <div class="tip">Delayed recovery needs evaluation of the <b>cause</b>, not just more time without reassessment.</div>
+  </section>
+
+  <section class="card" id="c48-comp">
+    <h3>Fracture complications</h3>
+    <ul>
+      <li><b>Mechanical / tissue injury:</b> fragments damage nearby vessels, nerves, soft tissue.</li>
+      <li><b>Pressure &amp; circulation:</b> swelling and hemorrhage raise pressure and threaten perfusion.</li>
+      <li><b>Systemic:</b> marrow fat can enter circulation and affect lungs or other organs.</li>
+      <li><b>Persistent pain:</b> nerve-related and regional pain problems impair recovery.</li>
+    </ul>
+    <h4>Neurovascular assessment</h4>
+    <div class="grid">
+      <div class="mini"><b>Circulation</b>Skin color, temperature, nail-bed color return, pulses. Compare with earlier findings.</div>
+      <div class="mini"><b>Nerve function</b>Sensation and movement. New numbness, tingling, or weakness = possible compromise.</div>
+      <div class="mini"><b>Pain &amp; swelling</b>Trend severity, location, response, tissue tension. A new pattern matters more than one finding.</div>
+    </div>
+
+    <h4>Compartment syndrome</h4>
+    <ol class="steps">
+      <li>Muscles, nerves, and vessels sit in a compartment with a firm covering. It <b>can't expand</b> easily.</li>
+      <li>Bleeding or swelling <b>raises pressure</b> inside.</li>
+      <li><b>Blood flow drops</b>; low oxygen damages muscle and nerve.</li>
+    </ol>
+    <div class="flag">Increasing pain, and pain when muscles are <b>stretched</b> (passive stretch), need prompt assessment. A tense compartment, altered sensation, and later weakness may follow. <b>A pulse may still be present</b>. Arrange urgent evaluation.</div>
+    <details class="case"><summary>Case: increasing pain after a fracture</summary>
+      <div class="story">Shin-bone fracture with increasing pain and tense swelling. Moving the toes increases pain. (1) What complication is a concern even with a pulse? (2) What should the nurse assess and report?</div>
+      <div class="ans"><b>Acute compartment syndrome.</b> Small-vessel flow can drop before the pulse disappears. Reassess pain, swelling, sensation, movement, and circulation; report for urgent evaluation.</div>
+    </details>
+
+    <h4>Fat embolism syndrome</h4>
+    <ul>
+      <li><b>Source:</b> marrow fat enters circulation after a <b>long-bone or pelvic</b> injury.</li>
+      <li><b>Lungs:</b> fat and inflammation reduce oxygen exchange.</li>
+    </ul>
+    <div class="flag">New <b>shortness of breath, low oxygen, or confusion</b>. Tiny pinpoint skin spots may occur.</div>
+    <details class="case"><summary>Clinical check: femur fracture</summary>
+      <div class="story">Which new finding is most concerning? A. Localized bruising · B. New shortness of breath and confusion · C. Mild pain improving with care · D. Stable swelling</div>
+      <div class="ans"><b>B.</b> Points to fat embolism syndrome.</div>
+    </details>
+  </section>
+
+  <section class="card" id="c48-inf">
+    <h3>Osteomyelitis (bone infection)</h3>
+    <h4>How organisms reach bone</h4>
+    <div class="grid">
+      <div class="mini"><b>Hematogenous</b>Through the blood.</div>
+      <div class="mini"><b>Direct introduction</b>Open injury or procedure.</div>
+      <div class="mini"><b>Contiguous</b>From nearby tissue.</div>
+    </div>
+    <p>Organisms multiply in bone → inflammation and local injury cause cell death and destruction → pain and damaged bone reduce function; persistent infection prevents normal repair.</p>
+    <dl class="terms">
+      <dt>Chronic osteomyelitis: sequestrum</dt><dd>A piece of dead, infected bone that separates from living bone. Poor perfusion plus ongoing infection make healing hard.</dd>
+    </dl>
+    <div class="tip">Bedside clues of unresolved infection: chronic pain, drainage, recurrent inflammation.</div>
+    <h4>Tuberculosis of bone and joints</h4>
+    <ul>
+      <li><i>Mycobacterium tuberculosis</i> can cause <b>extrapulmonary</b> (outside the lungs) infection of bone and joints.</li>
+      <li>Can be progressively destructive; spinal disease affects support and function.</li>
+      <li><b>Miliary</b> = widely spread disease.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="c48-necro">
+    <h3>Osteonecrosis (bone death from poor blood flow)</h3>
+    <ol class="steps">
+      <li>Damaged or blocked vessel, or rising pressure, <b>reduces blood flow</b> to bone.</li>
+      <li>Inadequate oxygen → <b>bone cells die</b>.</li>
+      <li>Region may <b>weaken or collapse</b> → pain and reduced joint function.</li>
+    </ol>
+    <p><b>Care:</b> history, exam, imaging. Earlier disease: reduced loading, symptom management, monitoring. Advanced (collapse): surgery, including joint replacement.</p>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Osteomyelitis</th><th>Osteonecrosis</th></tr>
+      <tr><td>Primary process</td><td>Infection</td><td>Loss of perfusion</td></tr>
+      <tr><td>Mechanism</td><td>Organisms + inflammation damage bone</td><td>Bone cells die when oxygen delivery fails</td></tr>
+      <tr><td>Key question</td><td>How did the infection enter or spread?</td><td>What interrupted the blood supply?</td></tr>
+    </table></div>
+    <details class="case"><summary>Case: two causes of bone pain</summary>
+      <div class="story">Patient A: nearby infected wound spreads into bone. Patient B: vessel injury reduces oxygen to bone.</div>
+      <div class="ans">A = infection (osteomyelitis, contiguous spread). B = loss of blood supply (osteonecrosis). Both cause bone cell death and destruction, so the bone weakens.</div>
+    </details>
+  </section>
+
+  <section class="card" id="c48-tumor">
+    <h3>Bone tumors</h3>
+    <h4>Benign</h4>
+    <p>Usually stays localized and doesn't spread. Examples: <b>osteoma, chondroma, osteochondroma</b>. <b>Giant cell tumors</b> can be locally aggressive. Can still cause pain, limit movement, or weaken bone.</p>
+    <h4>Primary malignant</h4>
+    <div class="grid">
+      <div class="mini"><b>Osteosarcoma</b>Produces abnormal bone-forming tissue.</div>
+      <div class="mini"><b>Ewing sarcoma</b>Aggressive; bone or soft tissue.</div>
+      <div class="mini"><b>Chondrosarcoma</b>Cartilage-producing cells.</div>
+    </div>
+    <h4>Metastatic bone disease</h4>
+    <ul>
+      <li><b>Common sources:</b> breast, lung, prostate, kidney, thyroid.</li>
+      <li><b>Common sites:</b> spine, pelvis, upper parts of long bones, ribs.</li>
+      <li><b>Results:</b> pain, limited movement, <b>pathologic fracture</b>.</li>
+    </ul>
+    <div class="tip">Sources mnemonic: "<b>B</b>ig <b>L</b>ions <b>P</b>rowl <b>K</b>enyan <b>T</b>errain" (Breast, Lung, Prostate, Kidney, Thyroid).</div>
+    <p><b>Care:</b> prevent or address pathologic fractures (surgical stabilization), control pain while keeping activity and function, and use systemic therapy and radiation as part of an individualized plan.</p>
+  </section>
+
+  <section class="card" id="c48-recap">
+    <h3>Recap &amp; final application</h3>
+    <ul>
+      <li><b>Tissue injury:</b> strain = muscle/tendon; sprain = ligament; fracture = loss of bone continuity.</li>
+      <li><b>Repair:</b> needs blood supply, stable alignment, repair cells, and time.</li>
+      <li><b>Urgent:</b> rising compartment pressure cuts blood flow; a pulse may remain.</li>
+      <li><b>Breathing:</b> new SOB or confusion after a major fracture = prompt assessment.</li>
+      <li><b>Bone destruction:</b> infection → osteomyelitis; lost perfusion → osteonecrosis.</li>
+      <li><b>Abnormal growth:</b> primary or metastatic tumors weaken bone.</li>
+    </ul>
+    <details class="case"><summary>What is the main problem? (3 patients)</summary>
+      <div class="story">A: twisting injury, ligament tear, pain, joint instability. B: fracture with increasing pain and pain on passive stretch. C: known cancer, bone pain, fracture after minor stress.</div>
+      <div class="ans">A: sprain; the ligament is injured and the joint loses stability. B: compartment syndrome; rising pressure threatens blood flow. C: metastatic bone disease causing a pathologic fracture.</div>
+    </details>
+  </section>
+</div>
+
+<!-- ===================== CHAPTER 49 ===================== -->
+<div class="panel" id="ch49">
+  <div class="chap-head">
+    <h2>Chapter 49: Developmental &amp; Metabolic Disorders; Activity Intolerance &amp; Fatigue</h2>
+    <p>Goals: explain how bones grow, remodel, and harden; link hip, knee, foot, and spine changes to movement problems; compare osteoporosis, osteomalacia, rickets, and Paget disease; assess fatigue and activity.</p>
+  </div>
+  <div class="toc">
+    <a href="#c49-growth">Bone growth</a><a href="#c49-kids">Childhood disorders</a><a href="#c49-remodel">Remodeling</a><a href="#c49-osteo">Osteoporosis</a><a href="#c49-mineral">Osteomalacia/rickets</a><a href="#c49-paget">Paget</a><a href="#c49-fatigue">Fatigue</a><a href="#c49-recap">Summary</a>
+  </div>
+
+  <section class="card" id="c49-growth">
+    <h3>How a child's bones grow</h3>
+    <p>Bone supports the body and protects organs; cartilage covers joint surfaces; tendons connect muscle to bone; ligaments connect bone to bone.</p>
+    <dl class="terms">
+      <dt>Epiphyseal growth plate</dt><dd>Cartilage near the end of a long bone. Cartilage cells multiply and enlarge as the bone lengthens; new bone replaces the growth cartilage.</dd>
+    </dl>
+    <div class="tip">Damage to the growth plate can affect later bone length or alignment.</div>
+  </section>
+
+  <section class="card" id="c49-kids">
+    <h3>Developmental &amp; childhood disorders</h3>
+    <h4>Alignment terms</h4>
+    <div class="table-wrap"><table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Genu varum</td><td>Bowlegs</td></tr>
+      <tr><td>Genu valgum</td><td>Knock-knees</td></tr>
+      <tr><td>Flatfoot</td><td>Reduced foot arch</td></tr>
+      <tr><td>Toeing-in / toeing-out</td><td>Feet point inward / outward</td></tr>
+    </table></div>
+    <div class="tip">Var<b>U</b>m = bowlegs (legs make a "U"/O shape). Val<b>G</b>um = knees <b>G</b>lued together. Pain, asymmetry, or trouble walking needs assessment.</div>
+    <h4>Congenital (present at birth)</h4>
+    <ul>
+      <li><b>Syndactyly:</b> joined fingers or toes. <b>Polydactyly:</b> extra finger or toe.</li>
+      <li>A bone, joint, or limb may develop differently or be absent.</li>
+      <li><b>Contracture:</b> limited joint movement from shortened or tight tissues.</li>
+    </ul>
+    <h4>Key disorders</h4>
+    <div class="table-wrap"><table>
+      <tr><th>Disorder</th><th>What happens</th><th>Key point</th></tr>
+      <tr><td><b>Osteogenesis imperfecta</b></td><td>Abnormal <b>type I collagen</b> → fragile bone</td><td>Fractures with little force; severity varies</td></tr>
+      <tr><td><b>Developmental hip dysplasia</b></td><td>Hip develops abnormally; femoral ball may not sit securely in socket</td><td>Present early in life</td></tr>
+      <tr><td><b>Clubfoot</b></td><td>Foot in abnormal fixed position at birth</td><td>Serial casting: changing casts over time to correct position</td></tr>
+      <tr><td><b>Legg-Calvé-Perthes</b></td><td>Reduced blood supply damages the <b>femoral head</b> (ball at top of thigh bone)</td><td>Think osteonecrosis in a child</td></tr>
+      <tr><td><b>Osgood-Schlatter</b></td><td>Repeated tendon pulling irritates attachment below the knee</td><td>Pain at the <b>tibial tubercle</b> (bump on upper shin)</td></tr>
+      <tr><td><b>Slipped capital femoral epiphysis</b></td><td>Femoral head shifts at the growth plate during adolescent growth</td><td>Hip, groin, thigh, or <b>knee</b> pain; new limp</td></tr>
+    </table></div>
+    <div class="flag">A <b>new limp</b> in a teen needs prompt assessment. Knee pain can come from the <b>hip</b>.</div>
+    <details class="case"><summary>Case: a teenager with a limp</summary>
+      <div class="story">A 14-year-old has knee pain and a new limp, with no clear knee injury. What other joint should the nurse consider, and why does it need assessment?</div>
+      <div class="ans">Consider the <b>hip</b>. A growth plate disorder (SCFE) can affect hip alignment, and hip pain can travel to the knee. A new limp needs prompt evaluation.</div>
+    </details>
+    <h4>Scoliosis (sideways spinal curve)</h4>
+    <div class="grid">
+      <div class="mini"><b>Postural</b>Improves when the person changes position or bends.</div>
+      <div class="mini"><b>Structural</b>Fixed curve that persists.</div>
+    </div>
+    <p>Causes: <b>idiopathic</b> (no established cause), <b>congenital</b> (abnormal development before birth), <b>neuromuscular</b> (nerve or muscle disease).</p>
+  </section>
+
+  <section class="card" id="c49-remodel">
+    <h3>Bone remodeling &amp; strength</h3>
+    <div class="grid">
+      <div class="mini"><b>Osteo<u>c</u>lasts</b>Remove old bone (<b>resorption</b>). "<b>C</b>lasts <b>C</b>arve."</div>
+      <div class="mini"><b>Osteo<u>b</u>lasts</b>Make new bone. "<b>B</b>lasts <b>B</b>uild."</div>
+    </div>
+    <p>Healthy remodeling keeps removal and replacement in balance.</p>
+    <h4>What keeps bone strong</h4>
+    <ul>
+      <li><b>Mechanical stress:</b> force placed on bone during activity.</li>
+      <li><b>Calcium and phosphate:</b> help bone harden.</li>
+      <li><b>Hormones and local signals:</b> some increase bone removal, others limit it.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="c49-osteo">
+    <h3>Osteopenia &amp; osteoporosis</h3>
+    <div class="grid">
+      <div class="mini"><b>Osteopenia</b>Low bone mass; less bone tissue than expected.</div>
+      <div class="mini"><b>Osteoporosis</b>Bone mass decreases <b>and</b> internal structure deteriorates → more likely to fracture.</div>
+    </div>
+    <h4>Risk factors</h4>
+    <ul>
+      <li><b>Body:</b> aging, lower estrogen, family history, some illnesses.</li>
+      <li><b>Exposures/habits:</b> inactivity, inadequate nutrition, smoking, excess alcohol, some medicines.</li>
+    </ul>
+    <h4>Findings &amp; assessment</h4>
+    <ul>
+      <li>Minor fall → <b>wrist or hip fracture</b>.</li>
+      <li>Spinal <b>compression fractures</b> → back pain and <b>loss of height</b>.</li>
+      <li><b>Bone density scan</b> estimates bone mineral density; fracture history and risk factors also matter.</li>
+    </ul>
+    <h4>Care goals</h4>
+    <ul>
+      <li><b>Protect bone:</b> nutrition and safe activity. <b>Antiresorptive</b> meds slow bone removal; <b>anabolic</b> meds support new bone formation.</li>
+      <li><b>Prevent fractures:</b> assess fall hazards and safe movement, address pain and assistance needs, match activity to condition.</li>
+    </ul>
+    <details class="case"><summary>Case: a fracture after a small fall</summary>
+      <div class="story">A 72-year-old breaks a wrist after a small fall and has lost height over several years.</div>
+      <div class="ans"><b>Osteoporosis.</b> Loss of bone mass and structure means a force healthy bone could handle causes a fracture. Ask about earlier fractures, medicines, nutrition, and activity.</div>
+    </details>
+  </section>
+
+  <section class="card" id="c49-mineral">
+    <h3>Mineralization: osteomalacia &amp; rickets</h3>
+    <p><b>Mineralization</b> = adding minerals to the bone <b>matrix</b> (the bone's framework). Too little calcium or phosphate prevents normal hardening. <b>Vitamin D</b> helps the body absorb calcium.</p>
+    <div class="grid">
+      <div class="mini"><b>Osteomalacia (adults)</b>Inadequate mineralization → soft, weak bone. Bone pain and muscle weakness.</div>
+      <div class="mini"><b>Rickets (children)</b>Affects growing bones and growth plates; bones may bend or develop abnormally.</div>
+    </div>
+    <div class="tip">Osteoporosis = <b>not enough bone</b>. Osteomalacia/rickets = bone that <b>doesn't harden</b>.</div>
+    <details class="case"><summary>Case: a child with bowed legs</summary>
+      <div class="story">A child has bowed legs and poor mineralization; vitamin D and minerals are being evaluated.</div>
+      <div class="ans"><b>Rickets:</b> growing bone does not harden normally. Osteoporosis differs: bone <b>amount</b> and internal structure decrease.</div>
+    </details>
+  </section>
+
+  <section class="card" id="c49-paget">
+    <h3>Paget disease: disorganized rebuilding</h3>
+    <p>Excessive bone destruction and repair disrupt normal remodeling. Bone is replaced in a disorganized way and may grow <b>larger</b> or change shape, yet it can still be <b>weak, painful, and more likely to break</b>.</p>
+  </section>
+
+  <section class="card" id="c49-fatigue">
+    <h3>Activity intolerance &amp; fatigue</h3>
+    <div class="grid">
+      <div class="mini"><b>Activity intolerance</b>Difficulty completing an activity. Ask what stops it: pain, weakness, breathlessness, dizziness.</div>
+      <div class="mini"><b>Fatigue</b>Exhaustion or low energy. Ask when it happens and how it affects daily life.</div>
+      <div class="mini"><b>Short-term fatigue</b>Follows effort or acute illness; rest helps.</div>
+      <div class="mini"><b>Persistent fatigue</b>Needs assessment: sleep, medicines, nutrition, illness, changes in daily function.</div>
+    </div>
+    <h4>ME/CFS (myalgic encephalomyelitis / chronic fatigue syndrome)</h4>
+    <ul>
+      <li>Can substantially limit usual activity; sleep may not restore energy.</li>
+      <li><b>Post-exertional malaise:</b> symptoms worsen after physical <b>or mental</b> effort, and the worsening may come <b>later</b>, after the activity ends.</li>
+    </ul>
+    <h4>Assessment questions</h4>
+    <ul><li>What can you usually do?</li><li>What happens during activity?</li><li>How do you feel afterward and the next day?</li></ul>
+    <p><b>Pacing:</b> balancing activity and rest within personal limits. Monitor symptoms and recovery; adjust with the care team.</p>
+    <details class="case"><summary>Case: worse the day after activity</summary>
+      <div class="story">A patient with CFS shops for groceries; the next day exhaustion and body pain are much worse.</div>
+      <div class="ans"><b>Post-exertional malaise.</b> Ask what they did and how long worsening lasted; assess physical and mental effort, symptom timing, usual function; plan to balance activity and rest.</div>
+    </details>
+  </section>
+
+  <section class="card" id="c49-recap">
+    <h3>Summary: why bone becomes weak</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Disorder</th><th>Main problem</th><th>Plain language</th></tr>
+      <tr><td>Osteogenesis imperfecta</td><td>Abnormal collagen</td><td>The bone framework is weak.</td></tr>
+      <tr><td>Osteoporosis</td><td>Less bone and damaged structure</td><td>Bone breaks more easily.</td></tr>
+      <tr><td>Osteomalacia / rickets</td><td>Poor mineralization</td><td>Bone does not harden normally.</td></tr>
+      <tr><td>Paget disease</td><td>Disorganized remodeling</td><td>New bone has an abnormal structure.</td></tr>
+    </table></div>
+    <div class="tip">Connect it to daily life: ask what limits activity and how the person feels during and after.</div>
+  </section>
+</div>
+
+<!-- ===================== CHAPTER 52 ===================== -->
+<div class="panel" id="ch52">
+  <div class="chap-head">
+    <h2>Chapter 52: Skin Integrity &amp; Function</h2>
+    <p>Goals: describe color, lesion, infection, and inflammation changes; explain why skin becomes itchy, painful, scaly, or damaged; know burn depth and pressure injury; compare skin cancers.</p>
+  </div>
+  <div class="toc">
+    <a href="#c52-basics">Barrier &amp; lesions</a><a href="#c52-inf">Infections</a><a href="#c52-inflam">Inflammation</a><a href="#c52-sun">Sun</a><a href="#c52-burn">Burns</a><a href="#c52-pi">Pressure injury</a><a href="#c52-cancer">Cancer</a><a href="#c52-age">Age groups</a><a href="#c52-recap">Recap</a>
+  </div>
+
+  <section class="card" id="c52-basics">
+    <h3>The skin barrier, pigment, and lesions</h3>
+    <ul>
+      <li><b>Epidermis:</b> outer layer. <b>Dermis:</b> deeper layer with vessels, nerves, skin structures.</li>
+      <li>Skin retains fluid, regulates temperature, and keeps organisms out. Damage reduces this protection.</li>
+    </ul>
+    <h4>Pigment changes</h4>
+    <div class="grid">
+      <div class="mini"><b>Vitiligo</b>Areas lose pigment → lighter patches.</div>
+      <div class="mini"><b>Albinism</b>Genetic; reduced melanin production.</div>
+      <div class="mini"><b>Melasma</b>Darker patches, often on the face.</div>
+      <div class="mini"><b>Congenital dermal melanocytosis</b>Blue-gray birthmark.</div>
+    </div>
+    <h4>Lesion terms</h4>
+    <div class="table-wrap"><table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Rash</td><td>Eruption over an area of skin</td></tr>
+      <tr><td>Lesion</td><td>Specific area of abnormal skin</td></tr>
+      <tr><td>Macule / patch</td><td>Flat color change</td></tr>
+      <tr><td>Papule</td><td>Small raised bump</td></tr>
+      <tr><td>Plaque</td><td>Broader raised area</td></tr>
+      <tr><td>Vesicle</td><td>Small fluid-filled blister</td></tr>
+      <tr><td>Bulla</td><td>Larger fluid-filled blister</td></tr>
+      <tr><td>Pustule</td><td>Raised lesion with pus</td></tr>
+      <tr><td>Erythema</td><td>Redness from increased blood flow</td></tr>
+      <tr><td>Purpura</td><td>Bleeding into the skin</td></tr>
+      <tr><td>Blanching</td><td>Color lightens with pressure</td></tr>
+    </table></div>
+    <div class="tip"><b>Document:</b> location, size, shape, color, surface. <b>Ask:</b> itching, pain, onset, new medicines, exposures. Compare color with the patient's usual skin tone and check warmth, swelling, pain, firmness.</div>
+  </section>
+
+  <section class="card" id="c52-inf">
+    <h3>Skin infections</h3>
+    <h4>Fungal (tinea / "ringworm" is a fungus)</h4>
+    <p><b>Corporis</b> = body · <b>Capitis</b> = scalp · <b>Pedis</b> = feet. Can also affect face or nails. Scaling, itching, color change.</p>
+    <h4>Bacterial</h4>
+    <div class="grid">
+      <div class="mini"><b>Impetigo</b>Superficial sores or crusts.</div>
+      <div class="mini"><b>Ecthyma</b>Deeper, ulcerative form.</div>
+      <div class="mini"><b>Cellulitis</b>Deeper skin and nearby tissue: warmth, swelling, tenderness, spreading color change.</div>
+    </div>
+    <h4>Viral</h4>
+    <ul>
+      <li><b>HPV</b> → warts.</li>
+      <li><b>Herpes simplex</b> spreads by contact with infected skin or secretions.</li>
+      <li><b>Herpes zoster (shingles):</b> reactivated chickenpox virus; painful blisters along a skin area supplied by <b>one nerve</b>.</li>
+    </ul>
+    <h4>Infestations &amp; ticks</h4>
+    <ul>
+      <li><b>Scabies:</b> mites; intense itching. <b>Pediculosis:</b> lice.</li>
+      <li><b>Ticks</b> transmit Lyme disease and Rocky Mountain spotted fever. Exposure history and systemic symptoms matter.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="c52-inflam">
+    <h3>Inflammatory &amp; scaling disorders</h3>
+    <dl class="terms">
+      <dt>Acne</dt><dd><b>Sebum</b> = skin oil. <b>Comedone</b> = plugged follicle (blackhead/whitehead). Inflammation → papules, pustules, deeper nodules; severe acne can scar.</dd>
+      <dt>Rosacea</dt><dd>Persistent facial flushing; visible small vessels or inflammatory bumps; some get skin thickening; eye involvement (burning, dryness, irritation).</dd>
+      <dt>Irritant contact dermatitis</dt><dd>A substance directly damages skin (e.g., repeated harsh cleaners).</dd>
+      <dt>Allergic contact dermatitis</dt><dd>Delayed immune response to an allergen. <b>Type IV hypersensitivity</b> = cell-mediated.</dd>
+      <dt>Atopic dermatitis (eczema)</dt><dd>Itchy inflammation with impaired barrier; acute areas swollen or weeping.</dd>
+      <dt>Lichenification</dt><dd>Thickened skin from repeated rubbing/scratching.</dd>
+      <dt>Nummular eczema</dt><dd>Coin-shaped patches.</dd>
+      <dt>Psoriasis</dt><dd>Immune activity speeds skin cell production → thick, scaly plaques.</dd>
+      <dt>Pityriasis rosea</dt><dd>Rash with scaly patches.</dd>
+      <dt>Lichen planus</dt><dd>Itchy, flat-topped bumps; may affect the mouth.</dd>
+    </dl>
+    <details class="case"><summary>Case: a rash under a watch</summary>
+      <div class="story">An itchy rash appears where a metal watch touches the wrist, after repeated use.</div>
+      <div class="ans">Ask about the metal, other products, and prior reactions. <b>Allergic contact dermatitis</b> (delayed immune response) is one possibility; direct irritation can also cause a rash.</div>
+    </details>
+    <h4>Drug eruptions</h4>
+    <p>A topical medicine can cause contact dermatitis; a medicine taken into the body can cause a widespread rash.</p>
+    <div class="flag">Fever, skin pain, mouth or eye sores, blisters, or peeling skin after a new medicine need <b>urgent evaluation</b>. Severe reactions damage the skin barrier.</div>
+  </section>
+
+  <section class="card" id="c52-sun">
+    <h3>Sunlight</h3>
+    <div class="grid">
+      <div class="mini"><b>UVA</b>Aging and skin damage. ("A" = Aging)</div>
+      <div class="mini"><b>UVB</b>Sunburn and direct damage to genetic material. ("B" = Burn)</div>
+    </div>
+    <p>Sunburn = inflammation and pain. Repeated exposure raises premature aging and skin cancer risk. Protect with shade, clothing, and <b>broad-spectrum</b> sunscreen (UVA + UVB). <b>Photosensitivity:</b> some medicines increase reaction to sunlight; review meds.</p>
+  </section>
+
+  <section class="card" id="c52-burn">
+    <h3>Burns</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Depth</th><th>Layers</th><th>Findings</th></tr>
+      <tr><td><b>Superficial</b></td><td>Epidermis only</td><td>Dry, painful, may change color</td></tr>
+      <tr><td><b>Partial thickness</b></td><td>Epidermis + part of dermis</td><td>Blisters; deeper injury can reduce sensation</td></tr>
+      <tr><td><b>Full thickness</b></td><td>Epidermis + entire dermis; may extend deeper</td><td>Dry or leathery; little sensation (nerves destroyed)</td></tr>
+    </table></div>
+    <h4>Adult rule of nines</h4>
+    <div class="table-wrap"><table>
+      <tr><th>Region</th><th>%</th></tr>
+      <tr><td>Head and neck</td><td>9%</td></tr>
+      <tr><td>Each arm</td><td>9% (×2 = 18%)</td></tr>
+      <tr><td>Each leg</td><td>18% (×2 = 36%)</td></tr>
+      <tr><td>Front of trunk</td><td>18%</td></tr>
+      <tr><td>Back of trunk</td><td>18%</td></tr>
+      <tr><td>Perineum</td><td>1%</td></tr>
+      <tr><th>Total</th><th>100%</th></tr>
+    </table></div>
+    <div class="reveal"><button>Try it: both arms + front of trunk = ?</button><div class="hidden">9 + 9 + 18 = <b>36%</b></div></div>
+    <h4>Large burns affect the whole body</h4>
+    <ul>
+      <li>Inflammation makes small vessels <b>leak</b> → fluid leaves circulation → BP and organ blood flow can fall.</li>
+      <li>Airway or lung injury impairs breathing.</li>
+      <li>Barrier loss raises infection risk; energy needs rise during recovery.</li>
+    </ul>
+    <div class="flag">Early priorities: <b>stop the exposure</b> safely → <b>airway, breathing, circulation</b> → then depth, extent, location. Ongoing: protect wound; monitor fluid, pain, infection, temperature; nutrition and movement.</div>
+    <details class="case"><summary>Case: burns and dizziness</summary>
+      <div class="story">An adult with large burns becomes dizzy; BP falls and injured tissue swells.</div>
+      <div class="ans">Fluid moves <b>from the circulation into tissue</b> because inflammation increases vessel leakage. Less circulating fluid lowers BP, and organ blood flow may fall if circulation isn't supported.</div>
+    </details>
+  </section>
+
+  <section class="card" id="c52-pi">
+    <h3>Pressure injury</h3>
+    <p>Sustained pressure, often with shear, damages skin or deeper tissue through <b>ischemia</b> (inadequate blood supply).</p>
+    <div class="grid">
+      <div class="mini"><b>Shear</b>Layers slide relative to each other.</div>
+      <div class="mini"><b>Friction</b>Surfaces rub.</div>
+      <div class="mini"><b>Moisture</b>Makes skin more vulnerable.</div>
+    </div>
+    <div class="table-wrap"><table>
+      <tr><th>Stage</th><th>Description</th></tr>
+      <tr><td><b>1</b></td><td>Intact skin, persistent <b>nonblanching</b> color change</td></tr>
+      <tr><td><b>2</b></td><td>Partial-thickness loss, exposed dermis</td></tr>
+      <tr><td><b>3</b></td><td>Full-thickness loss; fat may be visible</td></tr>
+      <tr><td><b>4</b></td><td>Exposed or palpable muscle or bone</td></tr>
+      <tr><td><b>Unstageable</b></td><td>Covering tissue hides the depth</td></tr>
+      <tr><td><b>Deep tissue</b></td><td>Persistent dark red, maroon, or purple change</td></tr>
+    </table></div>
+    <p><b>Prevention:</b> reduce pressure and shear; assess skin and devices; manage moisture; support nutrition; individualize repositioning and support surfaces.</p>
+    <details class="case"><summary>Case: a heel under constant pressure</summary>
+      <div class="story">A patient who can't reposition develops a persistent color change on one heel, which feels warmer than the other.</div>
+      <div class="ans"><b>Pressure injury.</b> Assess the heel and offload pressure. Skin can look intact while deeper tissue injury develops.</div>
+    </details>
+  </section>
+
+  <section class="card" id="c52-cancer">
+    <h3>Skin cancer</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Type</th><th>Origin / behavior</th></tr>
+      <tr><td><b>Basal cell carcinoma</b></td><td>Often grows locally; damages nearby tissue</td></tr>
+      <tr><td><b>Squamous cell carcinoma</b></td><td>Arises from epidermal cells; can spread</td></tr>
+      <tr><td><b>Melanoma</b></td><td>Arises from melanocytes; can spread beyond skin. Early recognition matters</td></tr>
+    </table></div>
+    <h4>ABCDE of a changing mole</h4>
+    <div class="grid">
+      <div class="mini"><b>A</b>symmetry: halves differ</div>
+      <div class="mini"><b>B</b>order: irregular edges</div>
+      <div class="mini"><b>C</b>olor: uneven or multiple</div>
+      <div class="mini"><b>D</b>iameter: larger is concerning, but melanoma can be small</div>
+      <div class="mini"><b>E</b>volving: change in size, shape, color, or symptoms</div>
+    </div>
+    <p><b>Melanoma patterns:</b> superficial spreading, nodular, lentigo maligna, and <b>acral lentiginous</b> (palms, soles, nail areas). Check these sites too.</p>
+  </section>
+
+  <section class="card" id="c52-age">
+    <h3>Skin across the lifespan</h3>
+    <h4>Infants</h4>
+    <ul>
+      <li>Birthmarks: blue-gray patches, hemangiomas, port-wine stains.</li>
+      <li>Diaper rash · prickly heat (sweat-related) · cradle cap (scaly scalp).</li>
+    </ul>
+    <h4>Childhood rash infections</h4>
+    <p>Roseola, rubella, measles, chickenpox, scarlet fever. Ask about fever, timing, exposures, vaccination history, and other symptoms. Appearance alone may not identify the infection.</p>
+    <h4>Older adults</h4>
+    <p>Thinner skin and supporting tissue, dryness, and less cushioning raise vulnerability. Check pressure areas and skin tears; changing growths and pigment spots still need assessment.</p>
+  </section>
+
+  <section class="card" id="c52-recap">
+    <h3>Recap: process → finding</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Process</th><th>Finding / meaning</th></tr>
+      <tr><td>Barrier loss</td><td>Burns and open skin raise fluid loss and infection risk</td></tr>
+      <tr><td>Infection</td><td>Local tissue injury, sometimes systemic illness</td></tr>
+      <tr><td>Inflammation</td><td>Allergy, irritation, or immune activity → itching and lesions</td></tr>
+      <tr><td>Pressure</td><td>Reduced blood supply damages intact skin and deeper tissue</td></tr>
+      <tr><td>Abnormal growth</td><td>A changing lesion can signal cancer</td></tr>
+    </table></div>
+    <div class="tip">Nursing connection: describe the finding, ask about timing, assess the whole patient.</div>
+  </section>
+</div>
+
+<!-- ===================== RED FLAGS ===================== -->
+<div class="panel" id="flags">
+  <div class="chap-head"><h2>🚩 Red Flags: report or reassess now</h2><p>The urgent patterns across all three chapters.</p></div>
+  <section class="card">
+    <div class="table-wrap"><table>
+      <tr><th>Situation</th><th>Red flag</th><th>Why</th></tr>
+      <tr><td>Fracture / cast</td><td>Increasing pain, pain on passive stretch, tense swelling, altered sensation, weakness</td><td>Compartment syndrome; <b>pulse can still be present</b></td></tr>
+      <tr><td>Long-bone or pelvic fracture</td><td>New SOB, low O₂, confusion, pinpoint skin spots</td><td>Fat embolism syndrome</td></tr>
+      <tr><td>Any fracture</td><td>New numbness, tingling, weakness; color, temp, or cap-refill change</td><td>Neurovascular compromise</td></tr>
+      <tr><td>Healing fracture</td><td>Recovery slower than expected</td><td>Evaluate the cause, don't just wait</td></tr>
+      <tr><td>Bone wound</td><td>Chronic pain, drainage, recurrent inflammation</td><td>Unresolved osteomyelitis</td></tr>
+      <tr><td>Known cancer</td><td>Bone pain, fracture from minor stress</td><td>Metastasis / pathologic fracture</td></tr>
+      <tr><td>Teen</td><td>New limp, knee or hip pain</td><td>Slipped capital femoral epiphysis</td></tr>
+      <tr><td>Older adult</td><td>Fracture after small fall, height loss</td><td>Osteoporosis</td></tr>
+      <tr><td>New medicine</td><td>Fever, skin pain, mouth or eye sores, blisters, peeling</td><td>Severe drug reaction</td></tr>
+      <tr><td>Large burn</td><td>Dizziness, falling BP, swelling</td><td>Fluid shift out of circulation</td></tr>
+      <tr><td>Burn (face/airway)</td><td>Breathing changes</td><td>Airway/lung injury; ABCs first</td></tr>
+      <tr><td>Immobile patient</td><td>Persistent nonblanching or warm/discolored area</td><td>Pressure injury</td></tr>
+      <tr><td>Mole</td><td>Any ABCDE change, especially <b>Evolving</b></td><td>Possible melanoma</td></tr>
+      <tr><td>Skin infection</td><td>Spreading warmth, swelling, tenderness, color</td><td>Cellulitis</td></tr>
+    </table></div>
+  </section>
+</div>
+
+<!-- ===================== FLASHCARDS ===================== -->
+<div class="panel" id="cards">
+  <div class="chap-head"><h2>Flashcards</h2><p>Tap the card to flip. Use Shuffle to mix them up.</p></div>
+  <div class="fc-wrap">
+    <div class="fc-ctrl">
+      <select id="fcFilter"><option value="all">All chapters</option><option value="48">Ch 48</option><option value="49">Ch 49</option><option value="52">Ch 52</option></select>
+      <button id="fcShuffle">Shuffle</button>
+    </div>
+    <div class="fc" id="fc"><div class="fc-inner"><div class="fc-face front" id="fcFront"></div><div class="fc-face back" id="fcBack"></div></div></div>
+    <div class="fc-ctrl"><button id="fcPrev">◀ Prev</button><span id="fcCount"></span><button id="fcNext">Next ▶</button></div>
+  </div>
+</div>
+
+<!-- ===================== QUIZ ===================== -->
+<div class="panel" id="quiz">
+  <div class="chap-head"><h2>Practice Quiz</h2><p>Pick an answer and you get an explanation right away, whether you are right or wrong: why the answer is right, why yours was off, and why the other choices don't fit.</p></div>
+  <div class="qbar">
+    <select id="qFilter"><option value="all">All chapters</option><option value="48">Ch 48</option><option value="49">Ch 49</option><option value="52">Ch 52</option></select>
+    <button class="primary" id="qNew">New quiz (shuffle)</button>
+    <span class="score" id="qScore"></span>
+  </div>
+  <div id="qList"></div>
+</div>
+
+<div class="panel" id="tot">
+  <div class="chap-head"><h2>This or That</h2><p>Quick two-choice drills on the look-alike terms people mix up. Build a streak!</p></div>
+  <div class="qbar">
+    <select id="tFilter"><option value="all">All chapters</option><option value="48">Ch 48</option><option value="49">Ch 49</option><option value="52">Ch 52</option></select>
+    <button class="primary" id="tShuffle">Restart (new order)</button>
+    <span class="score" id="tStats"></span>
+  </div>
+  <div id="tBox"></div>
+</div>
+
+<div class="panel" id="exam">
+  <div class="chap-head"><h2>Exam Mode</h2><p>25 questions · 25 minutes · different questions each time.</p></div>
+  <div id="exStage"></div>
+</div>
+
+</main>
+<footer>Built from Dr. Mar's Chapter 48, 49 &amp; 52 student slides. Mnemonics, explanations, and all practice and exam questions are study aids written from the slides, not slide content.</footer>
+
+<script>
+// Tabs
+const tabs=document.querySelectorAll('#tabs button');
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(b.dataset.tab).classList.add('active');
+  document.documentElement.style.setProperty('--accent',b.dataset.color);
+  window.scrollTo({top:0});
+}));
+document.querySelectorAll('.reveal button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+// Flashcards
+const CARDS=[
+ [48,"Strain vs sprain","Strain = muscle or tendon. Sprain = ligament (joint may become unstable)."],
+ [48,"Dislocation","Bone ends move out of their normal joint position."],
+ [48,"Contusion","Blunt trauma damages small vessels and soft tissue; blood outside vessels = bruising."],
+ [48,"Hematoma","Localized collection of blood that increases swelling and pressure."],
+ [48,"Pathologic fracture","Bone weakened by disease breaks with less force than expected."],
+ [48,"Stress fracture","Repeated loading damages bone faster than it can repair. No single big event needed."],
+ [48,"Open vs closed fracture","Closed: skin intact. Open: wound connects to fracture (contamination route)."],
+ [48,"Comminuted / compression / greenstick","Several fragments / collapse under load / incomplete fracture."],
+ [48,"5 stages of bone healing","Hematoma → cellular proliferation → callus → ossification → remodeling."],
+ [48,"Fibroblasts","Repair cells that make collagen to strengthen tissue."],
+ [48,"Compartment syndrome: earliest signs","Increasing pain and pain on passive stretch. A pulse may still be present."],
+ [48,"Fat embolism syndrome","After long-bone or pelvic fracture: new SOB, low O₂, confusion, pinpoint skin spots."],
+ [48,"Hematogenous / contiguous spread","Through the blood / from nearby tissue."],
+ [48,"Sequestrum","Piece of dead, infected bone separated from living bone (chronic osteomyelitis)."],
+ [48,"Extrapulmonary / miliary TB","Outside the lungs / widely spread disease."],
+ [48,"Osteonecrosis","Loss of blood supply → bone cell death → weakening or collapse."],
+ [48,"Primary malignant bone tumors","Osteosarcoma (bone-forming), Ewing sarcoma (bone/soft tissue), chondrosarcoma (cartilage)."],
+ [48,"Cancers that metastasize to bone","Breast, lung, prostate, kidney, thyroid."],
+ [48,"Common sites of bone metastasis","Spine, pelvis, upper long bones, ribs."],
+ [49,"Epiphyseal growth plate","Cartilage near the end of a long bone where lengthening occurs; injury affects length or alignment."],
+ [49,"Genu varum vs valgum","Varum = bowlegs. Valgum = knock-knees."],
+ [49,"Syndactyly vs polydactyly","Joined digits vs extra digit."],
+ [49,"Contracture","Limited joint movement from shortened or tight tissues."],
+ [49,"Osteogenesis imperfecta","Abnormal type I collagen → fragile bones; fractures with little force."],
+ [49,"Serial casting","Changing casts over time to gradually correct clubfoot."],
+ [49,"Legg-Calvé-Perthes","Reduced blood supply damages the femoral head in a child."],
+ [49,"Osgood-Schlatter","Tendon pulling irritates the tibial tubercle below the knee."],
+ [49,"SCFE","Femoral head slips at the growth plate in adolescence; hip, groin, thigh, or knee pain; new limp."],
+ [49,"Postural vs structural scoliosis","Postural improves with position change; structural is fixed."],
+ [49,"Osteoclasts vs osteoblasts","Clasts remove bone (resorption); blasts build new bone."],
+ [49,"Osteopenia vs osteoporosis","Low bone mass vs low mass plus deteriorated structure (high fracture risk)."],
+ [49,"Osteoporosis findings","Wrist/hip fracture from minor fall; compression fractures → back pain and height loss."],
+ [49,"Antiresorptive vs anabolic meds","Slow bone removal vs support new bone formation."],
+ [49,"Osteomalacia vs rickets","Poor mineralization in adults (soft bone) vs in children (bent bones, growth plates)."],
+ [49,"Role of vitamin D","Helps the body absorb calcium for mineralization."],
+ [49,"Paget disease","Disorganized remodeling; bone enlarges but is weak, painful, fracture-prone."],
+ [49,"Post-exertional malaise","Symptoms worsen after physical or mental effort, often later (ME/CFS)."],
+ [49,"Pacing","Balancing activity and rest within personal limits."],
+ [52,"Epidermis vs dermis","Outer layer vs deeper layer with vessels, nerves, structures."],
+ [52,"Vitiligo vs melasma","Lost pigment (light patches) vs darker patches, often on the face."],
+ [52,"Macule, papule, plaque","Flat color change; small raised bump; broader raised area."],
+ [52,"Vesicle, bulla, pustule","Small blister; large blister; raised lesion with pus."],
+ [52,"Erythema / purpura / blanching","Redness from blood flow / bleeding into skin / color lightens with pressure."],
+ [52,"Tinea corporis, capitis, pedis","Fungal infection of body, scalp, feet."],
+ [52,"Impetigo vs ecthyma vs cellulitis","Superficial crusts; deeper ulcerative; deeper skin and tissue infection."],
+ [52,"Herpes zoster","Reactivated chickenpox virus; painful blisters along one nerve's skin area."],
+ [52,"Comedone","Plugged follicle (blackhead or whitehead)."],
+ [52,"Allergic contact dermatitis","Delayed, cell-mediated (type IV) response to an allergen."],
+ [52,"Lichenification","Thickened skin from repeated rubbing or scratching."],
+ [52,"Psoriasis","Immune activity speeds skin cell production → thick, scaly plaques."],
+ [52,"UVA vs UVB","A = aging and damage. B = burn and genetic damage."],
+ [52,"Burn depths","Superficial: epidermis. Partial: + part of dermis (blisters). Full: entire dermis (leathery, little sensation)."],
+ [52,"Adult rule of nines","Head 9, each arm 9, each leg 18, front trunk 18, back trunk 18, perineum 1."],
+ [52,"Why BP falls in large burns","Leaky vessels shift fluid from circulation into tissue."],
+ [52,"Pressure injury stages 1–4","1 nonblanching intact; 2 exposed dermis; 3 full thickness/fat; 4 muscle/bone."],
+ [52,"Deep tissue pressure injury","Persistent dark red, maroon, or purple change."],
+ [52,"ABCDE","Asymmetry, Border, Color, Diameter, Evolving."],
+ [52,"Acral lentiginous melanoma","Palms, soles, nail areas."],
+];
+let fcDeck=[],fcI=0;
+const fc=document.getElementById('fc');
+function fcLoad(sh){const f=document.getElementById('fcFilter').value;fcDeck=CARDS.filter(c=>f==='all'||String(c[0])===f);if(sh)fcDeck=shuffle(fcDeck);fcI=0;fcShow();}
+function fcShow(){fc.classList.remove('flip');const c=fcDeck[fcI];document.getElementById('fcFront').innerHTML=`<div><div style="font-size:.75rem;color:#5d6675;font-weight:700">CH ${c[0]}</div>${c[1]}</div>`;document.getElementById('fcBack').textContent=c[2];document.getElementById('fcCount').textContent=`${fcI+1} / ${fcDeck.length}`;}
+fc.addEventListener('click',()=>fc.classList.toggle('flip'));
+document.getElementById('fcNext').onclick=()=>{fcI=(fcI+1)%fcDeck.length;fcShow();};
+document.getElementById('fcPrev').onclick=()=>{fcI=(fcI-1+fcDeck.length)%fcDeck.length;fcShow();};
+document.getElementById('fcShuffle').onclick=()=>fcLoad(true);
+document.getElementById('fcFilter').onchange=()=>fcLoad(false);
+fcLoad(false);
+
+// ---------- Storage (safe) ----------
+const MEM={};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return k in MEM?MEM[k]:d;}},
+          set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){MEM[k]=v;}}};
+
+// ---------- QUESTION BANK: multiple choice ----------
+// o: [answer text, why it's wrong (plain words)], a: index of right answer, e: plain-language explanation
+const MCQ=[
+// ===== Chapter 48 =====
+{c:48,q:"A patient twists an ankle and has a sprain. Which structure is injured?",
+ o:[["Muscle","An injured muscle (or tendon) is called a strain, not a sprain."],["Ligament",""],["Joint cartilage","Cartilage is the smooth cushion on the ends of bones. A sprain does not describe cartilage damage."],["Bone marrow","Marrow is the soft tissue inside bones. Twisting an ankle does not reach it."]],a:1,
+ e:"Think of a ligament as a strong strap that ties one bone to another at a joint. When you roll your ankle, those straps get overstretched or torn. That is a sprain. Because the strap is loose now, the ankle can feel wobbly. Memory trick: spr-A-in = lig-A-ment."},
+{c:48,q:"A patient has a broken thigh bone (femur). Which NEW finding is most concerning?",
+ o:[["Bruising near the fracture","Bruising is expected after a break, because blood leaks into nearby tissue."],["New shortness of breath and confusion",""],["Mild pain that is getting better with care","Pain getting better is a good sign, not a warning sign."],["Swelling that has not changed","Nothing new is happening, so it is not the top concern."]],a:1,
+ e:"Big bones like the femur are full of fatty marrow. When the bone breaks, tiny blobs of fat can slip into the blood and travel to the lungs, where they block oxygen from getting in. Less oxygen makes breathing hard, and a brain short on oxygen gets confused. This is fat embolism syndrome, and it is an emergency."},
+{c:48,q:"A patient with a broken shin bone has pain that keeps getting worse, tight swelling, and more pain when the nurse moves the toes. The foot pulse is present. What should the nurse do?",
+ o:[["Reassure the patient because the pulse is present","A pulse does NOT rule this out. The tiny vessels close before the big artery does."],["Raise the leg and check again in 4 hours","Waiting lets muscle and nerve die. This needs action now."],["Reassess right away and report urgently for compartment syndrome",""],["Have the patient exercise the toes","Movement makes the pain worse and does nothing about the pressure."]],a:2,
+ e:"Leg muscles sit inside tight wrappers of tissue, like sausage inside its casing. If swelling builds up in there, it has nowhere to go, so pressure rises and squeezes the tiny blood vessels shut. The muscle starves for oxygen. The big artery (the pulse you feel) is the LAST thing to close, so the pulse can still be there while damage is happening. Pain that keeps climbing, especially when the muscle is stretched, is the early warning."},
+{c:48,q:"A runner gets a fracture from running every day, with no fall. What type of fracture is this?",
+ o:[["Traumatic","Traumatic means one big sudden force, like a car crash or a fall."],["Stress",""],["Pathologic","Pathologic means the bone was already weakened by a disease, like cancer."],["Greenstick","Greenstick describes the shape of a break (not all the way through), not what caused it."]],a:1,
+ e:"Bone is always fixing itself. If you put load on it over and over, faster than it can fix the tiny damage, the small cracks add up into a real break. That is a stress fracture. No big accident is needed."},
+{c:48,q:"A break that does NOT go all the way through the bone is called:",
+ o:[["Comminuted","Comminuted means the bone broke into several pieces."],["Compression","Compression means the bone got squashed and collapsed, like stepping on a can."],["Greenstick",""],["Open","Open means the skin is broken over the fracture."]],a:2,
+ e:"Picture bending a young, green twig. It cracks on one side but does not snap in two. A greenstick fracture is a bone that cracked but did not break completely through."},
+{c:48,q:"Which bone-healing stage comes right after callus formation?",
+ o:[["Hematoma formation","This is step 1, the very first thing that happens."],["Cellular proliferation","This is step 2, before the callus forms."],["Ossification",""],["Remodeling","This is the last step (step 5), after ossification."]],a:2,
+ e:"Bone heals in 5 steps: (1) a blood clot forms at the break (hematoma), (2) repair cells move in and multiply, (3) a soft bridge forms between the pieces (callus), (4) that soft bridge hardens into real bone (ossification), (5) the body slowly reshapes it (remodeling). Trick: Healing Can Come Only Right."},
+{c:48,q:"In a long-lasting bone infection, a piece of dead bone breaks away from healthy bone. This is called a:",
+ o:[["Callus","A callus is the healing bridge in a fracture, not dead bone."],["Sequestrum",""],["Hematoma","A hematoma is a pool of blood."],["Contusion","A contusion is a bruise."]],a:1,
+ e:"In chronic osteomyelitis (a bone infection that won't go away), some bone dies and separates from the living bone. That dead piece is a sequestrum. It has no blood supply, so antibiotics and immune cells can't reach it well, and the infection keeps coming back."},
+{c:48,q:"An infected wound on the foot spreads into the bone right next to it. How did the infection reach the bone?",
+ o:[["Hematogenous spread","Hematogenous means through the blood (hema = blood)."],["Contiguous spread",""],["Miliary spread","Miliary describes TB that is widely spread through the body."],["Direct introduction","Direct means germs were put straight in by an open injury or surgery."]],a:1,
+ e:"Contiguous means touching or next door. The infection simply walked over from the infected tissue into the bone beside it."},
+{c:48,q:"What is the main problem in osteonecrosis?",
+ o:[["Infection","Bone infection is osteomyelitis."],["Loss of blood supply",""],["Abnormal collagen","That is osteogenesis imperfecta."],["Bone not hardening","That is osteomalacia or rickets."]],a:1,
+ e:"Break the word down: osteo = bone, necrosis = death. Bone is living tissue that needs blood to bring oxygen. Cut off the blood supply and the bone cells die, so the bone can weaken and even collapse."},
+{c:48,q:"Which cancer was NOT on the list of cancers that commonly spread to bone?",
+ o:[["Breast","This one IS on the list."],["Prostate","This one IS on the list."],["Thyroid","This one IS on the list."],["Pancreas",""]],a:3,
+ e:"The cancers that most often travel to bone are breast, lung, prostate, kidney, and thyroid. Trick: Big Lions Prowl Kenyan Terrain. Pancreas is not on that list."},
+{c:48,q:"Which bone tumor comes from cartilage-making cells?",
+ o:[["Osteosarcoma","Osteo = bone. This cancer makes abnormal bone tissue."],["Ewing sarcoma","Ewing sarcoma is an aggressive tumor of bone or soft tissue."],["Chondrosarcoma",""],["Osteoma","An osteoma is benign (not cancer)."]],a:2,
+ e:"Chondro means cartilage, and sarcoma means cancer of supporting tissue. So chondrosarcoma = cancer of the cells that make cartilage."},
+{c:48,q:"What can slow down fracture healing?",
+ o:[["Too much movement at the break",""],["Keeping the bone still in a cast","Keeping it still HELPS healing."],["Good nutrition","Good nutrition HELPS healing."],["Good blood flow","Good blood flow HELPS healing."]],a:0,
+ e:"A healing bone is like glue setting. If you keep wiggling the pieces, the glue never sets. That is why breaks are held still with casts, splints, or hardware. Poor blood flow, poor nutrition, illness, age, and some medicines can also slow healing."},
+{c:48,q:"Why is an open fracture riskier than a closed one?",
+ o:[["The wound gives germs a path into the bone",""],["It always has more pieces","Open/closed is about the skin, not the number of pieces."],["It heals faster","It does not heal faster."],["It never needs to be lined up","Any fracture may need to be lined up (reduced)."]],a:0,
+ e:"In an open fracture the skin is broken over the break, so germs from outside can get straight to the bone. That raises the risk of bone infection. In a closed fracture the skin is intact and acts like a shield."},
+{c:48,q:"After a fracture, which new finding suggests a nerve problem?",
+ o:[["New numbness and tingling",""],["Warm, pink toes","Warm and pink means good blood flow."],["Nail beds turn pink quickly after pressing","A quick color return means good circulation."],["Pain that is improving","Improving pain is a good sign."]],a:0,
+ e:"Nerves carry feeling and movement. If swelling or a bone piece presses on a nerve, the first signs are new numbness, tingling, or weakness. Nurses compare each check with the one before, because a NEW change matters most."},
+{c:48,q:"Where does cancer most often spread in the skeleton?",
+ o:[["Spine, pelvis, ribs, and upper long bones",""],["Fingers and toes","These are not common sites."],["Kneecaps","Not a common site."],["Ankle bones","Not a common site."]],a:0,
+ e:"Cancer that spreads to bone usually lands in the spine, pelvis, ribs, and the upper ends of long bones (like the top of the thigh bone and upper arm). These bones have lots of blood flow and marrow, which makes them easy targets."},
+{c:48,q:"During soft-tissue healing, fibroblasts make:",
+ o:[["Collagen",""],["Sebum","Sebum is skin oil, made by skin glands."],["Melanin","Melanin is skin pigment."],["Bone marrow","Marrow is not made by fibroblasts."]],a:0,
+ e:"Fibroblasts are repair cells. They make collagen, a strong protein that works like rope fibers to rebuild and strengthen the injured tissue. Scar tissue made this way may be less flexible than the original."},
+{c:48,q:"Tuberculosis in the bones is called extrapulmonary. What does extrapulmonary mean?",
+ o:[["Outside the lungs",""],["Spread all over the body","That is miliary."],["Inside the lungs only","Pulmonary means lungs; extra means outside."],["Caused by a virus","TB is caused by a bacterium."]],a:0,
+ e:"Pulmonary means lungs, and extra means outside. TB usually lives in the lungs, but it can also infect bones and joints (especially the spine), which can slowly destroy them."},
+// ===== Chapter 49 =====
+{c:49,q:"A 14-year-old has knee pain and a new limp but did not hurt the knee. Which joint should the nurse also think about?",
+ o:[["Ankle","The ankle is not the hidden source here."],["Hip",""],["Elbow","The elbow cannot cause a limp."],["Wrist","The wrist cannot cause a limp."]],a:1,
+ e:"Hip problems can be felt as knee pain because they share nerves (this is called referred pain). In teens going through a growth spurt, the ball at the top of the thigh bone can slip at the growth plate (slipped capital femoral epiphysis). A new limp needs a prompt check."},
+{c:49,q:"Osteogenesis imperfecta (brittle bone disease) is caused by abnormal:",
+ o:[["Vitamin D","Low vitamin D causes rickets or osteomalacia."],["Type I collagen",""],["Estrogen","Low estrogen is a risk for osteoporosis."],["Blood supply","Poor blood supply causes osteonecrosis."]],a:1,
+ e:"Collagen is the protein framework of bone, like the steel rods inside concrete. If the collagen is faulty, the bone is fragile and can break with very little force."},
+{c:49,q:"A teen athlete has pain at the bump just below the knee from repeated tendon pulling. This is:",
+ o:[["Legg-Calve-Perthes disease","Perthes affects the hip (femoral head), not the knee."],["Osgood-Schlatter disease",""],["Slipped capital femoral epiphysis","SCFE is a hip growth-plate slip."],["Clubfoot","Clubfoot is a foot position present at birth."]],a:1,
+ e:"The big thigh muscle pulls on a tendon that attaches to the bump on the upper shin (tibial tubercle). In growing kids who run and jump a lot, that repeated tugging irritates the spot and makes it sore."},
+{c:49,q:"In a child, reduced blood supply damages the ball at the top of the thigh bone. This is:",
+ o:[["Legg-Calve-Perthes disease",""],["Osgood-Schlatter disease","Osgood-Schlatter is at the knee from tendon pulling."],["Rickets","Rickets is poor bone hardening."],["Developmental hip dysplasia","Dysplasia means the hip socket formed abnormally."]],a:0,
+ e:"Perthes is basically osteonecrosis (bone death from lost blood flow) of the femoral head in a child. The bone weakens because it is not getting oxygen."},
+{c:49,q:"Genu valgum means:",
+ o:[["Bowlegs","Bowlegs is genu varum."],["Knock-knees",""],["Flat feet","Flat feet means a reduced arch."],["Feet pointing inward","That is toeing-in."]],a:1,
+ e:"Genu means knee. Valgum = knock-knees (the knees touch, the feet stay apart). Trick: valGum, knees Glued together. Varum = bowlegs."},
+{c:49,q:"Which cells break down (remove) old bone?",
+ o:[["Osteoblasts","Osteoblasts BUILD bone."],["Osteoclasts",""],["Fibroblasts","Fibroblasts make collagen to repair soft tissue."],["Melanocytes","Melanocytes make skin pigment."]],a:1,
+ e:"Bone is constantly being torn down and rebuilt. Osteoclasts remove old bone (called resorption), and osteoblasts build new bone. Trick: Clasts Carve, Blasts Build. Healthy bone keeps the two in balance."},
+{c:49,q:"A 72-year-old breaks a wrist after a small fall and has gotten shorter over the years. What is the likely problem?",
+ o:[["Osteomalacia","Osteomalacia is soft bone from poor mineralization."],["Osteoporosis",""],["Paget disease","Paget disease is disorganized, enlarged bone."],["Osteomyelitis","Osteomyelitis is a bone infection."]],a:1,
+ e:"In osteoporosis there is less bone and the inside structure gets thin and holey, like a sponge with bigger holes. A small fall that healthy bone would survive can now cause a break. Getting shorter comes from little compression fractures in the spine."},
+{c:49,q:"How do antiresorptive medicines help osteoporosis?",
+ o:[["They build new bone","Anabolic medicines build new bone."],["They slow down bone removal",""],["They are a type of vitamin D","They are not vitamin D."],["They raise estrogen","That is not how they work."]],a:1,
+ e:"Resorption means bone removal. Anti-resorptive = against removal. They slow the cells that tear bone down, so less bone is lost. Anabolic medicines do the opposite job: they help build new bone."},
+{c:49,q:"A child has bowed legs and bones that are not hardening properly. Which condition fits best?",
+ o:[["Osteoporosis","Osteoporosis is too little bone, mostly in older adults."],["Rickets",""],["Osteogenesis imperfecta","OI is faulty collagen, not poor mineral."],["Scoliosis","Scoliosis is a sideways spine curve."]],a:1,
+ e:"Bone gets hard by adding minerals (calcium and phosphate). Vitamin D helps the body absorb calcium. Without enough, a child's growing bones stay soft and bend under body weight, causing bowed legs. In children this is rickets."},
+{c:49,q:"How is osteomalacia different from osteoporosis?",
+ o:[["Osteomalacia means too little bone","That describes osteoporosis."],["Osteomalacia means bone that does not harden normally",""],["They are the same disease","They are different problems."],["Osteomalacia only happens in children","In children it is called rickets; osteomalacia is the adult version."]],a:1,
+ e:"Osteomalacia: the bone amount may be okay, but it does not harden because minerals are missing, so it is soft (malacia = softening). Osteoporosis: the bone hardens fine, but there is simply less of it and the structure is thin."},
+{c:49,q:"Paget disease is best described as:",
+ o:[["Faulty collagen","That is osteogenesis imperfecta."],["Disorganized bone rebuilding",""],["Bone that does not harden","That is osteomalacia or rickets."],["Bone infection","That is osteomyelitis."]],a:1,
+ e:"In Paget disease, the body tears down and rebuilds bone too fast and in a messy way. The new bone may be bigger, but it is badly built, so it is weak, painful, and breaks more easily. Bigger does not mean stronger."},
+{c:49,q:"A patient with chronic fatigue syndrome goes grocery shopping and feels much worse the NEXT day. This is:",
+ o:[["Activity intolerance","Activity intolerance is trouble finishing an activity while doing it."],["Short-term fatigue","Short-term fatigue gets better with rest."],["Post-exertional malaise",""],["Contracture","A contracture is a stiff joint."]],a:2,
+ e:"Post-exertional malaise means symptoms get worse after physical or mental effort, and the crash often shows up later, like the next day. It is a key feature of ME/CFS. The nurse should ask what they did and how long the crash lasted."},
+{c:49,q:"Why does the body need vitamin D for strong bones?",
+ o:[["It helps absorb calcium",""],["It builds collagen","Collagen is a protein; vitamin D does not build it."],["It removes old bone","Osteoclasts remove old bone."],["It increases blood supply","That is not its role here."]],a:0,
+ e:"Calcium is a main mineral that makes bone hard. Vitamin D helps your gut absorb calcium from food. Low vitamin D means less calcium gets in, so bones do not harden well."},
+{c:49,q:"Which type of scoliosis does NOT go away when the person bends or changes position?",
+ o:[["Postural","Postural scoliosis improves when the person changes position."],["Structural",""],["Idiopathic","Idiopathic describes the cause (unknown), not whether the curve is fixed."],["Neuromuscular","Neuromuscular describes a cause (nerve or muscle disease)."]],a:1,
+ e:"Structural scoliosis is a fixed curve built into the spine. Postural scoliosis is more like poor posture: it straightens when the person bends or moves."},
+{c:49,q:"Why does an injury to a child's growth plate matter?",
+ o:[["It can affect the bone's future length or alignment",""],["It always causes infection","Infection is not automatic."],["It stops all bone healing","It does not stop healing everywhere."],["It only causes bruising","The concern is growth, not just bruising."]],a:0,
+ e:"The growth plate is the cartilage area near the end of a long bone where the bone gets longer. Damage there can make that bone grow shorter or crooked compared with the other side."},
+{c:49,q:"How is clubfoot usually corrected?",
+ o:[["Serial casting",""],["Bone density scan","That measures bone strength; it is not a treatment."],["Antibiotics","Clubfoot is not an infection."],["Pacing","Pacing is for fatigue."]],a:0,
+ e:"Serial casting means putting on a cast, then changing it to a new one every so often, each time nudging the foot a little closer to the normal position."},
+{c:49,q:"What test estimates bone mineral density for osteoporosis?",
+ o:[["Bone density scan",""],["Blood pressure check","Not related to bone strength."],["Skin biopsy","Not related to bone."],["Tuberculosis test","Not related to bone strength."]],a:0,
+ e:"A bone density scan estimates how much mineral is packed into the bone. Lower density = weaker bone. The nurse also looks at past fractures and risk factors."},
+{c:49,q:"What does pacing mean for a patient with fatigue?",
+ o:[["Balancing activity and rest within personal limits",""],["Pushing harder every day","Pushing past limits can trigger a crash."],["Staying in bed all day","Total rest is not the goal."],["Walking back and forth","Not the meaning here."]],a:0,
+ e:"Pacing is like budgeting energy. The patient spreads activity out and builds in rest so they stay inside their limits and avoid the crash afterward."},
+{c:49,q:"Why do people with osteoporosis lose height?",
+ o:[["Small compression fractures in the spine",""],["Their legs bend","Bending legs is a rickets finding."],["Muscle growth","Not the cause."],["Infection in the spine","Not the cause in osteoporosis."]],a:0,
+ e:"The spine bones (vertebrae) are weak, so they slowly squash down under body weight. These compression fractures make the spine shorter and can cause back pain."},
+// ===== Chapter 52 =====
+{c:52,q:"A small blister filled with clear fluid is called a:",
+ o:[["Bulla","A bulla is a LARGER fluid blister."],["Pustule","A pustule contains pus."],["Vesicle",""],["Papule","A papule is a small solid raised bump."]],a:2,
+ e:"Vesicle = small fluid blister (think of the small blisters of chickenpox). Bulla = big fluid blister. Pustule = filled with pus (like a pimple)."},
+{c:52,q:"Shingles (herpes zoster) is caused by:",
+ o:[["The chickenpox virus waking up again",""],["The wart virus (HPV)","HPV causes warts."],["A fungus","Fungi cause tinea (ringworm)."],["Mites","Mites cause scabies."]],a:0,
+ e:"After chickenpox, the virus hides quietly in a nerve for years. Later it can wake up and travel down that one nerve, causing a painful blistery rash in a stripe on one side of the body."},
+{c:52,q:"An itchy rash appears where a metal watch touches the skin. This allergic reaction is which hypersensitivity type?",
+ o:[["Type I","Type I is the fast allergy type (like hives or anaphylaxis)."],["Type II","Not the type for contact dermatitis."],["Type III","Not the type for contact dermatitis."],["Type IV",""]],a:3,
+ e:"Allergic contact dermatitis is a delayed reaction. Immune cells (not antibodies) remember the substance and attack the skin a day or two after contact. That slow, cell-driven reaction is type IV."},
+{c:52,q:"Skin that becomes thick and leathery from repeated scratching is called:",
+ o:[["Lichenification",""],["Lichen planus","Lichen planus is itchy, flat-topped bumps."],["Psoriasis","Psoriasis is thick, scaly plaques from fast skin-cell production."],["Purpura","Purpura is bleeding into the skin."]],a:0,
+ e:"Skin protects itself from constant rubbing by thickening, the same way your hands get calluses. Lichenification is common in long-term eczema."},
+{c:52,q:"Which type of ultraviolet light is the main cause of sunburn?",
+ o:[["UVA","UVA mainly causes aging and long-term damage."],["UVB",""],["Visible light","Visible light is not the sunburn cause."],["Infrared","Infrared is heat, not the sunburn cause."]],a:1,
+ e:"Trick: UVB = Burn, UVA = Aging. UVB also damages the skin's DNA directly, which raises cancer risk. Broad-spectrum sunscreen blocks both."},
+{c:52,q:"A burn damages the outer layer and part of the deeper layer, and blisters form. What depth is it?",
+ o:[["Superficial","Superficial burns hurt only the outer layer, with no blisters."],["Partial thickness",""],["Full thickness","Full thickness destroys the entire deeper layer and looks dry or leathery."],["Deep tissue injury","That is a pressure-injury term."]],a:1,
+ e:"Skin has 2 main layers: epidermis (outer) and dermis (inner). Partial thickness = the outer layer plus part of the inner layer. Blisters are the giveaway."},
+{c:52,q:"Using the adult rule of nines, how much body surface is one whole leg?",
+ o:[["9%","9% is one arm or the head and neck."],["18%",""],["27%","27% is not one leg."],["36%","36% is both legs together."]],a:1,
+ e:"The body is split into sections worth 9 or multiples of 9: head 9, each arm 9, each leg 18, front of trunk 18, back of trunk 18, plus 1 for the groin area = 100%."},
+{c:52,q:"An adult with large burns becomes dizzy, and their blood pressure drops. Why?",
+ o:[["Fluid leaks out of the blood vessels into the tissue",""],["They have too much fluid in their blood","It is the opposite: too little."],["The burn is infected","Infection is a risk but not the reason here."],["The pain is too strong","Pain alone does not explain the drop."]],a:0,
+ e:"Burns cause big inflammation, which makes small blood vessels leaky. Fluid leaves the bloodstream and goes into the tissue (that is the swelling). With less fluid in the blood vessels, blood pressure drops and the person gets dizzy."},
+{c:52,q:"What is the FIRST priority for a burn patient?",
+ o:[["Measure how deep the burn is","Important, but it comes after safety and ABCs."],["Stop the burning safely, then check airway, breathing, circulation",""],["Put dressings on the wound","Wound care comes later."],["Calculate the rule of nines","Extent is checked after ABCs."]],a:1,
+ e:"Life first, wound second. Stop whatever is burning, then make sure the person can breathe and has circulation (ABCs). Only then look at depth, size, and location."},
+{c:52,q:"Skin that is still intact but has a color change that does NOT fade when pressed is which pressure injury stage?",
+ o:[["Stage 1",""],["Stage 2","Stage 2 has partial skin loss with exposed dermis."],["Stage 3","Stage 3 has full skin loss, and fat may show."],["Unstageable","Unstageable means you cannot see the depth."]],a:0,
+ e:"Normally if you press red skin, it turns pale for a second (blanching) because blood gets pushed out and comes back. If it stays colored, the tissue underneath is already damaged. Intact skin + nonblanching = Stage 1."},
+{c:52,q:"A pressure injury covered by tissue so you cannot see how deep it is, is called:",
+ o:[["Stage 4","Stage 4 shows muscle or bone, so you CAN see the depth."],["Deep tissue pressure injury","Deep tissue injury shows as a dark red, maroon, or purple area."],["Unstageable",""],["Stage 3","Stage 3 shows fat, so you can see the depth."]],a:2,
+ e:"You stage a pressure injury by how deep it goes. If the bottom is hidden, you cannot stage it, so it is called unstageable."},
+{c:52,q:"Which letter of ABCDE is about a mole CHANGING over time?",
+ o:[["A - Asymmetry","Asymmetry means the two halves do not match."],["B - Border","Border means ragged or irregular edges."],["D - Diameter","Diameter is about size."],["E - Evolving",""]],a:3,
+ e:"Evolving means the mole is changing in size, shape, color, or symptoms (like itching or bleeding). A changing mole is one of the biggest warning signs of melanoma."},
+{c:52,q:"Melanoma on the palms, soles of the feet, or around the nails is called:",
+ o:[["Nodular","Nodular melanoma is a raised bump type."],["Lentigo maligna","Lentigo maligna is another named pattern, not this one."],["Acral lentiginous",""],["Superficial spreading","This spreads along the surface, not specifically on palms or soles."]],a:2,
+ e:"Acral means hands and feet. This type hides in places people do not look, so nurses must check palms, soles, and nails too."},
+{c:52,q:"Which skin cancer starts in the pigment cells (melanocytes)?",
+ o:[["Basal cell carcinoma","Basal cell usually grows locally and damages nearby tissue."],["Squamous cell carcinoma","Squamous cell starts in epidermal (outer skin) cells."],["Melanoma",""],["Vitiligo","Vitiligo is pigment loss, not cancer."]],a:2,
+ e:"Melanocytes make melanin (skin color). Melanoma is cancer of those cells. It can spread beyond the skin, so catching it early matters a lot."},
+{c:52,q:"After starting a new pill, which finding needs URGENT evaluation?",
+ o:[["Mild itching in one spot","Mild and local is less urgent."],["Fever, mouth sores, blisters, and peeling skin",""],["Dry skin","Not urgent."],["A single small bump","Not urgent."]],a:1,
+ e:"These signs point to a severe drug reaction that can strip away the skin barrier, a bit like a bad burn. The skin can no longer protect against infection and fluid loss, so it is an emergency."},
+{c:52,q:"Spreading redness or color change, warmth, swelling, and tenderness in deeper skin suggests:",
+ o:[["Cellulitis",""],["Impetigo","Impetigo is superficial sores or crusts."],["Vitiligo","Vitiligo is loss of pigment."],["Acne","Acne is plugged hair follicles."]],a:0,
+ e:"Cellulitis is a bacterial infection of the deeper skin and tissue under it. The classic signs are warmth, swelling, tenderness, and a color change that spreads."},
+{c:52,q:"Tinea pedis is a fungal infection of the:",
+ o:[["Feet",""],["Scalp","Scalp is tinea capitis."],["Body","Body is tinea corporis."],["Nails only","Nails can be involved, but pedis means feet."]],a:0,
+ e:"Pedis = foot (think pedal or pedestrian). Capitis = head/scalp (think cap). Corporis = body (think corpse/corporal). Tinea pedis is athlete's foot."},
+{c:52,q:"What happens in psoriasis?",
+ o:[["Immune activity speeds up skin cell production",""],["Mites burrow into the skin","That is scabies."],["A virus causes blisters","That would be herpes."],["Pigment is lost","That is vitiligo."]],a:0,
+ e:"Skin normally replaces itself slowly. In psoriasis the immune system pushes it into overdrive, so skin cells pile up faster than they can shed, forming thick, scaly patches (plaques)."},
+{c:52,q:"A patient who cannot turn themselves has a heel that stays discolored and feels warmer than the other heel. What is the concern?",
+ o:[["Pressure injury",""],["Sunburn","No sun exposure is described."],["Fungal infection","No scaling or itching described."],["Normal finding","Persistent change is not normal."]],a:0,
+ e:"Constant pressure squeezes blood vessels, so tissue does not get oxygen. The skin can look intact while deeper tissue is being damaged. The nurse should assess the heel and get pressure off it."},
+{c:52,q:"Why might a full-thickness burn hurt LESS than a partial-thickness burn?",
+ o:[["The nerves in the skin are destroyed",""],["It is a smaller burn","Size is not the reason."],["It heals faster","It does not heal faster."],["It is less serious","It is MORE serious."]],a:0,
+ e:"Full-thickness burns destroy the whole dermis, where the pain nerves live. No nerves = little feeling. So less pain can actually mean a deeper, worse burn."},
+{c:52,q:"Using the rule of nines, head/neck + both arms = ?",
+ o:[["18%","That is only two of the three areas."],["27%",""],["36%","That is too high."],["9%","That is only one area."]],a:1,
+ e:"Head and neck = 9, each arm = 9. So 9 + 9 + 9 = 27%."}
+];
+
+// ---------- QUESTION BANK: This or That ----------
+// q: the clue, o: [option A, option B], a: right index, e: explanation, n: why the other one is wrong
+const TOT=[
+{c:48,q:"A torn hamstring tendon",o:["Strain","Sprain"],a:0,e:"Strain = muscle or tendon. Trick: sTrain has a T, like Tendon.",n:"A sprain is a ligament (bone-to-bone strap) injury."},
+{c:48,q:"An overstretched ligament in the knee",o:["Strain","Sprain"],a:1,e:"Sprain = ligament. Trick: sprAin, ligAment.",n:"A strain is a muscle or tendon injury."},
+{c:48,q:"A bone weakened by cancer breaks during a small movement",o:["Pathologic fracture","Stress fracture"],a:0,e:"Pathologic means the bone was already sick, so it broke with less force than expected.",n:"A stress fracture comes from repeated loading on healthy bone."},
+{c:48,q:"Running long distances every day leads to a fracture",o:["Pathologic fracture","Stress fracture"],a:1,e:"Repeated loading caused damage faster than the bone could repair it.",n:"Pathologic fractures happen in bone already weakened by disease."},
+{c:48,q:"Germs damage the bone",o:["Osteomyelitis","Osteonecrosis"],a:0,e:"Osteomyelitis = bone infection. Ask how the germs got in.",n:"Osteonecrosis is bone death from lost blood supply, not infection."},
+{c:48,q:"A blocked blood vessel causes bone cells to die",o:["Osteomyelitis","Osteonecrosis"],a:1,e:"Necrosis = death. No blood = no oxygen = dead bone.",n:"Osteomyelitis is caused by infection."},
+{c:48,q:"A benign (non-cancer) bone tumor",o:["Osteochondroma","Osteosarcoma"],a:0,e:"Osteochondroma is benign and usually stays in one place.",n:"Sarcoma = cancer. Osteosarcoma is malignant."},
+{c:48,q:"Skin is broken over the fracture",o:["Open fracture","Closed fracture"],a:0,e:"Open = there is a wound that connects to the break, so germs can get in.",n:"Closed means the skin is intact."},
+{c:48,q:"Bone is shattered into several pieces",o:["Comminuted","Greenstick"],a:0,e:"Comminuted = many fragments.",n:"Greenstick is a crack that does not go all the way through."},
+{c:49,q:"Builds new bone",o:["Osteoblast","Osteoclast"],a:0,e:"Blasts Build.",n:"Osteoclasts remove (carve away) bone."},
+{c:49,q:"Removes old bone",o:["Osteoblast","Osteoclast"],a:1,e:"Clasts Carve. Removing bone is called resorption.",n:"Osteoblasts build bone."},
+{c:49,q:"Bowlegs",o:["Genu varum","Genu valgum"],a:0,e:"Varum = bowlegs (legs curve out like an O).",n:"Valgum = knock-knees."},
+{c:49,q:"An extra finger",o:["Polydactyly","Syndactyly"],a:0,e:"Poly = many (extra digits).",n:"Syndactyly = fingers or toes joined together (syn = together)."},
+{c:49,q:"Less bone AND the inside structure is breaking down",o:["Osteopenia","Osteoporosis"],a:1,e:"Osteoporosis = low bone mass plus damaged structure, so fractures happen easily.",n:"Osteopenia is just low bone mass."},
+{c:49,q:"An adult has soft bones because they do not harden",o:["Osteomalacia","Rickets"],a:0,e:"Osteomalacia is the adult version of poor mineralization.",n:"Rickets is the same problem in children."},
+{c:49,q:"A sideways spine curve that straightens when the person bends",o:["Postural scoliosis","Structural scoliosis"],a:0,e:"Postural = changes with position.",n:"Structural scoliosis is fixed and does not straighten."},
+{c:49,q:"A child's femoral head loses its blood supply",o:["Legg-Calve-Perthes","Slipped capital femoral epiphysis"],a:0,e:"Perthes = blood supply problem in the hip ball.",n:"SCFE is the hip ball slipping at the growth plate in teens."},
+{c:49,q:"A teen's femoral head slips at the growth plate",o:["Legg-Calve-Perthes","Slipped capital femoral epiphysis"],a:1,e:"Slipped = it shifts. Often during a growth spurt; can cause knee pain and a limp.",n:"Perthes is a blood supply problem, not a slip."},
+{c:49,q:"Tiredness after the flu that improves with rest",o:["Short-term fatigue","Persistent fatigue"],a:0,e:"Short-term fatigue follows effort or illness and gets better with recovery.",n:"Persistent fatigue keeps going and needs assessment."},
+{c:49,q:"Symptoms get much worse the day after effort",o:["Post-exertional malaise","Activity intolerance"],a:0,e:"Post-exertional malaise = delayed crash after effort (ME/CFS).",n:"Activity intolerance is trouble completing the activity itself."},
+{c:52,q:"Ages the skin over time",o:["UVA","UVB"],a:0,e:"UVA = Aging.",n:"UVB = Burn."},
+{c:52,q:"A large fluid-filled blister",o:["Bulla","Vesicle"],a:0,e:"Bulla = big blister.",n:"A vesicle is a small blister."},
+{c:52,q:"A flat spot of color change",o:["Macule","Papule"],a:0,e:"Macule = flat.",n:"A papule is a small raised bump."},
+{c:52,q:"Harsh cleaning products directly damage the hands",o:["Irritant contact dermatitis","Allergic contact dermatitis"],a:0,e:"Irritant = the substance itself damages skin. No allergy needed.",n:"Allergic contact dermatitis is a delayed immune reaction."},
+{c:52,q:"A delayed immune reaction to a nickel watch",o:["Irritant contact dermatitis","Allergic contact dermatitis"],a:1,e:"Allergic = the immune system reacts to an allergen (type IV, delayed).",n:"Irritant dermatitis is direct damage, not an immune reaction."},
+{c:52,q:"Crusty sores on the surface of the skin",o:["Impetigo","Cellulitis"],a:0,e:"Impetigo is a superficial bacterial infection with sores or crusts.",n:"Cellulitis is deeper: warmth, swelling, spreading color."},
+{c:52,q:"Blisters; outer layer and part of the inner layer injured",o:["Partial-thickness burn","Full-thickness burn"],a:0,e:"Partial thickness = epidermis plus part of the dermis; blisters are common.",n:"Full thickness destroys the whole dermis and looks leathery."},
+{c:52,q:"Dry, leathery burn with very little feeling",o:["Partial-thickness burn","Full-thickness burn"],a:1,e:"Full thickness destroys the nerves, so there is little sensation.",n:"Partial thickness usually still hurts and blisters."},
+{c:52,q:"Fat is visible in a pressure injury",o:["Stage 3","Stage 4"],a:0,e:"Stage 3 = full skin loss down to fat.",n:"Stage 4 goes deeper: muscle or bone."},
+{c:52,q:"Bone can be seen in a pressure injury",o:["Stage 3","Stage 4"],a:1,e:"Stage 4 = muscle or bone exposed or palpable.",n:"Stage 3 only reaches fat."},
+{c:52,q:"Usually grows locally and damages nearby tissue",o:["Basal cell carcinoma","Melanoma"],a:0,e:"Basal cell tends to stay local.",n:"Melanoma can spread beyond the skin."},
+{c:52,q:"Cancer of the pigment-making cells",o:["Melanoma","Squamous cell carcinoma"],a:0,e:"Melanocytes make melanin; their cancer is melanoma.",n:"Squamous cell comes from epidermal cells."},
+{c:52,q:"Tinea capitis",o:["Scalp","Feet"],a:0,e:"Capitis = head (think cap).",n:"Feet is tinea pedis."},
+{c:52,q:"Redness that fades when you press on it",o:["Blanching","Nonblanching"],a:0,e:"Blanching = color lightens with pressure, so blood flow is working.",n:"Nonblanching (stays colored) suggests tissue damage, like a Stage 1 pressure injury."}
+];
+
+MCQ.forEach((q,i)=>{q.id='m'+i;q.type='mcq';});
+TOT.forEach((q,i)=>{q.id='t'+i;q.type='tot';q.o=q.o.map((t,k)=>[t,k===q.a?'':q.n]);});
+const ALL=[...MCQ,...TOT];
+
+// ---------- Explanation box (used everywhere) ----------
+function feedbackHTML(q,picked){
+  const ok=picked===q.a;
+  let h=`<div class="fb ${ok?'ok':'no'}"><div class="verdict">${ok?'✅ Correct!':'❌ Not quite.'}</div>`;
+  if(picked===null||picked===undefined){h=`<div class="fb no"><div class="verdict">⏱ Not answered</div>`;}
+  else if(!ok){h+=`<p class="yours"><b>You picked "${q.o[picked][0]}":</b> ${q.o[picked][1]}</p>`;}
+  h+=`<p class="rightans">Right answer: <b>${q.o[q.a][0]}</b></p><p class="explain"><b>Why, in plain words:</b> ${q.e}</p>`;
+  const others=q.o.map((o,i)=>({o,i})).filter(x=>x.i!==q.a&&x.i!==picked);
+  if(others.length){h+=`<details class="others"><summary>Why the other choices are wrong</summary><ul>${others.map(x=>`<li><b>${x.o[0]}:</b> ${x.o[1]}</li>`).join('')}</ul></details>`;}
+  return h+'</div>';
+}
+
+// ---------- Practice quiz ----------
+let pCorrect=0,pAnswered=0,pTotal=0;
+function qBuild(){
+  const f=document.getElementById('qFilter').value;
+  const set=shuffle(MCQ.filter(q=>f==='all'||String(q.c)===f));
+  pCorrect=0;pAnswered=0;pTotal=set.length;
+  const list=document.getElementById('qList');list.innerHTML='';
+  set.forEach((q,n)=>{
+    const d=document.createElement('div');d.className='q';
+    const order=shuffle(q.o.map((_,i)=>i));
+    d.innerHTML=`<div class="tag">Q${n+1} · Ch ${q.c}</div><p>${q.q}</p>`;
+    order.forEach(i=>{const b=document.createElement('button');b.className='opt';b.textContent=q.o[i][0];
+      b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');pAnswered++;
+        if(i===q.a){pCorrect++;}
+        d.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(order[k]===q.a)x.classList.add('right');});
+        if(i!==q.a)b.classList.add('wrong');
+        const w=document.createElement('div');w.innerHTML=feedbackHTML(q,i);d.appendChild(w);pScore();};
+      d.appendChild(b);});
+    list.appendChild(d);
+  });pScore();
+}
+function pScore(){document.getElementById('qScore').textContent=`Score: ${pCorrect} / ${pAnswered} answered (${pTotal} total)`;}
+document.getElementById('qNew').onclick=qBuild;
+document.getElementById('qFilter').onchange=qBuild;
+qBuild();
+
+// ---------- This or That ----------
+let tDeck=[],tI=0,tStreak=0,tBest=LS.get('pg_tot_best',0),tRight=0,tDone=0;
+function tLoad(){const f=document.getElementById('tFilter').value;tDeck=shuffle(TOT.filter(q=>f==='all'||String(q.c)===f));tI=0;tStreak=0;tRight=0;tDone=0;tRender();}
+function tStats(){document.getElementById('tStats').innerHTML=`Score <b>${tRight}/${tDone}</b> · Streak <b>${tStreak}</b> 🔥 · Best <b>${tBest}</b>`;}
+function tRender(){
+  const box=document.getElementById('tBox');tStats();
+  if(tI>=tDeck.length){box.innerHTML=`<div class="tot-card"><h3>Round done!</h3><p>You got <b>${tRight} of ${tDone}</b> right.</p><button class="bigbtn" id="tAgain">Play again (new order)</button></div>`;document.getElementById('tAgain').onclick=tLoad;return;}
+  const q=tDeck[tI];const order=shuffle([0,1]);
+  box.innerHTML=`<div class="tot-card"><div class="tag">${tI+1} of ${tDeck.length} · Ch ${q.c}</div><p class="tot-q">${q.q}</p>
+   <div class="tot-opts"><button class="tot-btn" data-i="${order[0]}">${q.o[order[0]][0]}</button><span class="or">or</span><button class="tot-btn" data-i="${order[1]}">${q.o[order[1]][0]}</button></div><div id="tFb"></div></div>`;
+  box.querySelectorAll('.tot-btn').forEach(b=>b.onclick=()=>{
+    if(box.querySelector('.tot-btn:disabled'))return;
+    const i=+b.dataset.i;tDone++;
+    if(i===q.a){tRight++;tStreak++;if(tStreak>tBest){tBest=tStreak;LS.set('pg_tot_best',tBest);}}else tStreak=0;
+    box.querySelectorAll('.tot-btn').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('right');});
+    if(i!==q.a)b.classList.add('wrong');
+    document.getElementById('tFb').innerHTML=feedbackHTML(q,i)+`<button class="bigbtn" id="tNext">Next ▶</button>`;
+    document.getElementById('tNext').onclick=()=>{tI++;tRender();};tStats();
+  });
+}
+document.getElementById('tFilter').onchange=tLoad;
+document.getElementById('tShuffle').onclick=tLoad;
+tLoad();
+
+// ---------- Exam mode ----------
+const EXAM_N=25,EXAM_SEC=25*60;
+let EX=null,exTimer=null;
+function exIntro(){
+  const seen=LS.get('pg_seen',[]);const cnt=LS.get('pg_examcount',0);
+  const fresh=ALL.filter(q=>!seen.includes(q.id)).length;
+  document.getElementById('exStage').innerHTML=`<div class="ex-intro">
+   <h3>📝 Exam Mode</h3>
+   <ul><li><b>${EXAM_N} questions</b> · <b>25-minute</b> timer</li>
+   <li>Mix of multiple-choice and This-or-That from all 3 chapters</li>
+   <li>Every new exam uses questions you have <b>not</b> seen in earlier exams first, in a new order with shuffled answers. Once you have seen them all, the pool resets.</li>
+   <li>Explanations for every question appear when you submit (like a real exam, no hints during).</li>
+   <li>When time runs out, the exam submits itself.</li></ul>
+   <p class="muted">Bank: ${ALL.length} questions · Exams taken: ${cnt} · Not yet seen in an exam: ${fresh}</p>
+   <button class="bigbtn" id="exStart">Start exam</button> <button class="ghost" id="exReset">Reset rotation</button></div>`;
+  document.getElementById('exStart').onclick=exStart;
+  document.getElementById('exReset').onclick=()=>{LS.set('pg_seen',[]);LS.set('pg_examcount',0);exIntro();};
+}
+function exPick(){
+  let seen=LS.get('pg_seen',[]);
+  let fresh=ALL.filter(q=>!seen.includes(q.id));
+  let pick;
+  const take=(pool,n)=>{const m=shuffle(pool.filter(q=>q.type==='mcq')),t=shuffle(pool.filter(q=>q.type==='tot'));
+    let p=[...m.slice(0,20),...t.slice(0,5)];
+    if(p.length<n){const rest=shuffle(pool.filter(q=>!p.includes(q)));p=p.concat(rest.slice(0,n-p.length));}return p.slice(0,n);};
+  if(fresh.length>=EXAM_N){pick=take(fresh,EXAM_N);seen=seen.concat(pick.map(q=>q.id));}
+  else{ // use every unseen question, then fill from the rest; start a new cycle
+    pick=fresh.slice();const rest=take(ALL.filter(q=>!pick.includes(q)),EXAM_N-pick.length);pick=pick.concat(rest);seen=rest.map(q=>q.id);}
+  LS.set('pg_seen',seen);LS.set('pg_examcount',LS.get('pg_examcount',0)+1);
+  return shuffle(pick);
+}
+function exStart(){
+  const qs=exPick();
+  EX={items:qs.map(q=>({q,order:shuffle(q.o.map((_,i)=>i)),pick:null,flag:false})),i:0,end:Date.now()+EXAM_SEC*1000,done:false,confirm:false};
+  clearInterval(exTimer);exTimer=setInterval(exTick,1000);exRender();exTick();
+}
+function fmt(s){s=Math.max(0,s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+function exTick(){
+  if(!EX||EX.done)return;const left=Math.round((EX.end-Date.now())/1000);
+  const t=document.getElementById('exTime');if(t){t.textContent=fmt(left);t.className='timer'+(left<=60?' crit':left<=300?' warn':'');}
+  if(left<=0)exSubmit(true);
+}
+function exRender(){
+  const it=EX.items[EX.i],q=it.q,answered=EX.items.filter(x=>x.pick!==null).length;
+  let h=`<div class="ex-top"><div class="timer" id="exTime"></div><div>Question <b>${EX.i+1}</b> / ${EXAM_N}</div><div>Answered <b>${answered}</b>/${EXAM_N}</div></div>
+   <div class="q exq"><div class="tag">${q.type==='tot'?'This or That':'Multiple choice'}${it.flag?' · 🚩 flagged':''}</div><p>${q.q}</p>`;
+  it.order.forEach(i=>{h+=`<button class="opt${it.pick===i?' sel':''}" data-i="${i}">${q.o[i][0]}</button>`;});
+  h+=`</div><div class="ex-nav"><button class="ghost" id="exPrev" ${EX.i===0?'disabled':''}>◀ Prev</button><button class="ghost" id="exFlag">${it.flag?'Unflag':'🚩 Flag'}</button><button class="ghost" id="exNext" ${EX.i===EXAM_N-1?'disabled':''}>Next ▶</button></div>
+   <div class="palette">${EX.items.map((x,k)=>`<button class="pal${k===EX.i?' cur':''}${x.pick!==null?' ans':''}${x.flag?' flg':''}" data-k="${k}">${k+1}</button>`).join('')}</div>
+   <div class="ex-submit"><button class="bigbtn" id="exSub">${EX.confirm?`Submit with ${EXAM_N-answered} unanswered? Tap again`:'Submit exam'}</button></div>`;
+  const st=document.getElementById('exStage');st.innerHTML=h;
+  st.querySelectorAll('.exq .opt').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.i;EX.confirm=false;exRender();});
+  st.querySelector('#exPrev').onclick=()=>{EX.i--;exRender();};
+  st.querySelector('#exNext').onclick=()=>{EX.i++;exRender();};
+  st.querySelector('#exFlag').onclick=()=>{it.flag=!it.flag;exRender();};
+  st.querySelectorAll('.pal').forEach(b=>b.onclick=()=>{EX.i=+b.dataset.k;exRender();});
+  st.querySelector('#exSub').onclick=()=>{const un=EX.items.filter(x=>x.pick===null).length;if(un>0&&!EX.confirm){EX.confirm=true;exRender();return;}exSubmit(false);};
+  exTick();
+}
+function exSubmit(timeout){
+  if(!EX||EX.done)return;EX.done=true;clearInterval(exTimer);
+  const used=Math.min(EXAM_SEC,Math.round(EXAM_SEC-(EX.end-Date.now())/1000));
+  const right=EX.items.filter(x=>x.pick===x.q.a).length,pct=Math.round(right/EXAM_N*100);
+  const by={};EX.items.forEach(x=>{const c=x.q.c;by[c]=by[c]||[0,0];by[c][1]++;if(x.pick===x.q.a)by[c][0]++;});
+  const msg=pct>=90?'Excellent! 🎉':pct>=80?'Strong work 💪':pct>=70?'Getting there, review the misses 👇':'Keep going, read each explanation below 📚';
+  let h=`<div class="ex-result"><h3>${timeout?'⏱ Time is up!':'Exam submitted'}</h3>
+   <div class="bigscore">${right} / ${EXAM_N} <span>(${pct}%)</span></div><p>${msg}</p>
+   <p class="muted">Time used: ${fmt(used)} of 25:00</p>
+   <div class="chips">${Object.keys(by).sort().map(c=>`<span class="chip">Ch ${c}: ${by[c][0]}/${by[c][1]}</span>`).join('')}</div>
+   <div class="ex-actions"><button class="bigbtn" id="exAgain">Start a new exam (new questions)</button> <label><input type="checkbox" id="exMissed"> Show only missed</label></div></div><div id="exReview">`;
+  EX.items.forEach((x,k)=>{const ok=x.pick===x.q.a;
+    h+=`<div class="q rev ${ok?'r-ok':'r-no'}"><div class="tag">Q${k+1} · Ch ${x.q.c} · ${x.q.type==='tot'?'This or That':'Multiple choice'}</div><p>${x.q.q}</p>${feedbackHTML(x.q,x.pick)}</div>`;});
+  h+='</div>';
+  const st=document.getElementById('exStage');st.innerHTML=h;window.scrollTo({top:0});
+  st.querySelector('#exAgain').onclick=exStart;
+  st.querySelector('#exMissed').onchange=e=>st.querySelectorAll('.rev.r-ok').forEach(d=>d.style.display=e.target.checked?'none':'');
+}
+exIntro();
+
+</script>
+</body>
+</html>
