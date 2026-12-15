@@ -299,6 +299,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--muted)}
     <span class="spacer"></span>
     <select class="pick" id="ttopic"></select>
     <button class="btn" id="tshuffle" style="padding:8px 12px">Shuffle</button>
+    <button class="btn" id="treset" style="padding:8px 12px">Reset</button>
   </div>
   <div id="tcard"></div>
 </section>
@@ -572,20 +573,22 @@ function feedback(q,ans,used,opts){ opts=opts||{};
 
 /* ---------- this or that ---------- */
 const TOT=DATA.tot;
-S.tot=S.tot||{ans:{},shuf:null};
-let tview=[], tpos=0;
+// Only "missed" ids and shuffle order persist. Picks are never stored, so a card is always blank when you come back to it.
+if(!S.tot||S.tot.ans){ const old=(S.tot&&S.tot.ans)||{}; S.tot={miss:{},shuf:(S.tot&&S.tot.shuf)||null}; Object.keys(old).forEach(i=>{ if(!old[i].ok) S.tot.miss[i]=1; }); save(); }
+let tview=[], tpos=0, tcur=null, tsess={right:0,done:0};
 const topics=[...new Set(TOT.map(x=>x.t))];
 $("#ttopic").innerHTML='<option value="all">All topics</option><option value="miss">Ones I got wrong</option>'+topics.map(x=>'<option>'+esc(x)+'</option>').join("");
 function totBuild(){
   const f=$("#ttopic").value; const base=S.tot.shuf||TOT.map((_,i)=>i);
-  tview=base.filter(i=>f==="all"||(f==="miss"?S.tot.ans[i]&&!S.tot.ans[i].ok:TOT[i].t===f));
+  tview=base.filter(i=>f==="all"||(f==="miss"?S.tot.miss[i]:TOT[i].t===f));
   tpos=Math.min(tpos,Math.max(0,tview.length-1));
 }
+function totClear(){ tcur=null; }
 function totRender(){
-  const a=Object.values(S.tot.ans); $("#tscore").textContent=a.filter(x=>x.ok).length+" right of "+a.length;
+  $("#tscore").textContent=tsess.right+" right of "+tsess.done+" this session";
   $("#tpos").textContent=tview.length?("Card "+(tpos+1)+" of "+tview.length):"No cards";
-  if(!tview.length){ $("#tcard").innerHTML='<div class="card empty">'+($("#ttopic").value==="miss"?"Nothing missed here. Nice!":"No cards.")+'</div>'; return; }
-  const i=tview[tpos], c=TOT[i], an=S.tot.ans[i], used=new Set();
+  if(!tview.length){ $("#tcard").innerHTML='<div class="card empty">'+($("#ttopic").value==="miss"?"Nothing missed. Nice!":"No cards.")+'</div>'; return; }
+  const i=tview[tpos], c=TOT[i], an=(tcur&&tcur.i===i)?tcur:null, used=new Set();
   let h='<div class="card"><div class="kind">'+esc(c.t)+' · Which one fits?</div><div class="tot-q">'+link(c.q,used)+'</div><div class="tot-btns">';
   ["a","b"].forEach(k=>{ let cls=""; if(an){ if(k===c.c) cls="ok"; else if(an.pick===k) cls="no"; }
     h+='<button data-p="'+k+'" class="'+cls+'"'+(an?" disabled":"")+'>'+esc(c[k])+'</button>'; });
@@ -594,22 +597,34 @@ function totRender(){
     h+='<div class="fb"><div class="verdict '+(an.ok?"good":"bad")+'">'+(an.ok?"✓ Correct!":"✗ Not quite")+'</div>'+
       '<p>The answer is <b>'+esc(c[c.c])+'</b>.</p><div class="big"><b>Why</b>'+link(c.w,used)+'</div></div>';
   }
-  h+='<div class="navq"><button class="btn" id="tprev"'+(tpos===0?" disabled":"")+'>← Previous</button><button class="btn '+(an?"primary":"")+'" id="tnext"'+(tpos>=tview.length-1?" disabled":"")+'>Next →</button></div>';
-  if(an) h+='<div class="row" style="margin-top:10px"><button class="btn" id="tretry" style="padding:7px 12px;font-size:14px">Try this card again</button></div>';
-  h+='</div>';
+  h+='<div class="navq"><button class="btn" id="tprev"'+(tpos===0?" disabled":"")+'>← Previous</button><button class="btn '+(an?"primary":"")+'" id="tnext"'+(tpos>=tview.length-1?" disabled":"")+'>Next →</button></div></div>';
   $("#tcard").innerHTML=h;
-  document.querySelectorAll(".tot-btns button").forEach(b=>b.onclick=()=>{ S.tot.ans[i]={pick:b.dataset.p,ok:b.dataset.p===c.c}; save(); totRender(); });
-  $("#tprev").onclick=()=>{tpos--; totRender();};
-  $("#tnext").onclick=()=>{ const cur=tview[tpos]; const ix=tview.indexOf(cur); totBuild(); const ni=tview.indexOf(cur); tpos=ni>=0?Math.min(ni+1,tview.length-1):Math.min(ix,tview.length-1); totRender(); window.scrollTo(0,0); };
-  const rt=$("#tretry"); if(rt) rt.onclick=()=>{ delete S.tot.ans[i]; save(); totRender(); };
+  document.querySelectorAll(".tot-btns button").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.p===c.c; tcur={i:i,pick:b.dataset.p,ok:ok};
+    tsess.done++; if(ok) tsess.right++;
+    if(ok) delete S.tot.miss[i]; else S.tot.miss[i]=1; save(); totRender(); });
+  $("#tprev").onclick=()=>{ totClear(); tpos--; totRender(); };
+  $("#tnext").onclick=()=>{ const cur=tview[tpos]; const ix=tpos; totClear(); totBuild(); const ni=tview.indexOf(cur);
+    tpos=ni>=0?Math.min(ni+1,tview.length-1):Math.min(ix,Math.max(0,tview.length-1)); totRender(); window.scrollTo(0,0); };
 }
-$("#ttopic").onchange=()=>{tpos=0; totBuild(); totRender();};
+$("#ttopic").onchange=()=>{ totClear(); tpos=0; totBuild(); totRender(); };
 $("#tshuffle").onclick=()=>{
+  totClear();
   if(S.tot.shuf){ S.tot.shuf=null; $("#tshuffle").textContent="Shuffle"; }
   else { const o=TOT.map((_,i)=>i); for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [o[i],o[j]]=[o[j],o[i]];} S.tot.shuf=o; $("#tshuffle").textContent="In order"; }
   save(); tpos=0; totBuild(); totRender();
 };
 if(S.tot.shuf) $("#tshuffle").textContent="In order";
+$("#treset").onclick=()=>{
+  const btn=$("#treset");
+  if(!btn.dataset.arm){ btn.dataset.arm=1; btn.textContent="Tap again to erase"; btn.classList.add("primary");
+    setTimeout(()=>{ delete btn.dataset.arm; btn.textContent="Reset"; btn.classList.remove("primary"); },3000); return; }
+  delete btn.dataset.arm; btn.textContent="Reset"; btn.classList.remove("primary");
+  S.tot={miss:{},shuf:null}; save(); tsess={right:0,done:0}; totClear();
+  $("#tshuffle").textContent="Shuffle"; $("#ttopic").value="all"; tpos=0; totBuild(); totRender(); window.scrollTo(0,0);
+};
+// leaving the tab blanks the current card
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.v!=="tot"&&tcur){ totClear(); totRender(); } }));
 
 /* ---------- exam mode ---------- */
 const EXAM_MIN=25;
