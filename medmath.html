@@ -31,7 +31,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 header{background:var(--band);color:#fff}
 header h1{font-size:clamp(32px,6vw,46px)}
 header p{margin:8px 0 0;max-width:62ch;color:#dbe8f7}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:20px;max-width:480px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px;max-width:620px}
+@media(max-width:480px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tab{min-height:44px;padding:0 6px;font-size:15px;border-radius:10px;border:2px solid #ffffff70;background:transparent;color:#fff;font-weight:700}
 .tab[aria-selected=true]{background:#fff;color:#0b3c70;border-color:#fff}
 .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:#dbe8f7}
@@ -52,6 +53,7 @@ header p{margin:8px 0 0;max-width:62ch;color:#dbe8f7}
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-m="practice" aria-selected="true">Practice</button>
       <button class="tab" role="tab" data-m="exam" aria-selected="false">Timed exam</button>
+      <button class="tab" role="tab" data-m="flash" aria-selected="false">Flashcards</button>
       <button class="tab" role="tab" data-m="stats" aria-selected="false">My stats</button>
     </div>
     <div class="stats" aria-live="polite"><span><b id="sc">0</b>right on first try</span><span><b id="stk">0</b>streak</span><span><b id="best">0</b>best streak</span></div>
@@ -109,6 +111,27 @@ details ol{margin:8px 0;padding-left:22px}details li{margin:4px 0}
 .ask{margin-top:16px;padding:16px;border:2px solid var(--bad);border-radius:12px}
 .ask p{margin:0 0 10px;font-weight:700}
 .legend{font-size:13px;color:var(--mute);margin:-6px 0 12px}
+.fcats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fcat{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:15px}
+.fcat[aria-pressed=true]{background:#0b5cad;border-color:#0b5cad;color:#fff;font-weight:700}
+.fopts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:15px;color:var(--mute)}
+.fopts label{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}.fopts input{width:20px;height:20px}
+.fcard{perspective:1200px;cursor:pointer;border:0;padding:0;background:none;width:100%;text-align:left;display:block}
+.fin{display:grid;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .fin{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:300px;border-radius:18px;padding:24px clamp(18px,4vw,34px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.front{background:var(--card);border:2px solid var(--line)}
+.back{background:var(--soft);border:2px solid var(--blue);transform:rotateY(180deg)}
+.face .fk{font-size:14px;color:var(--mute)}
+.face .ft{font-size:clamp(24px,5vw,32px);font-weight:700;line-height:1.15;text-wrap:balance}
+.face .fa{font-size:clamp(22px,4.5vw,28px);font-weight:700;line-height:1.25;color:var(--blue)}
+.face .fe{font-size:16px;margin:0}
+.face .tap{font-size:14px;color:var(--mute);margin-top:auto}
+.fbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.fbar .again{border-color:var(--bad);color:var(--bad)}.fbar .known{background:var(--ok);border-color:var(--ok);color:#fff}
+.fprog{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:15px;color:var(--mute);margin-bottom:10px}
+.fprog .tr{flex:1 1 100%;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.fprog .tr i{display:block;height:100%;background:var(--ok)}
+.fpr{margin-top:6px;align-self:flex-start;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;font-size:15px}
 .nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
 .nbtn{min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700}
 .nbtn.pri{background:#0b5cad;border-color:#0b5cad;color:#fff}
@@ -313,6 +336,73 @@ pump:['IV pump (mL/hr)',()=>{
 }]
 };
 
+/* ---------- flashcards ---------- */
+const DECK=[
+['Formulas','Basic dose formula','D ÷ H × Q','D = dose ordered, H = dose on hand, Q = amount it comes in. 500 mg ordered, 250 mg tablets: 500 ÷ 250 × 1 = 2 tablets.','liquid'],
+['Formulas','Liquid dose','D ÷ H × Q, where Q is the mL','300 mg ordered, have 125 mg/5 mL: 300 ÷ 125 × 5 = 12 mL.','liquid'],
+['Formulas','Weight-based dose','kg × dose per kg = dose needed, then D ÷ H × Q','Medrol 4 mg/kg for 29.45 kg = 117.8 mg. Have 500 mg/4 mL: 117.8 ÷ 500 × 4 = 0.94 mL.','peds'],
+['Formulas','Divided daily dose','(kg × mg/kg/day) ÷ doses per day = mg per dose','15 kg × 20 mg/kg/day = 300 mg/day. Every 8 hours = 3 doses, so 100 mg per dose.','divided'],
+['Formulas','Safe dose range check','Low: kg × low mg/kg/day. High: kg × high mg/kg/day. Compare with mg per dose × doses per day.','9.32 kg, range 75–150 mg/kg/day = 699–1,398 mg/day. Order 250 mg q8h = 750 mg/day, so it is safe.','safe'],
+['Formulas','IV drip rate (gtt/min)','mL ÷ minutes × drop factor (gtt/mL)','250 mL over 180 min with 30 gtt/mL: 250 ÷ 180 × 30 = 41.7, rounded to 42 gtt/min.','drip'],
+['Formulas','IV pump rate (mL/hr)','mL ÷ hours','1,200 mL over 10 hours = 120 mL/hr. 600 mL over 180 min = 600 ÷ 3 h = 200 mL/hr.','pump'],
+['Formulas','Dose from a mixed (reconstituted) vial','Dose ordered ÷ concentration after mixing','Ampicillin: add 3.5 mL to get 250 mg/mL. 500 mg ordered: 500 ÷ 250 = 2 mL.','recon'],
+['Formulas','Total drug in a container','(mg ÷ mL) × container size in mL','Prozac 20 mg per 5 mL in a 120 mL bottle: 4 mg/mL × 120 = 480 mg.','label'],
+['Formulas','mL to teaspoons','mL ÷ 5','600 mg ordered, have 300 mg/5 mL: 10 mL, and 10 ÷ 5 = 2 tsp.','tsp'],
+['Formulas','Dimensional analysis','Start with what you are given and multiply by conversion factors until only the unit you want is left.','22 lb × (1 kg / 2.2 lb) × (5 mg / kg) × (5 mL / 20 mg) = 12.5 mL. The lb, kg and mg cancel.','peds'],
+['Conversions','1 kg = ? lb','2.2 lb','Pounds to kg: divide by 2.2. 154 lb ÷ 2.2 = 70 kg.','lbkg'],
+['Conversions','1 kg = ? g','1,000 g','Grams to kg: divide by 1,000. 4,500 g = 4.5 kg.','convert'],
+['Conversions','1 g = ? mg','1,000 mg','0.3 g × 1,000 = 300 mg.','convert'],
+['Conversions','1 mg = ? mcg','1,000 mcg','0.15 mg × 1,000 = 150 mcg.','convert'],
+['Conversions','1 L = ? mL','1,000 mL','10,000 mL ÷ 1,000 = 10 L.','convert'],
+['Conversions','1 lb = ? oz','16 oz','8 lb 4 oz: 4 ÷ 16 = 0.25, so 8.25 lb.','peds'],
+['Conversions','1 tsp = ? mL','5 mL','','tsp'],
+['Conversions','1 tbsp = ? mL','15 mL','1 tbsp = 3 tsp.','convert'],
+['Conversions','1 oz = ? mL','30 mL','','convert'],
+['Conversions','1 cup = ? oz','8 oz (240 mL)','1 L is about 4 cups.','convert'],
+['Conversions','1 mL = ? cc','1 cc','mL and cc are the same amount.','convert'],
+['Conversions','1 mL = ? gtt (review sheet)','15 gtt','For IV problems, always use the drop factor given in the problem.','drip'],
+['Frequencies','BID','2 times a day','Same as every 12 hours (q12h).','divided'],
+['Frequencies','TID','3 times a day','Same as every 8 hours (q8h).','divided'],
+['Frequencies','QID','4 times a day','Same as every 6 hours (q6h).','divided'],
+['Frequencies','q4h','Every 4 hours = 6 doses a day','24 ÷ 4 = 6.','divided'],
+['Frequencies','How to find doses per day','24 ÷ hours between doses','Every 8 hours: 24 ÷ 8 = 3 doses.','divided'],
+['Abbreviations','PO','By mouth','',''],
+['Abbreviations','IM','Into a muscle (intramuscular)','',''],
+['Abbreviations','IV','Into a vein (intravenous)','',''],
+['Abbreviations','SubQ','Under the skin (subcutaneous)','Lovenox and heparin are given SubQ.',''],
+['Abbreviations','PRN','As needed','Acetaminophen 240 mg PO every 4 hours PRN for pain.',''],
+['Abbreviations','gtt','Drop (gtts = drops)','Drip rates are in gtt/min.',''],
+['Abbreviations','mcg','Microgram','1,000 mcg = 1 mg.',''],
+['Rounding','When do you round?','Only at the last step','Keep the full kg (16.3636, not 16.4) until the final answer.',''],
+['Rounding','Round up or down?','5 or more rounds up. 4 or less stays the same.','2.06 rounds to 2.1. 2.04 rounds to 2.0.',''],
+['Rounding','Rounding mL doses','Nearest tenth. Nearest hundredth if under 1 mL.','2.0625 becomes 2.1 mL. 0.942 becomes 0.94 mL.',''],
+['Rounding','Rounding drip and pump rates','Nearest whole number','You can\'t give part of a drop. 31.25 becomes 31 gtt/min.',''],
+['Rounding','Rounding a weight in kg','Nearest tenth when asked','166 lb ÷ 2.2 = 75.45, rounded to 75.5 kg.','lbkg']
+];
+const FCATS=['All','Formulas','Conversions','Frequencies','Abbreviations','Rounding'];
+let fc={cat:'All',hide:false,rev:false,order:[],i:0,flip:false};
+function fcDeck(){let d=DECK.map((c,j)=>j).filter(j=>fc.cat==='All'||DECK[j][0]===fc.cat);if(fc.hide)d=d.filter(j=>!(store.known||[]).includes(DECK[j][1]));return d}
+function fcShuffle(){fc.order=fcDeck().sort(()=>Math.random()-.5);fc.i=0;fc.flip=false}
+function fcView(){
+  if(!fc.order.length||fc.order.some(j=>!fcDeck().includes(j)))fc.order=fcDeck();
+  const kn=store.known||[],tot=DECK.filter(c=>fc.cat==='All'||c[0]===fc.cat),kc=tot.filter(c=>kn.includes(c[1])).length;
+  let h=`<div class="fcats">${FCATS.map(c=>`<button class="fcat" data-c="${c}" aria-pressed="${fc.cat===c}">${c}</button>`).join('')}</div>
+  <div class="fopts"><label><input type="checkbox" id="fhide" ${fc.hide?'checked':''}> Hide cards I know</label><label><input type="checkbox" id="frev" ${fc.rev?'checked':''}> Show answer side first</label><button class="lnk fshuf" style="margin-left:0">Shuffle</button></div>`;
+  if(!fc.order.length)return M.innerHTML=h+`<article class="card res"><h2>You know every card here</h2><p>Nice work. Turn off "Hide cards I know" to review them again, or reset the cards you've marked.</p><div class="nav"><button class="nbtn freset">Reset known cards</button></div></article>`;
+  fc.i=Math.min(fc.i,fc.order.length-1);const [cat,fr,bk,ex,tp]=DECK[fc.order[fc.i]],isK=kn.includes(fr);
+  const A=`<span class="fk">${cat}${isK?' · known':''}</span><span class="ft">${fr}</span>`,B=`<span class="fk">${cat}</span><span class="fa">${bk}</span>${ex?`<p class="fe">${ex}</p>`:''}`;
+  const front=fc.rev?B:A,back=fc.rev?A:B;
+  h+=`<div class="fprog"><span>Card ${fc.i+1} of ${fc.order.length}</span><span>${kc} of ${tot.length} known</span><span class="tr"><i style="width:${tot.length?kc/tot.length*100:0}%"></i></span></div>
+  <div class="fcard ${fc.flip?'flip':''}" role="button" tabindex="0" aria-label="Flashcard. Tap to flip." aria-pressed="${fc.flip}"><div class="fin">
+  <div class="face front" aria-hidden="${fc.flip}">${front}<span class="tap">Tap the card to flip it</span></div>
+  <div class="face back" aria-hidden="${!fc.flip}">${back}${tp&&G[tp]?`<button class="fpr" data-t="${tp}">Practice ${G[tp][0]} problems →</button>`:''}<span class="tap">Tap to flip back</span></div></div></div>
+  <div class="fbar"><button class="nbtn again">Study again</button><button class="nbtn known">Got it</button></div>
+  <div class="nav"><button class="nbtn fprev" ${fc.i===0?'disabled':''}>Previous</button><button class="nbtn fnext">${fc.i===fc.order.length-1?'Start over':'Next card'}</button></div>
+  <p class="legend" style="margin-top:12px">Keyboard: Space flips, arrow keys move between cards.</p>`;
+  M.innerHTML=h;
+}
+function fcMove(d){fc.flip=false;fc.i+=d;if(fc.i>=fc.order.length){fcShuffle()}if(fc.i<0)fc.i=0;render()}
+
 /* ---------- state ---------- */
 const keys=Object.keys(G),on=new Set(keys);
 let mode='practice',pr={set:[],cur:0},ex=null,streak=0,tick=null;
@@ -405,6 +495,7 @@ function render(){
     if(!ex){M.innerHTML=`<article class="card res"><h2>Timed exam</h2><p>Ten problems from your chosen topics, with a clock running. There are no hints or feedback until you submit, like the MAPE. Then you'll see your score and every solution.</p><div class="nav"><button class="nbtn pri startex">Start exam</button></div></article>`}
     else if(!ex.done){const c=ex.cur;M.innerHTML=`<div class="dots">${dots(ex.set,c,true)}<span class="timer" id="tmr">${clock()}</span></div>${cardHTML(ex.set[c],c)}<div class="nav"><button class="nbtn eprev" ${c===0?'disabled':''}>Previous</button><button class="nbtn submit">Submit exam</button><button class="nbtn pri enext" ${c===ex.set.length-1?'disabled':''}>Next</button></div>${ex.ask?`<div class="ask"><p>${ex.ask} question${ex.ask>1?'s are':' is'} still blank. Submit anyway?</p><div class="tact" style="margin:0"><button class="nbtn pri submit2">Submit anyway</button><button class="nbtn keep">Keep working</button></div></div>`:''}`}
     else results()}
+  else if(mode==='flash')fcView();
   else statsView();
   hdr();persist();
 }
@@ -428,6 +519,7 @@ function statsView(){
 }
 function persist(){store.pr=pr;store.streak=streak;save()}
 function hdr(){
+  const fl=mode==='flash';document.querySelector('.stats').hidden=fl;$('tbtn').hidden=fl;if(fl)$('tpanel').hidden=true;
   $('tsum').textContent=on.size===keys.length?'all 14':on.size===1?G[[...on][0]][0]:on.size+' selected';
   $('sc').textContent=pr.set.filter(p=>p.first===true).length;$('stk').textContent=streak;$('best').textContent=store.best||0;
   $('chips').innerHTML=keys.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${on.has(k)}">${G[k][0]}</button>`).join('');
@@ -466,7 +558,8 @@ M.addEventListener('submit',e=>{e.preventDefault();const fm=e.target,i=+fm.datas
   else if(mode==='practice'){if(pr.set[i].status==='right'){M.querySelector('.nextin').click()}else check(i)}
   else if(ex&&ex.cur<ex.set.length-1){ex.cur++;render()}});
 M.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('in')){const i=+t.id.slice(2),p=cur()[i];p.user=t.value;if(mode==='practice'&&p.status==='wrong'){p.fbt='';const fb=$('fb'+i);if(fb)fb.textContent=''}const w=M.querySelector('.wid');if(w)redrawW(w,p)}});
-M.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.classList,i=+b.dataset.i;
+M.addEventListener('click',e=>{const fcEl=e.target.closest('.fcard');if(fcEl&&!e.target.closest('button')){fc.flip=!fc.flip;fcEl.classList.toggle('flip',fc.flip);fcEl.setAttribute('aria-pressed',fc.flip);fcEl.querySelector('.front').setAttribute('aria-hidden',fc.flip);fcEl.querySelector('.back').setAttribute('aria-hidden',!fc.flip);return}
+  const b=e.target.closest('button');if(!b)return;const c=b.classList,i=+b.dataset.i;
   if(b.dataset.d!==undefined){if(mode==='exam')ex.cur=+b.dataset.d;else pr.cur=+b.dataset.d;render()}
   else if(c.contains('ch')){const p=cur()[i];p.pick=+b.dataset.j;if(mode==='practice')check(i);else render()}
   else if(c.contains('re')){pr.set[i]=make(pr.set[i].k);render()}
@@ -482,6 +575,13 @@ M.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   else if(c.contains('submit2'))finish();
   else if(c.contains('keep')){ex.ask=0;const k=ex.set.findIndex(p=>p.choices?p.pick===undefined:p.user==='');if(k>=0)ex.cur=k;render()}
   else if(c.contains('gotit')){store.seen=true;save();render()}
+  else if(c.contains('fpr')){on.clear();on.add(b.dataset.t);mode='practice';pr.set=newSet(10);pr.cur=0;render();window.scrollTo({top:M.offsetTop-20})}
+  else if(c.contains('fcat')){fc.cat=b.dataset.c;fc.order=fcDeck();fc.i=0;fc.flip=false;render()}
+  else if(c.contains('fshuf')){fcShuffle();render()}
+  else if(c.contains('known')||c.contains('again')){const fr=DECK[fc.order[fc.i]][1];store.known=(store.known||[]).filter(x=>x!==fr);if(c.contains('known'))store.known.push(fr);save();
+    if(fc.hide&&c.contains('known')){fc.order.splice(fc.i,1);fc.flip=false;if(fc.i>=fc.order.length)fc.i=0;render()}else fcMove(1)}
+  else if(c.contains('fnext'))fcMove(1);else if(c.contains('fprev'))fcMove(-1);
+  else if(c.contains('freset')){store.known=[];save();fc.order=fcDeck();fc.i=0;render()}
   else if(c.contains('form')){const p=pr.set[i];p.sheet=!p.sheet;render()}
   else if(c.contains('nextin')){if(pr.cur<pr.set.length-1)pr.cur++;else{pr.set=newSet(10);pr.cur=0}render();window.scrollTo({top:M.offsetTop-20})}
   else if(c.contains('reset')){store={t:{},best:0};streak=0;save();render()}
@@ -495,6 +595,11 @@ function dragTo(w,e){const s=w.querySelector('svg').getBoundingClientRect(),i=+w
 M.addEventListener('pointerdown',e=>{const w=e.target.closest('.syrw,.cupw');if(!w)return;drag=w;w.setPointerCapture(e.pointerId);dragTo(w,e);e.preventDefault()});
 M.addEventListener('pointermove',e=>{if(drag)dragTo(drag,e)});
 M.addEventListener('pointerup',()=>{drag=null});M.addEventListener('pointercancel',()=>{drag=null});
+M.addEventListener('change',e=>{if(e.target.id==='fhide'){fc.hide=e.target.checked;fc.order=fcDeck();fc.i=0;fc.flip=false;render()}else if(e.target.id==='frev'){fc.rev=e.target.checked;fc.flip=false;render()}});
+document.addEventListener('keydown',e=>{if(mode!=='flash'||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if((e.key===' '||e.key==='Enter')&&e.target.tagName==='BUTTON')return;
+  if(e.key===' '||(e.key==='Enter'&&e.target.classList.contains('fcard'))){e.preventDefault();const el=M.querySelector('.fcard');if(el)el.click()}
+  else if(e.key==='ArrowRight')fcMove(1);else if(e.key==='ArrowLeft'&&fc.i>0)fcMove(-1)});
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;mode=t.dataset.m;render()});
 let dirty=false;
 const tp=$('tpanel'),tb=$('tbtn');
