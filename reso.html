@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respiratory study guide</title>
+<meta name="claude:search" content="An interactive respiratory pathophysiology study tool for nursing students. It has a study guide with plain-English explanations, a this-or-that game for easily confused terms, a practice quiz, and a timed 30-minute exam. Each answer shows a short explanation of why it is right or wrong. Like flashcards plus a practice test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1519);--ink:light-dark(#14222a,#e6eef1);--mute:light-dark(#5a6a72,#9fb0b7);--band:light-dark(#0f4c5c,#0b3843);--card:light-dark(#f2f6f7,#162127);--line:light-dark(#d6e0e3,#26353c);--acc:#ff6b57;--ok:light-dark(#1d7a4a,#5fd39a);--okbg:light-dark(#e4f5ec,#12301f);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdeceb,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:10px 18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:26px 0 0}
+header h1{font-size:clamp(30px,6vw,44px);font-weight:800}
+header p{margin:6px 0 18px;opacity:.85}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.8}
+nav a[aria-current=true]{background:var(--bg);color:var(--ink);opacity:1}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Respiratory study guide</h1>
+    <p>NSG2200 Pathophysiology · 35 cards, explained in plain English</p>
+    <nav id="tabs">
+      <a href="#guide" data-t="guide">Study guide</a>
+      <a href="#this-or-that" data-t="this-or-that">This or that</a>
+      <a href="#quiz" data-t="quiz">Quiz</a>
+      <a href="#exam" data-t="exam">Exam (30 min)</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:24px 0 60px}
+.view[hidden]{display:none}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:20px}
+.sec{margin:28px 0 10px;font-size:24px}
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item h3{font-size:18px}
+.item .d{margin:4px 0 8px}
+.plain{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;color:var(--ink)}
+.plain b{color:var(--acc)}
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.mix div{background:var(--card);padding:14px;border-radius:12px}
+.mix strong{display:block;margin-bottom:4px}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-guide">
+  <input class="search" id="search" type="search" placeholder="Search terms (e.g. pneumothorax)" aria-label="Search terms">
+  <div id="guideList"></div>
+  <h2 class="sec">Easy mix-ups</h2>
+  <div class="mix" id="mixups"></div>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:var(--mute);font-weight:600}
+.bar{height:8px;background:var(--card);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.q{background:var(--card);border-radius:16px;padding:22px}
+.q .p{font-size:clamp(19px,3.2vw,23px);font-weight:600;margin:0 0 18px;line-height:1.35}
+.q .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts button{text-align:left;background:var(--bg);font-size:16px;padding:14px 16px}
+.opts.two button{text-align:center;font-weight:700;font-size:17px;min-height:64px}
+.opts button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opts button:disabled{opacity:1;cursor:default}
+.why{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line)}
+.why.show{display:block}
+.why b.ok{color:var(--ok)}.why b.no{color:var(--bad)}
+.why small{display:block;color:var(--mute);margin-top:8px;font-size:13px}
+.ctrl{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.done{text-align:center;padding:30px 10px}
+.big{font-size:clamp(44px,10vw,72px);font-weight:800;color:var(--acc);line-height:1}
+</style>
+<section class="view" id="v-this-or-that"><div id="tot"></div></section>
+<section class="view" id="v-quiz"><div id="quiz"></div></section>
+
+<style>
+.timer{font-variant-numeric:tabular-nums;font-size:20px;color:var(--ink);background:var(--card);padding:6px 12px;border-radius:8px}
+.timer.low{color:#fff;background:var(--acc)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.grid button{min-height:36px;min-width:40px;padding:4px;font-size:14px}
+.grid button.ans{background:var(--band);color:#fff;border-color:var(--band)}
+.grid button.cur{outline:3px solid var(--acc)}
+.rules{background:var(--card);border-radius:16px;padding:24px}
+.rules ul{padding-left:20px}
+.sure{margin-top:14px;padding:14px;border:1.5px solid var(--acc);border-radius:12px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+.rv{margin-top:8px}.rv .y{color:var(--bad)}.rv .c{color:var(--ok)}
+</style>
+<section class="view" id="v-exam"><div id="exam"></div></section>
+
+</main>
+
+<script>
+{
+const CARDS=[
+{s:"Key Concepts",t:"Primary function of the respiratory system",d:"Gas exchange. It brings oxygen into the body and removes carbon dioxide.",p:"Your lungs are a trading post: fresh oxygen comes in, waste carbon dioxide goes out. That swap is called gas exchange."},
+{s:"Key Concepts",t:"Two types of chemoreceptors and what they sense",d:"Central chemoreceptors are in the medulla and are sensitive to changes in CO₂ and pH. Peripheral chemoreceptors are in the carotid and aortic bodies and are mainly sensitive to low oxygen, but also respond to CO₂ and pH.",p:"Central = in the brain, watches CO₂ and acid level. It's the main everyday 'breathe now' signal. Peripheral = in the neck (carotid) and by the aorta, mostly watches for low oxygen. Memory trick: Central is in the Center (brain) and watches CO₂."},
+{s:"Terms",t:"Inspiration",d:"When you are breathing in.",p:"In-spire: air goes IN. The diaphragm pulls down, the chest gets bigger, and air rushes in to fill the space."},
+{s:"Terms",t:"Expiration",d:"When you are breathing out.",p:"Air EXITS. Normally it's passive: the muscles relax and the lungs spring back like a balloon letting go."},
+{s:"Terms",t:"Lung compliance",d:"How easily the lungs stretch and expand.",p:"Think of balloons. A stretchy one is easy to blow up (high compliance). A stiff one takes a lot of work (low compliance)."},
+{s:"Terms",t:"Surfactant",d:"A slippery substance that keeps the alveoli from collapsing.",p:"A soap-like coating inside the tiny air sacs. Without it, the wet sac walls would stick together like wet plastic wrap and the sacs would collapse."},
+{s:"Terms",t:"Pulmonary ventilation",d:"Moving air in and out of the lungs.",p:"The whole trip: ALL the air moving in and out, whether or not it reaches the air sacs."},
+{s:"Terms",t:"Alveolar ventilation",d:"The amount of air that actually reaches the alveoli for gas exchange.",p:"Only the air that makes it all the way to the air sacs, the part that actually counts for oxygen pickup. It's always less than pulmonary ventilation because some air stays in the tubes."},
+{s:"Terms",t:"Dead air space",d:"Air that fills the airways but never reaches the alveoli, so no gas exchange happens.",p:"Air sitting in the hallway (nose, windpipe, bronchi) that never makes it into the room (air sacs). Air is there, but no trading happens. Air yes, blood no."},
+{s:"Terms",t:"Shunt",d:"Blood passes through the lungs without picking up oxygen.",p:"The opposite of dead space. Blood shows up at the air sacs, but no air is there, so the blood leaves still low on oxygen. Blood yes, air no."},
+{s:"Terms",t:"Chemoreceptors",d:"Sensors that detect oxygen, CO₂, and pH levels in the blood and adjust breathing.",p:"Chemical sensors that 'taste' the blood for oxygen, CO₂, and acid, then tell the brain to speed breathing up or slow it down."},
+{s:"Terms",t:"Lung receptors",d:"Sensors in the lungs that respond to stretch or irritation and change breathing.",p:"Sensors that feel physical things in the lungs: being stretched, or being irritated by smoke or dust (which can trigger a cough). They don't check blood chemistry."},
+{s:"Terms",t:"Dyspnea",d:"Feeling short of breath, like you can't get enough air.",p:"'Dys' = bad, 'pnea' = breathing. It's the feeling of 'I can't catch my breath.'"},
+{s:"Terms",t:"Orthopnea",d:"Trouble breathing when lying flat that gets better when sitting up.",p:"'Ortho' = upright. The person can only breathe comfortably sitting up, so they often sleep propped on pillows."},
+{s:"Terms",t:"Apnea",d:"A pause where breathing stops completely for a short time.",p:"'A' = without. No breathing at all for a stretch, like in sleep apnea."},
+{s:"Health Alterations",t:"Hypoxia",d:"Not enough oxygen reaching the body's tissues.",p:"The organs and muscles are starving for oxygen. Hypoxia is about the TISSUES."},
+{s:"Health Alterations",t:"Hypoxemia",d:"Low oxygen in the blood.",p:"'-emia' means blood. Low oxygen in the BLOOD itself. It can lead to hypoxia."},
+{s:"Health Alterations",t:"Hypercapnia",d:"Too much carbon dioxide (CO₂) in the blood.",p:"'Hyper' = too much, 'capnia' = CO₂. The waste gas builds up because it isn't being breathed out, and the blood gets more acidic."},
+{s:"Health Alterations",t:"Pleural pain",d:"Sharp chest pain from irritation of the lining around the lungs that gets worse when breathing in or coughing.",p:"The pleura is the thin wrap around the lungs. When it's irritated it rubs with every breath, so you get a sharp, stabbing pain on breathing in or coughing."},
+{s:"Health Alterations",t:"Spontaneous pneumothorax",d:"A collapsed lung caused by air leaking into the space around the lung without any injury.",p:"The lung collapses 'out of nowhere.' No injury and no known lung disease."},
+{s:"Health Alterations",t:"Secondary pneumothorax",d:"A collapsed lung caused by an existing lung disease, such as COPD, asthma, or cystic fibrosis.",p:"The lung collapses because a disease the person already has weakened it. It comes 'second' to that disease."},
+{s:"Health Alterations",t:"Traumatic pneumothorax",d:"A collapsed lung caused by an injury to the chest, such as a stab wound, gunshot, broken rib, or car accident.",p:"An injury pokes a hole, air leaks around the lung, and the lung collapses."},
+{s:"Health Alterations",t:"Tension pneumothorax",d:"Air gets trapped in the chest and keeps building up, pushing on the heart and the other lung. It's a life-threatening emergency.",p:"Air gets in with each breath but can't get out, like a one-way valve. Pressure keeps building and shoves the heart and the good lung aside. This is the most dangerous kind."},
+{s:"Health Alterations",t:"Pleural effusion",d:"Extra fluid builds up in the space between the lungs and the chest wall, making it harder to breathe.",p:"FLUID (not air) collects around the lung and squeezes it, so it can't fully expand."},
+{s:"Health Alterations",t:"Atelectasis",d:"Part or all of a lung collapses because the alveoli deflate and can't fill with air.",p:"The air sacs themselves go flat from the inside, often after surgery when someone takes shallow breaths. In a pneumothorax, the problem is air OUTSIDE the lung instead."},
+{s:"Health Alterations",t:"Extrinsic (atopic) asthma",d:"Asthma caused by an allergic reaction. When the person breathes in an allergen like pollen, dust, or pet dander, their airways swell and tighten, making it hard to breathe.",p:"'Extrinsic' = from outside. An allergen from outside (pollen, dust, pets) sets it off."},
+{s:"Health Alterations",t:"Intrinsic (nonatopic) asthma",d:"Asthma that is not caused by allergies. It's triggered by things like respiratory infections, cold air, exercise, stress, or irritants such as smoke.",p:"Not an allergy. Things like colds, cold air, exercise, stress, or smoke set it off."},
+{s:"Health Alterations",t:"Chronic bronchitis",d:"Long-term inflammation of the airways that causes a cough with mucus for at least 3 months a year, two years in a row.",p:"The airway tubes stay swollen and make too much mucus, so there's a daily wet cough. Rule to remember: 3 months a year, 2 years in a row."},
+{s:"Health Alterations",t:"Emphysema",d:"The alveoli are damaged and lose their stretch, so air gets trapped and the person has trouble breathing out. It's usually caused by smoking.",p:"The air sacs are destroyed and lose their bounce, like worn-out balloons. Air gets in but doesn't push back out well, so it gets trapped."},
+{s:"Health Alterations",t:"Chronic obstructive pulmonary disease (COPD)",d:"A long-term lung disease that blocks airflow and makes it hard to breathe. It includes chronic bronchitis and emphysema and is mostly caused by smoking.",p:"The umbrella name. Under the umbrella: chronic bronchitis and emphysema. The main cause is smoking."},
+{s:"Health Alterations",t:"Pulmonary embolism",d:"A blood clot, usually from the legs, travels to the lungs and blocks blood flow there.",p:"A clot breaks loose (usually from a leg vein), travels, and plugs an artery in the lung, so blood can't get to that part of the lung."},
+{s:"Health Alterations",t:"Pulmonary arterial hypertension",d:"High blood pressure in the arteries of the lungs. It makes the right side of the heart work harder and can lead to heart failure.",p:"High pressure in the lung's blood vessels. The right side of the heart has to push harder and harder, and it can wear out."},
+{s:"Health Alterations",t:"Secondary pulmonary hypertension",d:"High blood pressure in the lungs caused by another condition, such as COPD, heart disease, blood clots, or sleep apnea.",p:"The same high lung pressure, but caused by ANOTHER disease (COPD, heart disease, clots, sleep apnea)."},
+{s:"Health Alterations",t:"Cor pulmonale",d:"The right side of the heart gets enlarged and fails because it has to pump too hard against high blood pressure in the lungs.",p:"'Cor' = heart, 'pulmonale' = lungs. Right-sided heart failure caused by a lung problem."},
+{s:"Health Alterations",t:"Respiratory failure",d:"The lungs can't take in enough oxygen or get rid of enough carbon dioxide, so the blood has too little O₂, too much CO₂, or both.",p:"The lungs can't keep up with their job. The result is low oxygen, high CO₂, or both."}
+];
+const P={};CARDS.forEach(c=>P[c.t]=c.p);
+
+const MIX=[
+["Hypoxia vs hypoxemia","Hypoxia = low oxygen in the tissues. Hypoxemia = low oxygen in the blood (-emia = blood)."],
+["Dead space vs shunt","Dead space: air arrives, no blood. Shunt: blood arrives, no air."],
+["Dyspnea vs orthopnea","Dyspnea = short of breath in general. Orthopnea = short of breath only when lying flat."],
+["Pneumothorax vs pleural effusion","Both are around the lung. Pneumothorax = air. Effusion = fluid."],
+["Pneumothorax vs atelectasis","Pneumothorax: air outside the lung crushes it. Atelectasis: the air sacs deflate from inside."],
+["Chronic bronchitis vs emphysema","Bronchitis = swollen tubes + mucus cough. Emphysema = destroyed air sacs + trapped air. Both are COPD."],
+["Extrinsic vs intrinsic asthma","Extrinsic = allergy trigger. Intrinsic = non-allergy trigger (cold, infection, exercise, stress)."],
+["Central vs peripheral chemoreceptors","Central (brain/medulla): CO₂ and pH. Peripheral (carotid/aortic bodies): mainly low O₂."],
+["Pulmonary vs alveolar ventilation","Pulmonary = all air in and out. Alveolar = only the air that reaches the air sacs."],
+["Traumatic vs tension pneumothorax","Traumatic = caused by an injury. Tension = air keeps building and pushes the heart over, an emergency. A traumatic one can turn into a tension one."]
+];
+
+const TOT=[
+["Hypoxemia","Hypoxia","Low oxygen measured in the blood, like on a blood test.",0,"'-emia' means blood, so low oxygen in the blood is hypoxemia. Hypoxia is when the tissues aren't getting enough."],
+["Hypoxemia","Hypoxia","The brain and muscles aren't getting enough oxygen.",1,"That's about the tissues, so it's hypoxia. Hypoxemia is only about the blood."],
+["Dead space","Shunt","Air gets in, but no blood flows by to pick up the oxygen.",0,"Air without blood is dead space. Shunt is the opposite: blood without air."],
+["Dead space","Shunt","Blood flows past the air sacs, but no air reaches them.",1,"Blood without air is a shunt. The blood leaves still low on oxygen."],
+["Dyspnea","Orthopnea","A patient only feels breathless lying flat and sleeps propped up on 3 pillows.",1,"Breathless lying flat, better sitting up = orthopnea ('ortho' = upright)."],
+["Dyspnea","Orthopnea","A patient says, “I just can't catch my breath” while climbing stairs.",0,"General shortness of breath is dyspnea. It isn't tied to lying flat."],
+["Extrinsic asthma","Intrinsic asthma","A child's asthma flares every spring when pollen is high.",0,"Pollen is an allergen from outside, so this is extrinsic (allergic) asthma."],
+["Extrinsic asthma","Intrinsic asthma","An adult's asthma flares after a cold and in freezing air. Allergy tests are negative.",1,"No allergy involved, and the triggers are infection and cold air, so it's intrinsic asthma."],
+["Chronic bronchitis","Emphysema","The main problem is a daily cough bringing up lots of mucus.",0,"Swollen airways making mucus = chronic bronchitis."],
+["Chronic bronchitis","Emphysema","The air sacs are destroyed and lose their bounce, so air gets trapped.",1,"Damaged air sacs and trapped air = emphysema."],
+["Central chemoreceptors","Peripheral chemoreceptors","Found in the medulla of the brain. Mostly reacts to CO₂ and pH.",0,"Central = in the brain (the center), watching CO₂ and pH."],
+["Central chemoreceptors","Peripheral chemoreceptors","Found in the carotid and aortic bodies. Mostly reacts to low oxygen.",1,"Peripheral = out in the body (neck and aorta), mainly watching for low oxygen."],
+["Pneumothorax","Pleural effusion","Fluid collects between the lung and the chest wall.",1,"Fluid = effusion. A pneumothorax is air."],
+["Pneumothorax","Pleural effusion","Air collects between the lung and chest wall, and the lung collapses.",0,"Air around the lung = pneumothorax ('pneumo' = air)."],
+["Atelectasis","Pneumothorax","After surgery, a patient takes shallow breaths and some air sacs go flat.",0,"Air sacs deflating from inside = atelectasis. Nothing leaked outside the lung."],
+["Spontaneous pneumothorax","Secondary pneumothorax","A lung collapses in someone who has COPD.",1,"It happened because of an existing disease, so it's secondary."],
+["Spontaneous pneumothorax","Secondary pneumothorax","A lung collapses in a healthy person with no injury and no lung disease.",0,"No injury, no disease, out of nowhere = spontaneous."],
+["Traumatic pneumothorax","Tension pneumothorax","Air keeps building with every breath and shoves the heart to the other side.",1,"Trapped air that keeps building and pushes the heart = tension. It's an emergency."],
+["Traumatic pneumothorax","Tension pneumothorax","A broken rib from a car crash punctures the lung.",0,"Caused by an injury = traumatic. (If air then keeps building up, it can become a tension pneumothorax.)"],
+["Pulmonary arterial hypertension","Secondary pulmonary hypertension","High blood pressure in the lungs caused by sleep apnea.",1,"Caused by another condition = secondary."],
+["Inspiration","Expiration","The diaphragm tightens and moves down, and air rushes in.",0,"Air coming in = inspiration."],
+["Pulmonary ventilation","Alveolar ventilation","Counts only the air that makes it all the way to the air sacs.",1,"Only the air that reaches the air sacs = alveolar ventilation."],
+["Chemoreceptors","Lung receptors","Sensors that react to smoke irritating the airways and trigger a cough.",1,"Feeling irritation or stretch in the lungs = lung receptors. Chemoreceptors check blood chemistry."],
+["Hypercapnia","Hypoxemia","Too much CO₂ in the blood.",0,"Too much CO₂ = hypercapnia ('hyper' = too much, 'capnia' = CO₂)."],
+["Surfactant","Lung compliance","The soapy coating that keeps air sacs from sticking shut.",0,"That coating is surfactant. Compliance is how stretchy the lungs are."],
+["Cor pulmonale","Pulmonary embolism","The right side of the heart wears out from pumping against high lung pressure.",0,"Right heart failure from a lung problem = cor pulmonale. A PE is a clot."]
+];
+
+const CUSTOM=[
+{q:"Where are the central chemoreceptors?",o:["Medulla of the brain","Carotid and aortic bodies","Inside the alveoli","In the pleura"],a:0,why:"Central chemoreceptors sit in the medulla, the part of the brain that runs breathing. They mainly watch CO₂ and pH.",n:{"Carotid and aortic bodies":"That's where the peripheral chemoreceptors are."}},
+{q:"Peripheral chemoreceptors mainly respond to…",o:["Low oxygen","High pH only","Lung stretch","Dust and smoke"],a:0,why:"Peripheral chemoreceptors (carotid and aortic bodies) mostly watch for low oxygen. They also respond to CO₂ and pH.",n:{"Lung stretch":"Stretch is sensed by lung receptors, not chemoreceptors.","Dust and smoke":"Irritants are sensed by lung receptors."}},
+{q:"Which type of pneumothorax is a life-threatening emergency because air keeps building and pushes on the heart?",o:["Tension","Spontaneous","Secondary","Traumatic"],a:0,why:"In a tension pneumothorax, air gets in but can't get out. The pressure keeps rising and shoves the heart and other lung aside.",n:{"Traumatic":"Traumatic just means an injury caused it. It CAN turn into tension, but the 'keeps building' part is what makes it tension."}},
+{q:"COPD includes which two conditions?",o:["Chronic bronchitis and emphysema","Asthma and pneumonia","Pleural effusion and atelectasis","Pulmonary embolism and cor pulmonale"],a:0,why:"COPD is the umbrella name for chronic bronchitis and emphysema. Both are mostly caused by smoking.",n:{}},
+{q:"Chronic bronchitis is a cough with mucus for at least…",o:["3 months a year, 2 years in a row","2 weeks","1 month a year, 3 years in a row","6 months straight"],a:0,why:"The rule is 3 months a year, for 2 years in a row. That's what makes it chronic.",n:{}},
+{q:"Cor pulmonale is failure of which side of the heart?",o:["Right side","Left side","Both equally","Neither, it's a lung disease only"],a:0,why:"The right side of the heart pumps blood into the lungs. When lung pressure is high, the right side strains and fails.",n:{"Left side":"The left side pumps to the body, not to the lungs."}},
+{q:"Most pulmonary embolism clots start in the…",o:["Legs","Brain","Lungs themselves","Kidneys"],a:0,why:"Most clots form in the leg veins, break loose, and travel to the lungs.",n:{}},
+{q:"Without enough surfactant, what happens to the alveoli?",o:["They collapse","They fill with mucus","They get bigger","They make more CO₂"],a:0,why:"Surfactant keeps the wet air-sac walls from sticking together. Without it, the sacs collapse.",n:{}},
+{q:"A clot blocks blood flow to part of the lung, but air still gets into that area. This is an example of…",o:["Dead space","Shunt","Atelectasis","Apnea"],a:0,why:"Air with no blood flow means no gas exchange there. That's dead space.",n:{"Shunt":"A shunt is the opposite: blood flow with no air."}},
+{q:"What is the main cause of emphysema and COPD?",o:["Smoking","Pollen allergy","A broken rib","Too much surfactant"],a:0,why:"Smoking is the biggest cause of emphysema and COPD.",n:{"Pollen allergy":"Allergies trigger extrinsic asthma, not COPD."}},
+{q:"Respiratory failure means the blood has…",o:["Too little O₂, too much CO₂, or both","Too much O₂","Normal gases but a fast heart rate","Too much surfactant"],a:0,why:"Respiratory failure means the lungs can't keep up, so oxygen drops, CO₂ rises, or both.",n:{}},
+{q:"Which is always smaller: pulmonary or alveolar ventilation?",o:["Alveolar ventilation","Pulmonary ventilation","They are always equal","It depends on the time of day"],a:0,why:"Some of the air you breathe stays in the tubes (dead space). So the air reaching the air sacs (alveolar) is always less than the total (pulmonary).",n:{}},
+{q:"A pleural effusion is a buildup of ___ around the lung, and a pneumothorax is a buildup of ___.",o:["Fluid; air","Air; fluid","Blood clots; mucus","Mucus; fluid"],a:0,why:"Effusion = fluid. Pneumo = air.",n:{}},
+{q:"What is the primary function of the respiratory system?",o:["Gas exchange","Pumping blood","Filtering waste from blood","Making red blood cells"],a:0,why:"The lungs bring oxygen in and get carbon dioxide out. That's gas exchange.",n:{"Pumping blood":"That's the heart's job.","Filtering waste from blood":"That's mostly the kidneys."}}
+];
+
+const G=[["Hypoxia","Hypoxemia","Hypercapnia","Respiratory failure"],["Spontaneous pneumothorax","Secondary pneumothorax","Traumatic pneumothorax","Tension pneumothorax","Pleural effusion","Atelectasis"],["Extrinsic (atopic) asthma","Intrinsic (nonatopic) asthma","Chronic bronchitis","Emphysema","Chronic obstructive pulmonary disease (COPD)"],["Pulmonary embolism","Pulmonary arterial hypertension","Secondary pulmonary hypertension","Cor pulmonale"],["Inspiration","Expiration","Pulmonary ventilation","Alveolar ventilation","Dead air space","Shunt"],["Lung compliance","Surfactant","Chemoreceptors","Lung receptors"],["Dyspnea","Orthopnea","Apnea","Pleural pain"]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+
+function termQ(c){
+  const g=G.find(x=>x.includes(c.t))||[];
+  let pool=shuf(g.filter(t=>t!==c.t));
+  const more=shuf(CARDS.filter(x=>x.s===c.s&&x.t!==c.t&&!pool.includes(x.t)).map(x=>x.t));
+  pool=[...pool,...more].slice(0,3);
+  const o=shuf([c.t,...pool]);
+  const n={};pool.forEach(t=>n[t]="“"+t+"” means: "+P[t]);
+  return {q:c.d,tag:"Which term is this?",o,a:o.indexOf(c.t),why:P[c.t],n};
+}
+function customQ(x){const o=shuf(x.o);return {q:x.q,tag:"Concept check",o,a:o.indexOf(x.o[x.a]),why:x.why,n:x.n||{}}}
+function bank(){return [...CARDS.filter(c=>c.s!=="Key Concepts").map(termQ),...CUSTOM.map(customQ)]}
+
+/* One question card. Explanation hides as soon as the user clicks outside the card. */
+function ask(el,Q,head,done,two){
+  el.innerHTML=`<div class="q">${head||""}<span class="tag">${esc(Q.tag||"")}</span><p class="p">${esc(Q.q)}</p><div class="opts${two?" two":""}">${Q.o.map((t,i)=>`<button data-i="${i}">${esc(t)}</button>`).join("")}</div><div class="why" role="status"></div></div>`;
+  const bs=el.querySelectorAll(".opts button"),w=el.querySelector(".why");
+  const lock=pick=>{
+    bs.forEach((b,i)=>{b.disabled=true;if(i===Q.a)b.classList.add("right");else if(i===pick)b.classList.add("wrong")});
+    const ok=pick===Q.a,picked=Q.o[pick],right=Q.o[Q.a];
+    w.innerHTML=ok?`<b class="ok">Correct.</b> ${esc(Q.why)}`:`<b class="no">Not quite.</b> ${Q.n[picked]?esc(Q.n[picked])+" ":""}The answer is “${esc(right)}”. ${esc(Q.why)}`;
+    w.innerHTML+=`<small>Click anywhere outside this card to close the explanation.</small>`;
+    w.classList.add("show");
+    try{w.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}
+    return ok;
+  };
+  if(Q.picked!=null){lock(Q.picked);w.classList.remove("show")}
+  bs.forEach(b=>b.addEventListener("click",()=>{const p=+b.dataset.i;Q.picked=p;done(lock(p),p)}));
+}
+document.addEventListener("pointerdown",e=>{document.querySelectorAll(".why.show").forEach(w=>{if(!w.closest(".q").contains(e.target))w.classList.remove("show")})},true);
+
+/* Study guide */
+function guide(f){
+  f=(f||"").toLowerCase();
+  const secs=["Key Concepts","Terms","Health Alterations"];
+  $("guideList").innerHTML=secs.map(s=>{
+    const items=CARDS.filter(c=>c.s===s&&(!f||(c.t+c.d+c.p).toLowerCase().includes(f)));
+    if(!items.length)return"";
+    return `<h2 class="sec">${s.replace(/\b\w/g,(m,i)=>i?m.toLowerCase():m)}</h2>`+items.map(c=>`<div class="item"><h3>${esc(c.t)}</h3><p class="d">${esc(c.d)}</p><div class="plain"><b>In plain English:</b> ${esc(c.p)}</div></div>`).join("");
+  }).join("")||"<p>No terms match that search.</p>";
+}
+$("mixups").innerHTML=MIX.map(m=>`<div><strong>${esc(m[0])}</strong>${esc(m[1])}</div>`).join("");
+$("search").addEventListener("input",e=>guide(e.target.value));
+guide();
+
+/* Generic round runner for This-or-that and Quiz */
+function round(el,make,label,two){
+  let list=make(),i=0,score=0;
+  const show=()=>{
+    if(i>=list.length){
+      const pct=Math.round(score/list.length*100);
+      el.innerHTML=`<div class="done"><div class="big">${score} / ${list.length}</div><p>${pct}% correct. ${pct>=80?"Great work — you know this.":pct>=60?"Getting there. Review the study guide for the ones you missed.":"Keep going. Read the plain-English notes in the study guide, then try again."}</p><button class="pri" id="again-${label}">Try again</button></div>`;
+      $("again-"+label).onclick=()=>{list=make();i=0;score=0;show()};
+      return;
+    }
+    el.innerHTML=`<div class="top"><span>${label} · ${i+1} of ${list.length}</span><span>Score ${score}</span></div><div class="bar"><i style="width:${i/list.length*100}%"></i></div><div class="slot"></div><div class="ctrl"><button class="pri nx" disabled>${i===list.length-1?"See score":"Next"}</button></div>`;
+    const nx=el.querySelector(".nx");
+    ask(el.querySelector(".slot"),list[i],"",ok=>{if(ok)score++;el.querySelector(".top span:last-child").textContent="Score "+score;nx.disabled=false},two);
+    nx.onclick=()=>{i++;show()};
+  };
+  show();
+}
+round($("tot"),()=>shuf(TOT).map(x=>({q:x[2],tag:"This or that?",o:[x[0],x[1]],a:x[3],why:x[4],n:{[x[x[3]?0:1]]:"“"+x[x[3]?0:1]+"” doesn't fit here."}})),"This or that",true);
+round($("quiz"),()=>shuf(bank()).slice(0,15),"Quiz");
+
+/* Exam */
+const EX={on:false};
+function examStart(){
+  const el=$("exam");
+  el.innerHTML=`<div class="rules"><h2>Practice exam</h2><ul><li>40 questions, 30 minutes.</li><li>Each answer locks in and shows a plain-English explanation. Click outside the card to close it.</li><li>You can jump between questions using the number grid.</li><li>When time runs out, the exam is submitted automatically.</li></ul><button class="pri" id="go">Start exam</button></div>`;
+  $("go").onclick=()=>{Object.assign(EX,{on:true,qs:shuf(bank()).slice(0,40),i:0,end:Date.now()+30*60*1000,start:Date.now()});clearInterval(EX.t);EX.t=setInterval(tick,500);examShow()};
+}
+function tick(){
+  const left=Math.max(0,EX.end-Date.now()),t=$("tm");
+  if(t){const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;t.textContent=m+":"+String(s).padStart(2,"0");t.classList.toggle("low",left<5*60000)}
+  if(left<=0)examEnd(true);
+}
+function examShow(){
+  const el=$("exam"),qs=EX.qs,n=qs.filter(q=>q.picked!=null).length;
+  el.innerHTML=`<div class="top"><span>Question ${EX.i+1} of ${qs.length} · ${n} answered</span><span class="timer" id="tm"></span></div><div class="bar"><i style="width:${n/qs.length*100}%"></i></div><div class="slot"></div><div class="ctrl"><button id="pv" ${EX.i?"":"disabled"}>Previous</button><button class="pri" id="nx">${EX.i===qs.length-1?"Review & submit":"Next"}</button></div><div class="grid">${qs.map((q,i)=>`<button data-g="${i}" class="${q.picked!=null?"ans":""} ${i===EX.i?"cur":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("")}</div><div class="ctrl"><button id="sub">Submit exam</button></div><div id="sure"></div>`;
+  tick();
+  ask(el.querySelector(".slot"),qs[EX.i],"",()=>{const b=el.querySelector(`[data-g="${EX.i}"]`);b.classList.add("ans");el.querySelector(".top span").textContent=`Question ${EX.i+1} of ${qs.length} · ${qs.filter(q=>q.picked!=null).length} answered`});
+  $("pv").onclick=()=>{EX.i--;examShow()};
+  $("nx").onclick=()=>{if(EX.i<qs.length-1){EX.i++;examShow()}else confirmSub()};
+  $("sub").onclick=confirmSub;
+  el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{EX.i=+b.dataset.g;examShow()});
+}
+function confirmSub(){
+  const left=EX.qs.filter(q=>q.picked==null).length;
+  $("sure").innerHTML=`<div class="sure"><p>${left?`You have ${left} unanswered question${left>1?"s":""}. They will count as wrong.`:"All questions answered."} Submit now?</p><div class="ctrl"><button id="no">Keep going</button><button class="pri" id="yes">Submit</button></div></div>`;
+  $("no").onclick=()=>$("sure").innerHTML="";
+  $("yes").onclick=()=>examEnd(false);
+}
+function examEnd(timeUp){
+  if(!EX.on)return;EX.on=false;clearInterval(EX.t);
+  const qs=EX.qs,score=qs.filter(q=>q.picked===q.a).length,pct=Math.round(score/qs.length*100);
+  const used=Math.min(30*60,Math.round((Date.now()-EX.start)/1000));
+  const miss=qs.filter(q=>q.picked!==q.a);
+  $("exam").innerHTML=`<div class="done"><p>${timeUp?"Time's up!":"Exam submitted."}</p><div class="big">${pct}%</div><p>${score} of ${qs.length} correct · time used ${Math.floor(used/60)}:${String(used%60).padStart(2,"0")}</p><button class="pri" id="re">Take another exam</button></div>${miss.length?`<h2 class="sec">Questions to review (${miss.length})</h2>`+miss.map(q=>`<details><summary>${esc(q.q)}</summary><div class="rv"><p class="y">Your answer: ${q.picked==null?"(no answer)":esc(q.o[q.picked])}</p><p class="c">Right answer: ${esc(q.o[q.a])}</p><div class="plain"><b>Why:</b> ${esc(q.why)}</div></div></details>`).join(""):""}`;
+  $("re").onclick=examStart;
+}
+examStart();
+
+/* Tabs */
+const TABS=["guide","this-or-that","quiz","exam"];
+function route(){
+  const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"guide";
+  TABS.forEach(x=>$("v-"+x).hidden=x!==t);
+  document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.t===t));
+}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
